@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- NETWORK -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <!-- LOCATION / GPS -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
+
+    <!-- FOREGROUND SERVICES -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+
+    <!-- NOTIFICATIONS & ALARMS -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+
+    <!-- BOOT -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <!-- HARDWARE FEATURES -->
+    <uses-feature
+        android:name="android.hardware.location.gps"
+        android:required="false" />
+
+    <application
+        android:allowBackup="true"
+        android:icon="@drawable/halaal_radio_logo"
+        android:roundIcon="@drawable/halaal_radio_logo"
+        android:label="Halaal Radio FM"
+        android:theme="@style/AppTheme"
+        android:usesCleartextTraffic="true">
+
+        <!-- MAIN ACTIVITY -->
+        <activity
+            android:name=".screens.MainActivity"
+            android:exported="true"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|locale|layoutDirection">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- ONBOARDING ACTIVITY -->
+        <activity
+            android:name=".screens.OnboardingScreenActivity"
+            android:exported="false" />
+
+        <!-- ALL RADIO STATIONS -->
+        <activity
+            android:name=".all_radio.AllRadioStationsActivity"
+            android:exported="false"
+            android:label="All Radio Stations" />
+
+        <!-- GPS LOCATION ACTIVITY -->
+        <activity
+            android:name=".qiblaa.location.GpsLocationActivity"
+            android:exported="false" />
+
+        <!-- ISLAMIC CALENDAR ACTIVITY -->
+        <activity
+            android:name=".kalaalndara_islaamaa.KalaandaraIslaamaaActivity"
+            android:exported="false" />
+
+        <!-- MUSHAF -->
+        <activity
+            android:name=".quran.ArabicMushafActivity"
+            android:exported="false"
+            android:label="Mushaf Arabaa Aslii" />
+
+        <!-- NUURAANIYYAA -->
+        <activity
+            android:name="com.halaal.nuuraaniyyah.LessonActivity"
+            android:exported="false"
+            android:label="Barnoota Nuuraaniyyaa" />
+
+        <!-- ZAKAT -->
+        <activity
+            android:name=".salaata.zakaa.ZakatActivity"
+            android:exported="false" />
+
+        <!-- WUDUU -->
+        <activity
+            android:name=".salaata.wuduu.WuduActivity"
+            android:exported="false" />
+
+        <!-- TAHARAH -->
+        <activity
+            android:name=".salaata.xahraa.TaharahActivity"
+            android:exported="false" />
+
+        <!-- BARNOOTA SALAATAA -->
+        <activity
+            android:name=".salaata.hordoffii.BarnootaSalaataa"
+            android:exported="false" />
+
+        <!-- QIBLA -->
+        <activity
+            android:name=".qiblaa.QiblaActivity"
+            android:exported="false" />
+
+        <!-- ZIKR -->
+        <activity
+            android:name=".salaata.zikri.ZikrActivity"
+            android:exported="false" />
+
+        <!-- ADHAN PLAYER -->
+        <activity
+            android:name=".prayer.AdhanPlayerActivity"
+            android:exported="false"
+            android:showWhenLocked="true"
+            android:turnScreenOn="true" />
+
+        <!-- GAA'ILA ISLAAMAA -->
+        <activity
+            android:name=".marriage.MarriageActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".marriage.MarriageHusbandActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".marriage.MarriageWifeActivity"
+            android:exported="false" />
+
+        <!-- MAHR CALCULATOR -->
+        <activity
+            android:name=".marriage.MahrCalculatorActivity"
+            android:exported="false" />
+
+        <!-- SALAWAATA 20-MINUTE REMINDER RECEIVER -->
+        <receiver
+            android:name="com.halaalradio.yaadachiisa.SalawaataAlarmReceiver"
+            android:enabled="true"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- BACKGROUND LOCATION RECEIVER -->
+        <receiver
+            android:name=".qiblaa.location.HalaalRadioLocationReceiver"
+            android:enabled="true"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.halaalradio.app.BACKGROUND_LOCATION" />
+                <action android:name="com.halaalradio.app.TRAVEL_CHECK" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- PRAYER ALARM RECEIVER -->
+        <receiver
+            android:name=".prayer.PrayerAlarmReceiver"
+            android:enabled="true"
+            android:exported="false" />
+
+        <!-- DAILY RESCHEDULER -->
+        <receiver
+            android:name=".prayer.DailyRescheduler"
+            android:enabled="true"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.halaalradio.app.RESCHEDULE_PRAYER_ALARMS" />
+                <action android:name="com.halaalradio.app.RESCHEDULE_NOW" />
+            </intent-filter>
+        </receiver>
+
+        <!-- BOOT / TIME / ALARM -->
+        <receiver
+            android:name=".prayer.BootReceiver"
+            android:enabled="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIME_CHANGED" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.intent.action.LOCALE_CHANGED" />
+                <action android:name="android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- ADHAN SERVICE -->
+        <service
+            android:name=".prayer.AdhanService"
+            android:enabled="true"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback" />
+
+        <!-- RADIO SERVICE -->
+        <service
+            android:name=".media.RadioService"
+            android:enabled="true"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback" />
+
+        <!-- ALL RADIO STATION PLAYBACK SERVICE -->
+        <service
+            android:name=".all_radio.RadioStationPlaybackService"
+            android:enabled="true"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback" />
+
+        <!-- LOCATION SERVICE -->
+        <service
+            android:name=".qiblaa.location.HalaalRadioLocationService"
+            android:enabled="true"
+            android:exported="false"
+            android:foregroundServiceType="location" />
+
+    </application>
+
+</manifest>
