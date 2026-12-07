@@ -1,0 +1,41 @@
+
+<resources>
+    <string name="app_name">إذاعة حلال FM</string>
+    <string name="onboarding_title">إذاعة حلال FM</string>
+    <string name="onboarding_subtitle">إذاعة إسلامية • القرآن الكريم • التعليم</string>
+    <string name="language_title">اختر اللغة</string>
+    <string name="language_or">الأورومية</string>
+    <string name="language_en">الإنجليزية</string>
+    <string name="language_ar">العربية</string>
+
+    <string name="location_title">📍 اختر موقعك</string>
+    <string name="location_description">أدخل موقعك يدوياً أو استخدم نظام تحديد المواقع.</string>
+    <string name="location_hint">أدخل اسم مدينتك أو موقعك</string>
+    <string name="location_select">اختر هذا الموقع</string>
+    <string name="location_gps">تحديد موقعي باستخدام GPS</string>
+    <string name="location_skip">تخطي الآن</string>
+    <string name="location_empty">لم يتم اختيار موقع</string>
+    <string name="location_recent">المواقع التي اخترتها مؤخراً</string>
+    <string name="location_none">لا توجد مواقع سابقة.</string>
+    <string name="location_permission_denied">لم يتم منح إذن الموقع.</string>
+    <string name="location_gps_searching">جارٍ البحث عن موقعك...</string>
+    <string name="location_found">تم العثور على موقعك.</string>
+    <string name="location_error">تعذر استخدام GPS.</string>
+
+    <string name="policy_notice">يجب الموافقة على سياسة الخصوصية والشروط لاستخدام هذا التطبيق.</string>
+    <string name="agree">أوافق</string>
+    <string name="privacy_policy">سياسة الخصوصية</string>
+    <string name="terms_title">الشروط والأحكام</string>
+    <string name="policy_title">سياسة الخصوصية</string>
+    <string name="close">إغلاق</string>
+    <string name="terms_button">الشروط</string>
+
+    <string name="next">التالي • Continue</string>
+    <string name="agree_required">يرجى الموافقة على الشروط قبل المتابعة.</string>
+    <string name="location_invalid">يرجى إدخال موقع صحيح.</string>
+    <string name="location_selected">الموقع المختار: %1$s</string>
+
+    <string name="policy_text">إذاعة حلال FM - سياسة الخصوصية\n\n1. الموقع:\nإذا استخدمت GPS، سيطلب التطبيق إذنك للوصول إلى موقعك.\n\n2. البيانات:\nقد يتم حفظ اللغة والموقع المختار على جهازك.\n\n3. الأذونات:\nإذن الموقع اختياري.\n\n4. الأمان:\nنتخذ خطوات مناسبة لحماية معلوماتك.\n\n5. التواصل:\nيمكنك التواصل معنا عبر التطبيق.</string>
+
+    <string name="terms_text">إذاعة حلال FM - الشروط والأحكام\n\n1. استخدم التطبيق بطريقة قانونية.\n2. استخدم خدمات التطبيق بشكل صحيح.\n3. احترم المحتوى الموجود في التطبيق.\n4. يمكنك مراجعة هذه الشروط في أي وقت.</string>
+</resources>

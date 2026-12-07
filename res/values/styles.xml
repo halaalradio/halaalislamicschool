@@ -1,0 +1,13 @@
+<resources>
+    <style name="AppTheme" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Font sans-serif-medium ykn font font-family kee kaa'i -->
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:colorAccent">#FFD23E</item>
+        <item name="android:navigationBarColor">#083A26</item>
+        <item name="android:statusBarColor">#083A26</item>
+    </style>
+
+    <style name="CircleImageView">
+        <item name="cornerSize">50%</item>
+    </style>
+</resources>

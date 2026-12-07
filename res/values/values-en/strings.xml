@@ -1,0 +1,41 @@
+
+<resources>
+    <string name="app_name">Halaal Radio FM</string>
+    <string name="onboarding_title">HALAAL RADIO FM</string>
+    <string name="onboarding_subtitle">Islamic Radio • Quran • Education</string>
+    <string name="language_title">Choose Language</string>
+    <string name="language_or">Afaan Oromoo</string>
+    <string name="language_en">English</string>
+    <string name="language_ar">العربية</string>
+
+    <string name="location_title">📍 Choose Your Location</string>
+    <string name="location_description">Enter your location manually or use GPS.</string>
+    <string name="location_hint">Enter your city or location</string>
+    <string name="location_select">Select This Location</string>
+    <string name="location_gps">Find My Location Using GPS</string>
+    <string name="location_skip">Skip for Now</string>
+    <string name="location_empty">No location selected</string>
+    <string name="location_recent">Recently Selected Locations</string>
+    <string name="location_none">No previous locations found.</string>
+    <string name="location_permission_denied">GPS permission was not granted.</string>
+    <string name="location_gps_searching">Searching for your location...</string>
+    <string name="location_found">Your location was found.</string>
+    <string name="location_error">Unable to use GPS.</string>
+
+    <string name="policy_notice">You must agree to the Privacy Policy and Terms to use this app.</string>
+    <string name="agree">I Agree</string>
+    <string name="privacy_policy">Privacy Policy</string>
+    <string name="terms_title">Terms and Conditions</string>
+    <string name="policy_title">Privacy Policy</string>
+    <string name="close">Close</string>
+    <string name="terms_button">Terms</string>
+
+    <string name="next">Next • Continue • التالي</string>
+    <string name="agree_required">Please accept the terms before continuing.</string>
+    <string name="location_invalid">Please enter a valid location.</string>
+    <string name="location_selected">Selected location: %1$s</string>
+
+    <string name="policy_text">HALAAL RADIO FM - PRIVACY POLICY\n\n1. LOCATION:\nIf you use GPS, the app will request permission to access your location.\n\n2. DATA:\nLanguage preferences and selected location may be stored on your device.\n\n3. PERMISSIONS:\nGPS permission is optional.\n\n4. SECURITY:\nWe take reasonable steps to protect your information.\n\n5. CONTACT:\nYou can contact us through the app.</string>
+
+    <string name="terms_text">HALAAL RADIO FM - TERMS AND CONDITIONS\n\n1. Use this app lawfully.\n2. Use the app services appropriately.\n3. Respect the content available in the app.\n4. You may review these terms at any time.</string>
+</resources>
