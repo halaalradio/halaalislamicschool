@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="om">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0b6056">
+<title>Masjid Map</title>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<style>
+* {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background: #e8eeeb;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+}
+
+#map {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.leaflet-top.leaflet-left {
+    top: 52px;
+    left: 10px;
+}
+
+.leaflet-control-zoom {
+    border: none !important;
+    border-radius: 10px !important;
+    overflow: hidden;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.16) !important;
+}
+
+.leaflet-control-zoom a {
+    color: #0b6056 !important;
+    width: 34px !important;
+    height: 34px !important;
+    line-height: 34px !important;
+    font-weight: bold !important;
+}
+
+.user-dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #1677ff;
+    border: 3px solid #ffffff;
+    box-shadow: 0 0 0 6px rgba(22, 119, 255, 0.25);
+}
+
+.mosque-pin {
+    width: 34px;
+    height: 34px;
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+    background: #0b6056;
+    border: 2px solid #ffffff;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.28);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mosque-pin span {
+    transform: rotate(45deg);
+    font-size: 16px;
+    line-height: 1;
+}
+
+.mosque-pin.active {
+    background: #d97706;
+    width: 40px;
+    height: 40px;
+}
+
+.selected-card {
+    display: none;
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    z-index: 1000;
+    background: rgba(255, 255, 255, 0.96);
+    border-radius: 14px;
+    padding: 10px 12px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+}
+
+.selected-card.show {
+    display: block;
+}
+
+.sel-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.sel-title {
+    font-size: 14px;
+    font-weight: bold;
+    color: #063630;
+}
+
+.sel-close {
+    border: none;
+    background: #e6f2ef;
+    color: #0b6056;
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    font-weight: bold;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.sel-sub {
+    font-size: 11.5px;
+    color: #556662;
+    margin-top: 3px;
+}
+
+.sel-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.sel-btn {
+    flex: 1;
+    border: none;
+    border-radius: 9px;
+    padding: 8px 6px;
+    background: #0b6056;
+    color: #ffffff;
+    font-size: 11.5px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.sel-btn.light {
+    background: #e6f2ef;
+    color: #0b6056;
+}
+</style>
+</head>
+<body>
+
+<div id="map"></div>
+
+<div class="selected-card" id="selectedCard">
+    <div class="sel-top">
+        <div class="sel-title" id="selName"></div>
+        <button class="sel-close" onclick="clearSelection()">✕</button>
+    </div>
+    <div class="sel-sub" id="selSub"></div>
+    <div class="sel-actions">
+        <button class="sel-btn" onclick="openDirections()">🗺️ Karaa Agarsiisi</button>
+        <button class="sel-btn light" onclick="copyCoords()">📋 Coords</button>
+    </div>
+</div>
+
+<script>
+"use strict";
+
+window.userLat = 8.5414;
+window.userLng = 39.2689;
+window.mosquesData = [];
+
+let currentStyle = "default";
+let mosqueMarkers = [];
+let activeMarker = null;
+let selectedItem = null;
+
+const map = L.map("map", {
+    zoomControl: true,
+    preferCanvas: true
+}).setView([window.userLat, window.userLng], 14);
+
+const tileLayers = {
+    default: "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+    standard: "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+    satellite: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+    terrain: "https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png"
+};
+
+let baseLayer = L.tileLayer(tileLayers.default, {
+    maxZoom: 19,
+    attribution: "© OpenStreetMap"
+}).addTo(map);
+
+function setMapStyle(style) {
+    const key = tileLayers[style] ? style : "default";
+    currentStyle = key;
+    if (baseLayer) {
+        map.removeLayer(baseLayer);
+    }
+    baseLayer = L.tileLayer(tileLayers[key], {
+        maxZoom: 19,
+        attribution: "© Map contributors"
+    }).addTo(map);
+    if (map) {
+        map.invalidateSize(true);
+    }
+}
+window.setMapStyle = setMapStyle;
+window.setStyle = setMapStyle;
+
+const userIcon = L.divIcon({
+    className: "",
+    html: '<div class="user-dot"></div>',
+    iconSize: [16, 16],
+    iconAnchor: [8, 8]
+});
+
+function makeMosqueIcon(isActive) {
+    return L.divIcon({
+        className: "",
+        html: `<div class="mosque-pin ${isActive ? "active" : ""}"><span>🕌</span></div>`,
+        iconSize: isActive ? [40, 40] : [34, 34],
+        iconAnchor: isActive ? [20, 40] : [17, 34],
+        popupAnchor: [0, -34]
+    });
+}
+
+let userMarker = L.marker([window.userLat, window.userLng], { icon: userIcon })
+    .addTo(map)
+    .bindPopup("📍 Bakka keessan");
+
+function escapeHtml(text) {
+    return String(text ?? "").replace(/[&<>"']/g, ch => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
+    }[ch]));
+}
+
+function clearMosqueMarkers() {
+    mosqueMarkers.forEach(m => map.removeLayer(m));
+    mosqueMarkers = [];
+}
+
+function clearSelection() {
+    selectedItem = null;
+    document.getElementById("selectedCard").classList.remove("show");
+    if (activeMarker) {
+        map.removeLayer(activeMarker);
+        activeMarker = null;
+    }
+}
+window.clearSelection = clearSelection;
+
+function focusMosqueAtIndex(index) {
+    const list = Array.isArray(window.mosquesData) ? window.mosquesData : [];
+    const item = list[index];
+    if (!item) return;
+
+    const lat = Number(item.lat);
+    const lng = Number(item.lng);
+    if (!Number.isFinite(lat) || !Number.isFinite(lng)) return;
+
+    selectedItem = item;
+    map.setView([lat, lng], 16);
+
+    if (activeMarker) {
+        map.removeLayer(activeMarker);
+    }
+    activeMarker = L.marker([lat, lng], { icon: makeMosqueIcon(true) })
+        .addTo(map)
+        .bindPopup(`<b>${escapeHtml(item.name)}</b>`)
+        .openPopup();
+
+    document.getElementById("selName").textContent = item.name || "Masjiida";
+    const distPart = item.dist ? `${item.dist} • ` : "";
+    document.getElementById("selSub").textContent = `${distPart}${item.address || ""}`;
+    document.getElementById("selectedCard").classList.add("show");
+}
+
+function openMosque(lat, lng, name, address) {
+    const numLat = Number(lat);
+    const numLng = Number(lng);
+    if (!Number.isFinite(numLat) || !Number.isFinite(numLng)) return;
+
+    selectedItem = { lat: numLat, lng: numLng, name: name || "Masjiida", address: address || "" };
+    map.setView([numLat, numLng], 16);
+
+    if (activeMarker) {
+        map.removeLayer(activeMarker);
+    }
+    activeMarker = L.marker([numLat, numLng], { icon: makeMosqueIcon(true) })
+        .addTo(map)
+        .bindPopup(`<b>${escapeHtml(selectedItem.name)}</b>`)
+        .openPopup();
+
+    document.getElementById("selName").textContent = selectedItem.name;
+    document.getElementById("selSub").textContent = selectedItem.address || `${numLat.toFixed(5)}, ${numLng.toFixed(5)}`;
+    document.getElementById("selectedCard").classList.add("show");
+}
+window.selectMosque = focusMosqueAtIndex;
+window.focusMosque = focusMosqueAtIndex;
+window.openMosque = openMosque;
+
+function setMosques(uLat, uLng, list, style) {
+    if (style) setMapStyle(style);
+
+    window.userLat = Number(uLat);
+    window.userLng = Number(uLng);
+    window.mosquesData = Array.isArray(list) ? list : [];
+
+    clearSelection();
+    clearMosqueMarkers();
+
+    if (Number.isFinite(window.userLat) && Number.isFinite(window.userLng)) {
+        userMarker.setLatLng([window.userLat, window.userLng]);
+    }
+
+    const points = [];
+    if (Number.isFinite(window.userLat) && Number.isFinite(window.userLng)) {
+        points.push([window.userLat, window.userLng]);
+    }
+
+    window.mosquesData.forEach((item, idx) => {
+        const lat = Number(item.lat);
+        const lng = Number(item.lng);
+        if (!Number.isFinite(lat) || !Number.isFinite(lng)) return;
+
+        const marker = L.marker([lat, lng], { icon: makeMosqueIcon(false) }).addTo(map);
+        marker.bindPopup(`<b>${escapeHtml(item.name)}</b><br>${escapeHtml(item.dist || "")}`);
+        marker.on("click", () => focusMosqueAtIndex(idx));
+        mosqueMarkers.push(marker);
+        points.push([lat, lng]);
+    });
+
+    if (points.length > 1) {
+        map.fitBounds(L.latLngBounds(points), { padding: [28, 28], maxZoom: 15 });
+    } else if (points.length === 1) {
+        map.setView(points[0], 14);
+    }
+
+    map.invalidateSize(true);
+}
+window.setMosques = setMosques;
+window.renderNearby = setMosques;
+window.initMap = setMosques;
+
+function openDirections() {
+    if (!selectedItem) return;
+    const lat = Number(selectedItem.lat);
+    const lng = Number(selectedItem.lng);
+    if (!Number.isFinite(lat) || !Number.isFinite(lng)) return;
+    location.href = `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`;
+}
+
+function copyCoords() {
+    if (!selectedItem) return;
+    const text = `${selectedItem.lat.toFixed(6)}, ${selectedItem.lng.toFixed(6)}`;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(() => {});
+    }
+}
+
+window.addEventListener("resize", () => {
+    setTimeout(() => map.invalidateSize(true), 120);
+});
+setTimeout(() => map.invalidateSize(true), 250);
+</script>
+</body>
+</html>

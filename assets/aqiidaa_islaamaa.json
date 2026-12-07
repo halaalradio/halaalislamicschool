@@ -1,0 +1,661 @@
+{
+  "title": "Salaata fi Seera Janaazaa (الصلاة والجنائز)",
+  "language": "Afaan Oromoo & Arabic",
+  "sections": [
+    {
+      "id": "virtues_of_salah",
+      "arabic_title": "صلاة - فضائلها",
+      "oromo_title": "Salaata - Sadarkaa guddina isii",
+      "content": [
+        "Salaanni utubaa islaamaati; isa malee diin kun ni jiga. Salaanni mallattoo mu'iminaa waan taheef namni salaata dide ni kafara.",
+        "Salaanni dura waan namni guyyaa qiyaamaa irraa gaafatamuuti. Yoo isiin tolte hojiin isaa kan hafe ni qeebalama. Yoo isiin ir'atte hojiin isaa kuun fudhatama hin qabu.",
+        "Salaanni badii fi dilii namarraa haqxi.",
+        "Salaanni hariiroo gabrichaa fi Rabbii isaa walqunnamsiiftu.",
+        "Salaanni waan jajjabaate hundarratti tan ittiin gargaarsifatani.",
+        "Salaanni badii fi hamtuu fokkattuu hundarraa nama dhoowwiti.",
+        "Salaanni ifaadha. Adduniyatti qalbii namaaf ibsiti, guyyaa qiyaamaatis namaaf ibsiti.",
+        "Salaanni gammachiistuu onnee mu'imintootaati, mirqaansituu ija isaaniiti.",
+        "Salaanni tan muslimtoonni isii sirreysanii sagaduudhaan milkaawani."
+      ],
+      "evidences": [
+        {
+          "type": "hadith",
+          "arabic": "أرأيتم لو أن نهرا بباب أحدكم يغتسل فيه كل يوم خمس مرات هل يبقى من درنه شيء؟ قالو لايبقى من درنه شيء. قال فكذالك مثل الصلوات الخمس يمحو الله بهن الخطايا",
+          "oromo": "Mee naaf himaa? Sa osoo hula mana tokkoo keysaniirra lagni jiraatee guyyarraa yoggu shan dhiqatee xuriin isarratti ni haftii? Jennaan: Lakkii homaa xuriin isarratti hin haftuu jedhaniin. Egaa salaanni shaman kana fakkaata. Rabbiin isaan dilii namarraa haqa.",
+          "source": "Bukhaarii fi Muslim"
+        },
+        {
+          "type": "quran",
+          "arabic": "واستعنوا بالصبر والصلاة وأنها لكبيرة الا على الخاشعين",
+          "oromo": "Salaataafii obsaan gargaarsifadhaa garuu isiin warra Rabbi sodaaturratti malee ni ulfaatti."
+        },
+        {
+          "type": "quran",
+          "arabic": "اتل ما اوحي اليك من الكتاب وأقم الصلاة ان الصلاة تنهى عن الفحشاء والمنكر...",
+          "oromo": "Kitaabarraa waan sittii beysifame (gadi buufame) qara'i, salaata gadidhaabi, salanni badii fokkattuufi jibbamtuurraa nama dhoowwiti."
+        },
+        {
+          "type": "hadith",
+          "arabic": "من حافظ عليها كانت له نورا وبرهانا ونجاة يوم القيامة",
+          "oromo": "(Salaanni) nama isirratti uf tiiysee salaateef ibsaa isaaf taati, raga fii furmaata isaaf taati guyyaa qiyaamaa.",
+          "source": "Ahmad, Ibnu Hibbaan fi Xabraanii"
+        },
+        {
+          "type": "hadith",
+          "arabic": "جعلت قرت عيني في الصلاة",
+          "oromo": "Qubannoota ija kootii salaatan godhamte.",
+          "source": "Ahmad fi Nasaa'ii"
+        }
+      ]
+    },
+    {
+      "id": "how_to_pray",
+      "arabic_title": "كيفية الصلاة",
+      "oromo_title": "Akkaataa Salaataa",
+      "introduction": "Salaata barachuun sirreysanii salaatuun dirqama. Salaata akka nabiin keenya (s.a.w.) salaatetti fakkeysanii salaatuu barbaachisa. Hadiisatti: 'صلوا كما رئيموني أصلي - Akkaataa naa salaatu na gartanitti salaataa' jedhaniiru.",
+      "steps": [
+        {
+          "step": 1,
+          "arabic": "إذا دخل وقت الصلاة وأراد المسلم أن يصلي لربه",
+          "oromo": "Yogguu yeroon salaataa geeyse muslimtichi Rabbii isaatiif salaatuu fedhe."
+        },
+        {
+          "step": 2,
+          "arabic": "يتوجه المصلي إلى القبلة وهي الكعبة أينما كان بجميع بدنه",
+          "oromo": "Bakkuma jirurraa qaama isaa guutuun qiblaatti (ka'ibaatti) fuula garagala."
+        },
+        {
+          "step": 3,
+          "arabic": "قاصدا بقلبه فعل الصلاة التي يريدها من فريضة أو نافلة",
+          "oromo": "Salaatattii salaatuuf deemu san qalbitti niyyaa godha fardii taatuu sunnaa taatuu."
+        },
+        {
+          "step": 4,
+          "arabic": "ويجعل له سترة يصلي إليها إن كان إماما أو منفردا",
+          "oromo": "Yoo imaama yookaan kopha salaataa tahe dahoo (sutra) gama isiitti salaatu godhata."
+        },
+        {
+          "step": 5,
+          "arabic": "يكبر تكبيرة الإحرام قائلا الله أكبر ناظرا ببصره إلى محل سجوده",
+          "oromo": "Allaahu akbar jedheeti takbiirtaa hidhannaatiin hidhata, ija isaatiin bakka itti sujuudu laala."
+        },
+        {
+          "step": 6,
+          "arabic": "يرفع يديه عند التكبير إلى حذو منكبيه أو إلى حيال أذنيه",
+          "oromo": "Yeroo takbiiraa kana harka isaa lameen olkaasa hanga qixxee qoma isaa yookaan gurra isaatti."
+        },
+        {
+          "step": 7,
+          "arabic": "يضع يديه على صدره اليمنى على كفه اليسرى",
+          "oromo": "Harka isaa lachuu qoma isaarra kaaya shanacha (ganaa) mirgaa kan bitaarra godhee."
+        },
+        {
+          "step": 8,
+          "arabic": "يسن أن يقرأ دعاء الاستفتاح وهو",
+          "oromo": "Du'aa'ii bantuu salaataa qara'uun barbaachisaadha."
+        },
+        {
+          "step": 9,
+          "arabic": "اللهم باعد بيني وبين خطاياي كما باعدت بين المشرق والمغرب، اللهم نقني من خطاياي كما ينقى الثوب الأبيض من الدنس، اللهم اغسلني من خطاياي بالماء والثلج والبرد.",
+          "oromo": "Isiinis kunoo tana: 'Allaahumma baa'id beynii wabeyna kaxaayaaya kamaa baa'atta beynal mashriqi wal magribi, Allaahumma naqqinii min kaxaayaaya kama yunaqqaa ssobul abyadu mina ddanas, Allaahummagsilnii minkhaxaayaaya bilmaa'i wassalji walbarad.'"
+        },
+        {
+          "step": 10,
+          "arabic": "وإن شاء قال بدلا من ذلك:",
+          "oromo": "Yoo fedhe bakka tanaa ni jedha:"
+        },
+        {
+          "step": 11,
+          "arabic": "سبحانك اللهم وبحمدك وتبارك اسمك وتعالى جدك ولا إله غيرك",
+          "oromo": "'Subhaanaka allaahumma wabihamdika watabaaraka ismuka wata'aalaa jadduka walaa ilaaha gayruka'."
+        },
+        {
+          "step": 12,
+          "arabic": "وإن أتى بغيرهما من الإستفتاحات الثابتة عن النبي صلى الله عليه وسلم فلا بأس والأفضل أن يفعل هذا تارة وهذا تارة لأن ذلك أكمل في الاتباع",
+          "oromo": "Yoo kadhaalee bantuu salaataa nabiyyirraa (s.a.w.) dhufte tanbiroollee qara'e numa taha. Ammo irra caalaan yeroo takka kanarraa yeroo taan kaanirraa qara'uudha. Kanaatu Nabi hordofiinsatti irra guutuudha."
+        },
+        {
+          "step": 13,
+          "arabic": "ثم يقول:",
+          "oromo": "Eegasii ni jedha:"
+        },
+        {
+          "step": 14,
+          "arabic": "أعوذ بالله من الشيطان الرجيم، بسم الله الرحمن الرحيم",
+          "oromo": "'Auuzu billaahi minashayxaani rrajiim, bismillaahi rrahmaani rrahiim' jedha."
+        },
+        {
+          "step": 15,
+          "arabic": "ويقرأ سورة الفاتحة",
+          "oromo": "Suuraa faatihaadhaati qara'a."
+        },
+        {
+          "step": 16,
+          "arabic": "ويقول بعدها آمين جهرا في الصلاة الجهرية",
+          "oromo": "Yogguu gadi fixe aamiin jedha, dhageysisee yoo salaata dhageysisan taate."
+        },
+        {
+          "step": 17,
+          "arabic": "ثم يقرأ ما تيسر من القرآن",
+          "oromo": "Eegasii qur'aanarraa waan isaaf laafe qara'a."
+        },
+        {
+          "step": 18,
+          "arabic": "ثم يركع مكبرا رافعا يديه إلى حذو منكبيه أو أذنيه",
+          "oromo": "Eegasii rukuu'a godha allaahu akbar jechaa, harka isaa hanga cinaa ceekuu yookaan gurraatti ol kaasee."
+        },
+        {
+          "step": 19,
+          "arabic": "جاعلا رأسه حيال ظهره، واضعا يديه على ركبتيه مفرقا أصابعه ويطمئن في ركوعه ويقول: سبحان ربي العظيم",
+          "oromo": "Yeroo rukuu'a godhe mataaf duuyda isaa walqixxeysa, harka lameeniin jilba isaa qabata, qubbeen isaa addaan faffacaasee. Rukuu'a isaa keessatti ziq jedha, ni jedha 'subhaana Rabbiyal aziim'."
+        },
+        {
+          "step": 20,
+          "arabic": "والأفضل أن يكررها ثلاثا أو أكثر ويستحب أن يقول مع ذلك:",
+          "oromo": "Yoggu sadih yookaan saniirra hedduu irra deddeebi'uutu caalaadha. Ammas saniin wajji akkana jechuu itti ida'uun gaariidha:"
+        },
+        {
+          "step": 21,
+          "arabic": "سبحانك اللهم ربنا وبحمدك، اللهم اغفر لي",
+          "oromo": "Subhaanaka Allahumma Rabbanaa Wabihamdika, Allaahummagfir lii."
+        },
+        {
+          "step": 22,
+          "arabic": "يرفع رأسه من الركوع رافعا يديه إلى حذو منكبيه أو أذنيه قائلا : سمع الله لمن حمده إن كان إماما أو منفردا",
+          "oromo": "Mataa isaa rukuu'arraa olkaasa harka ol kaasaa hanga ceekuu yookaan gurra isaatti. Akkana jedha 'sami'allaahu liman hamidahu' yoo imaama yookaa kopha salaataa tahe."
+        },
+        {
+          "step": 23,
+          "arabic": "ويقول حال قيامه:",
+          "oromo": "Yogguu ol diriiree dhaabbate akkana jedha:"
+        },
+        {
+          "step": 24,
+          "arabic": "ربنا ولك الحمد حمدا كثيرا طيبا مباركا فيه ملء السماوات وملء الأرض وملء ما بينهما وملء ما شئت من شيء بعد،",
+          "oromo": "'Rabbanaa walakal hamdu hamdan kasiiran xayyiban mubaarakan fiihi, mil'assamaawaati wa mil'al ardi wamil'a maa beynahumaa, wamil'a maa shi'ita min shey'in ba'idu.'"
+        },
+        {
+          "step": 25,
+          "arabic": "أما إن كان مأموما فإنه يقول عند الرفع: ربنا ولك الحمد إلى آخر ما تقدم.",
+          "oromo": "Ammoo yoo ma'imuuma tahe yogguu oldiriire akkana jedha 'Rabbanaa walakal hamdu …' hanga dhumaatti."
+        },
+        {
+          "step": 26,
+          "arabic": "ويستحب أن يضع كل منهما - أي الإمام والمأموم - يديه على صدره كما فعل في قيامه قبل الركوع",
+          "oromo": "Hundi isaaniituu –imaamaaf ma'amuumnis- harka isaanii akkuma yeroo rukuu'a duraatti qomarratti qabachuutu barbaachisa."
+        },
+        {
+          "step": 27,
+          "arabic": "ثم يسجد مكبرا واضعا ركبتيه قبل يديه إذا تيسر ذلك فإن شق عليه قدم يديه قبل ركبتيه",
+          "oromo": "Eegasii Allaahu akbar jechaati sujuuda jilba dursee lafa kaaya harka itti aansa, yoo isaaf laafe; yoo itti ulfaatemmoo harkumaan dura bu'a."
+        },
+        {
+          "step": 28,
+          "arabic": "مستقبلا بأصابع رجليه ويديه القبلة ضاما أصابع يديه",
+          "oromo": "Qubbeen miilaatii fi kan harkaatis qiblatti gara galcha, qubbeen harkaa walitti maxxansa."
+        },
+        {
+          "step": 29,
+          "arabic": "ويسجد على أعضائه السبعة:",
+          "oromo": "Humna qaama isaa torbarratti sujuuda."
+        },
+        {
+          "step": 30,
+          "arabic": "الجبهة مع الأنف، واليدين، والركبتين، وبطون أصابع الرجلين.",
+          "oromo": "Isaanis: addaa fii funyaan, harka lameen, jilba lameen, keessa qubbeen miila lameeniiti."
+        },
+        {
+          "step": 31,
+          "arabic": "ويقول: سبحان ربي الأعلى، ويكرر ذلك ثلاثا أو أكثر",
+          "oromo": "'Subhaana Rabbiyal a'ilaa' jedha. Yoggu sadih yookaan sanirra hedduu irra deebi'a."
+        },
+        {
+          "step": 32,
+          "arabic": "ويستحب أن يقول مع ذلك: سبحانك اللهم ربنا وبحمدك، اللهم اغفر لي",
+          "oromo": "Saniin wajji kanas itti aansee jechuun barbaachisaadha: 'Subhaanaka allaahumma rabbana wabihamdika, Allaahummagfir lii'."
+        },
+        {
+          "step": 33,
+          "arabic": "ويكثر من الدعاء ويسأل ربه من خير الدنيا والآخرة",
+          "oromo": "Akkasuma kadhaa Rabbii heddummeessuu, toltuu addunyaatii fii aakiraa Rabbi kadhachuun barbaachisaadha."
+        },
+        {
+          "step": 34,
+          "arabic": "ويجافي عضديه عن جنبيه",
+          "oromo": "Irree isaa lameen bobaa isaa lameenirraa achi banata."
+        },
+        {
+          "step": 35,
+          "arabic": "وبطنه عن فخذيه",
+          "oromo": "Garaa isaa gudeeda (sarbaa) isaa lameenirraa ol banata."
+        },
+        {
+          "step": 36,
+          "arabic": "وفخذيه عن ساقيه",
+          "oromo": "Sarbaa isaa lameenis irree isaa lameenirraa ol kaasa."
+        },
+        {
+          "step": 37,
+          "arabic": "ويرفع ذراعيه عن الأرض؛ لقول النبي صلى الله عليه وسلم: اعتدلوا في السجود ولا يبسط أحدكم ذراعيه انبساط الكلب",
+          "oromo": "Ciqilee isaa lameenis lafarraa ol kaasa, waan nabiin keenya (s.a.w.) akkana jedheef jecha: 'Sirraawaa sujuuda keessatti tokkoon keessan akka sareetti ciqilee isaa hin afatin'."
+        },
+        {
+          "step": 38,
+          "arabic": "ثم يرفع رأسه مكبرا ويفرش قدمه اليسرى ويجلس عليها وينصب رجله اليمنى.",
+          "oromo": "Allahu akbar jechaa mataa isaa ol kaasa. Faana isaa kan bitaa afatee irra taa'a, kan mirgaa ol dhaaba."
+        },
+        {
+          "step": 39,
+          "arabic": "ويضع يديه على فخذيه وركبتيه ويقول:",
+          "oromo": "Harka isaa lameen sarbaa fii jilba isaa lameenirra kaaya."
+        },
+        {
+          "step": 40,
+          "arabic": "رب اغفر لي وارحمني واهدني وارزقني وعافني واجبرني.",
+          "oromo": "Akkana jedha: 'Rabbigfir lii, warhamni, wahdinii, warzuqnii, wa'aafinii, wajburnii'."
+        },
+        {
+          "step": 41,
+          "arabic": "ويطمئن في هذا الجلوس",
+          "oromo": "Ni tura teessuma kana keessatti."
+        },
+        {
+          "step": 42,
+          "arabic": "يسجد السجدة الثانية مكبرا ويفعل فيها كما فعل في السجدة الأولى",
+          "oromo": "Takbiiraa jechaati lamaffaa sujuudaa, wahuma sujuuda duraa keessatti hojjate hojjata."
+        },
+        {
+          "step": 43,
+          "arabic": "ويرفع رأسه مكبرا ويجلس جلسة خفيفة كالجلسة بين السجدتين وتسمى جلسة الاستراحة.",
+          "oromo": "Allaahu akbar jechaati mataa isaa ol kaasaa teeysuma xiqqoo akka teysuma sujuuda lameen jidduu fakkaattu taa'a. Teessuma istiraahaa jedhamti."
+        },
+        {
+          "step": 44,
+          "arabic": "وهي مستحبة وليس فيها ذكر ولا دعاء.",
+          "oromo": "Isiin jaalatamtuudha, zikriifi du'aa'iin isii keessa hin jirtu."
+        },
+        {
+          "step": 45,
+          "arabic": "ثم ينهض قائما إلى الركعة الثانية مكبرا معتمدا على ركبتيه إن تيسر ذلك وإن شق عليه اعتمد على الأرض",
+          "oromo": "Eegasii allaahu akbar jechaadhaati yoo mijjateef jilba lameen qabatee, yookaanis lafa qabatee, raka'aa lammeysaatiif olka'a."
+        },
+        {
+          "step": 46,
+          "arabic": "ثم يقرأ الفاتحة وما تيسر له من القرآن بعد الفاتحة ثم يفعل كما فعل في الركعة الأولى",
+          "oromo": "Eegasii faatihaa qara'aa. Isii boodaan qur'aanarraa waan isaaf laafe qara'a. Eegasii waan raka'aa duraa keessatti dalage dalaga."
+        },
+        {
+          "step": 47,
+          "arabic": "ثم إذا كانت الصلاة ثنائية أي ركعتين كصلاة الفجر والجمعة والعيد",
+          "oromo": "Eegasii yoo salaanni tan raka'aa lamaa taate, tan akka salaata fajrii, jum'aa fii iidaa taate:"
+        },
+        {
+          "step": 48,
+          "arabic": "جلس بعد رفعه من السجدة الثانية",
+          "oromo": "Sujuuda lamaffaarraa eega ol jedhe ni taa'a."
+        },
+        {
+          "step": 49,
+          "arabic": "ناصبا رجله اليمنى مفترشا رجله اليسرى",
+          "oromo": "Faana bitaa afatee tan mirgaa oldhaabee."
+        },
+        {
+          "step": 50,
+          "arabic": "واضعا يده اليمنى على فخذه اليمنى قابضا أصابعه كلها إلا السبابة فيشير بها إلى التوحيد",
+          "oromo": "Harka mirgaa sarbaa mirgaarra gadi diriirsa, qubbeen isaa hunda ni dumuceeyfata (ni tantoommata) quba daymaa malee isii towhiidattiin akeeka."
+        },
+        {
+          "step": 51,
+          "arabic": "ويضع يده اليسرى على فخذه اليسرى وركبته.",
+          "oromo": "Harka bitaa sarbaa bitaa irra gadi diriirsa."
+        },
+        {
+          "step": 52,
+          "arabic": "ثم يقرأ التشهد في هذا الجلوس، وهو:",
+          "oromo": "Teessoo tana keessatti tashahuda qara'a."
+        },
+        {
+          "step": 53,
+          "arabic": "التحيات لله والصلوات والطيبات، السلام عليك أيها النبي ورحمة الله وبركاته السلام علينا وعلى عباد الله الصالحين أشهد أن لا إله إلا الله وأشهد أن محمدا عبده ورسوله، ثم يقول: اللهم صل على محمد وعلى آل محمد كما صليت على إبراهيم وآل إبراهيم إنك حميد مجيد، وبارك على محمد وعلى آل محمد كما باركت على إبراهيم وآل إبراهيم إنك حميد مجيد",
+          "oromo": "Innis kunoo kana: 'Attahiyyaatu lillaahi wassalawaatu waxxayyibaatu, assalaamu aleyka ayyuhannabiyyu warahmatullaahi wabarakaatuhuu. Assalaamu aleynaa wa alaa ibaadillaahissaalihiin. Ash-hadu allaailaaha illallaahu wa ash-hadu anna muhammadan abduhuu warasuuluhu'. Eegasii itti aansee jedha: 'Allaahumma salli alaa muhammadin wa alaa aali muhammadin kamaa salleyta alaa ibraahiima wa aali ibraahiima innaka hamiidun majiid. Wa baarik alaa muhammadin wa alaa aali muhammadin kamaa baarakta alaa ibraahiima wa aali ibraahiima innaka hamiidun majiid.'"
+        },
+        {
+          "step": 54,
+          "arabic": "ويستعيذ بالله من أربع فيقول:",
+          "oromo": "Akkana jedheeti waa afurirraa Rabbitti maganfata:"
+        },
+        {
+          "step": 55,
+          "arabic": "اللهم إني أعوذ بك من عذاب جهنم ومن عذاب القبر ومن فتنة المحيا والممات ومن فتنة المسيح الدجال",
+          "oromo": "'Allaahumma innii auuzu bika min azaabi jahannama, wamin azaabil qabri, wa min fitnatil mahyaa wal mamaat, wamin fitnatil masiihiddajjaal.'"
+        },
+        {
+          "step": 56,
+          "arabic": "ثم يدعو بما شاء من خير الدنيا والآخرة، وإذا دعا لوالديه أو غيرهما من المسلمين فلا بأس سواء كانت الصلاة فريضة أو نافلة",
+          "oromo": "Eegasii toltuu duniyaa fii aakiraa irraa waan fedhe kadhata. Yoo haadhaaf abbaa isaatiif takkii muslimtoota birootiif kadhates homaa hamtuu hin qabu, salaata fardii taatuu tan sunnaa taatuu."
+        },
+        {
+          "step": 57,
+          "arabic": "ثم يسلم عن يمينه وشماله قائلا:",
+          "oromo": "Eegasii mirgaafii bitatti salaammata."
+        },
+        {
+          "step": 58,
+          "arabic": "السلام عليكم ورحمة الله، السلام عليكم ورحمة الله",
+          "oromo": "Akkana jedhee: 'Assalaamu aleykum warahmatullaahi'."
+        },
+        {
+          "step": 59,
+          "arabic": "أما إن كانت الصلاة ثلاثية كالمغرب أو رباعية كالظهر والعصر والعشاء",
+          "oromo": "Yoo salaanni tan raka'aa sadihii tan akka magriibaa taate, yookaan tan raka'aa afur afurii tan akka zuhrii asrii ishaa'ii taate:"
+        },
+        {
+          "step": 60,
+          "arabic": "فإنه يقرأ التشهد المذكور آنفا مع الصلاة على النبي صلى الله عليه وسلم",
+          "oromo": "Tashahhuda reefu dabre san qara'a, salaata nabirratti buusuun wajji."
+        },
+        {
+          "step": 61,
+          "arabic": "وإن ترك الصلاة على النبي صلى الله عليه وسلم بعد التشهد الأول فلا بأس لأنه مستحب وليس بواجب في التشهد الأول",
+          "oromo": "Yoo salaatu alannabiyyii teessoo duraa keessatti buusuu dhiises homaa miti garuu dirqamas tahuu baatu jaalatamaadha."
+        },
+        {
+          "step": 62,
+          "arabic": "ثم ينهض قائما معتمدا على ركبتيه رافعا يديه إلى حذو منكبيه قائلا: الله أكبر",
+          "oromo": "Eegasii jilba isaarratti tin'ifateeti olka'a, harka lameen hanga ceekuutti ol kaasee allaahu akbar jechaa."
+        },
+        {
+          "step": 63,
+          "arabic": "ويضع يديه على صدره كما تقدم ويقرأ الفاتحة فقط",
+          "oromo": "Harka isaa qoma isaarra kaayata akkuma dabretti, faatihama qofa qara'a."
+        },
+        {
+          "step": 64,
+          "arabic": "وإن قرأ في الثالثة والرابعة من الظهر زيادة عن الفاتحة في بعض الأحيان فلا بأس",
+          "oromo": "Zuhrii irratti raka'aa sadaffaaf afraffaa booda yoo faatiharra eda'ee waa qara'es homaa hin qabu."
+        },
+        {
+          "step": 65,
+          "arabic": "ثم يتشهد بعد الثالثة من المغرب وبعد الرابعة من الظهر والعصر والعشاء كما تقدم ذلك في الصلاة الثنائية",
+          "oromo": "Yoo magriiba tahe eega raka'aa sadihiitii, ammo zuhrii, asrii fi ishaa'ii yoo tahe raka'aa afreessaa booda taa'eeti tashahuda qara'a, akkuma salaata raka'aa lamaa keessatti himamee dabretti."
+        },
+        {
+          "step": 66,
+          "arabic": "ثم يسلم عن يمينه وشماله قائلا - السلام عليكم ورحمة الله-",
+          "oromo": "Eegasii mirgaaf bitatti salaammata, 'Assalaamu aleykum warahmatullaahi' jedhee."
+        }
+      ]
+    },
+    {
+      "id": "sujud_al_sahw",
+      "arabic_title": "سجود السهو",
+      "oromo_title": "Sujuuda irranfii (daguu)",
+      "description": "Namni salaatu yoo salaata isaa irraanfatee itti ida'e yookaan ir'ise takkii shake sirresseeti dhuma salaata isaatti sujuuda lama sujuuda. Sujuudi kun sujuuda irraanfii jedhama.",
+      "hadith": {
+        "arabic": "عَنْ عَبْدِ اللَّهِ بْنِ بُحَيْنَةَ – وَكَانَ مِنْ أَصْحَابِ النَّبِيِّ - صلى الله عليه وسلم - – ((أَنَّ النَّبِيَّ - صلى الله عليه وسلم - صَلَّى بِهِمْ الظُّهْرَ فَقَامَ فِي الرَّكْعَتَيْنِ الأُولَيَيْنِ، وَلَمْ يَجْلِسْ. فَقَامَ النَّاسُ مَعَهُ، حَتَّى إذَا قَضَى الصَّلاةَ، وَانْتَظَرَ النَّاسُ تَسْلِيمَهُ: كَبَّرَ وَهُوَ جَالِسٌ. فَسَجَدَ سَجْدَتَيْنِ قَبْلَ أَنْ يُسَلِّمَ ثُمَّ سَلَّمَ)).",
+        "oromo": "Abdullaah bin Buhaynaa irraa odeeffamee inni sahaabaa Nabiyyii (s.a.w.) irraa turee ni jedhe: Nabiyyiin (s.a.w.) salaata Zhuhrii isaan salaachisan. Raka'aa lamaan duraa irratti ka'anii dhaabbatan, tashahhuda hin teenye. Namoonnis isaanii wajjin ka'anii dhaabbatan. Yeroo salaata raawwatan namoonni salaamtaa bahuu isaanii eegan; taa'anii takbiiraa godhuun odoo hin salaammatin dura sujuuda lama sujuudanii, ergasii salaammatan."
+      }
+    },
+    {
+      "id": "adhkar_after_salah",
+      "arabic_title": "الأذكار بعد الصلاة",
+      "oromo_title": "Zikriiwwan salaata boodaa",
+      "note": "Yeroo salaata fardii shaman irraa salaammatan zikrii itti aantu tana tartiibaan godhan. Yoggu 3 astagfirullah jedhan. Itti aansuudhan zikriiwwan armaan gadii jedhu:",
+      "items": [
+        {
+          "number": 67,
+          "arabic": "اللهم أنت السلام ومنك السلام تباركت يا ذا الجلال والإكرام، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير، لا حول ولا قوة إلا بالله، اللهم لا مانع لما أعطيت ولا معطي لما منعت ولا ينفع ذا الجد منك الجد، لا إله إلا الله ولا نعبد إلا إياه له النعمة وله الفضل وله الثناء الحسن، لا إله إلا الله مخلصين له الدين ولو كره الكافرون.",
+          "transliteration": "Allaahumma anta ssalaam wa minka ssalaam tabaarakta yaa zaljalaali walikraam. Laa ilaaha illallaahu wahdahuu laa shariika lahu, lahulmulku walahul hamdu wahuwa alaa kulli shay'in qadiir. Laa hawla wa laa quwwata illaa billaah. Allaahumma laa maani'a limaa a'ixeyta, walaa mu'ixiya limaa mana'ita walaa yanfau zaljaddi minkal jaddu. Laa ilaaha illallaahu walaa na'ibudu illaa iyyaahu, lahunni'imaa walahul fadlu walahussanaaul hasan, Laa ilaaha illallaahu muklisiina lahuddiina walow karihal kaafiruun."
+        },
+        {
+          "number": 68,
+          "arabic": "ويسبح الله ثلاثا وثلاثين ويحمده مثل ذلك ويكبره مثل ذلك ويقول تمام المائة لا الله إلا الله وحده لا شريك له له الملك وله الحمد وهو على كل شيء قدير، ويقرأ أية الكرسي وقل هو الله أحد، وقل أعوذ برب الفلق وقل أعوذ برب الناس بعد كل صلاة، ويستحب تكرار هذه السور الثلاث، ثلاث مرات بعد صلاة الفجر وصلاة المغرب لورود الأحاديث بها عن النبي صلى الله عليه وسلم",
+          "oromo": "Ittiin aanse ni jedha: Subhaanallaah yoggu 33, Walhamdulillaah 33, Wallaahu akbar 33, guutuu dhibbaa: 'Laa ilaaha illallaahu wahdahuu laa shariika lahuu lahul mulku wa lahul hamdu wa huwa alaa kulli shay'in qadiir' jedha. Ittiin aansee Aayatulkursiyyii qara'a, Qul huwallaahu ahad fi Qul auuzuu lameen qara'a. Salaata magriibaa fi fajrii booda suuraalee sadeen kana yoggu sadi sadi irra deddeebi'a, hadiisaaatu nabii keenyarraa akkanatti dhufe waan taheef."
+        }
+      ],
+      "hadith": {
+        "arabic": "عَنْ وَرَّادٍ مَوْلَى الْمُغِيرَةِ بْنِ شُعْبَةَ قَالَ: أَمْلَى عَلَيَّ الْمُغِيرَةُ بْنُ شُعْبَةَ مِنْ كِتَابٍ إلَى مُعَاوِيَةَ: ((إنَّ النَّبِيَّ - صلى الله عليه وسلم - كَانَ يَقُولُ فِي دُبُرِ كُلِّ صَلاةٍ مَكْتُوبَةٍ: 'لا إلَهَ إلاَّ اللَّهُ وَحْدَهُ لا شَرِيكَ لَهُ ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٍ. اللَّهُمَّ لا مَانِعَ لِمَا أَعْطَيْتَ وَلا مُعْطِيَ لِمَا مَنَعْتَ، وَلا يَنْفَعُ ذَا الْجَدِّ مِنْكَ الْجَدُّ)). ثُمَّ وَفَدْتُ بَعْدَ ذَلِكَ عَلَى مُعَاوِيَةَ فَسَمِعْتُهُ يَأْمُرُ النَّاسَ بِذَلِكَ.",
+        "oromo": "Warraadiin bilisoomfamaa Mughiiraa bin Shu'ubaa irraa odeeffamee ni jedhe: Mughiiraa bin Shu'ubaa kitaaba gara Mu'aawiyaa ergu keessatti natti himnaan barreesse: 'Ergamaan Rabbii (s.a.w.) salaata waajibaa cufa booda: Laa ilaaha illallaahu wahdahuu laa shariika lahu, lahulmulku walahul hamdu wahuwa alaa kulli shay'in qadiir Allaahumma laa maani'a limaa a'ixeyta, walaa mu'ixiya limaa mana'ita walaa yanfau zaljaddi minkal jaddu jedha.' Hiikkaan isaa: 'Dhugaan gabbaramaan Rabbiin malee hin jiru, inni tokkicha; shariikni isaaf hin jiru. Mootummaanis kan isaati; faaruunis kan isaati. Inni waan hunda irrattuu danda'aa dha. Yaa Rabbi! Waan ati kenniteef dhorgataan hin jiru; waan ati dhorgatteef immoo kennaan hin jiru. Abbaa durummaa (durummaan isaa) isa hin fayyadu; durummaan si biraa argama' jedhu ture. Ergasii sana boodan Mu'aawiyaa bira keessummummaa dhaqe; kan innis gocha sanatti nama ajajun arge."
+      }
+    },
+    {
+      "id": "conditions_pillars_nullifiers",
+      "oromo_title": "Ulaagaalee, Arkaana fi Waan Salaata Balleessu",
+      "conditions_of_salah": {
+        "title": "Ulaagaalee (sharxiiwwan) salaataa sagal",
+        "items": [
+          "1- Islaama tahuu.",
+          "2- Qalbiin fayyaa qabaachuu.",
+          "3- Uf baree joollummarraa bahuu.",
+          "4- Hadasa ufrraa deemsisuu (wuduu'a qabaachuu).",
+          "5- Uffataa, qaamaafii bakki irratti salaatu xahaara tahuu.",
+          "6- Yeroon salaataa gayuu.",
+          "7- Uffata uffachuu.",
+          "8- Qiblatti fuula garagaluu.",
+          "9- Salaata niyyachuu."
+        ],
+        "poem": "sharxiiwwan salaataa tan dura gutamtu.\nisiin waa sagalii takkas hafuu hin taatuu.\nmuslima tahuudha namtichaan salaatu.\nlameysaan tahudha qalbiin isaa guutuu.\njoollummarraa bahee waa addaan baafachuu.\nhadasaa deemsiisee wuduu'a tolfachuu.\nnajisarraa xahaaramuu qamni isaatii uffataafii ammas iddoon salaataatii\njaheysaan uffataan qaama isaa dhooysuudhaa.\nyeroon isaas gayuu mirkaneeffachuudhaa.\nkama qiblaa ka'baa fuulasaa naanneysaa.\nqalbitti niyyaa godhuu tanaatu sagleysaa."
+      },
+      "pillars_of_salah": {
+        "title": "Arkaana salaataa kudha afran",
+        "description": "Arkaana salaataa jechuun hojiilee salaata keessaa jajjabeyfamtuu tan hafuu hin taane jechuudha.",
+        "items": [
+          "1- Dhaabbachuu dandeeyiin wajjii.",
+          "2- Takbiiraa hidhannaa.",
+          "3- Faatihaa qara'uu.",
+          "4- Rukuu'a.",
+          "5- Irraa ol jechuu (Rukuu'arraa).",
+          "6- Dhaabbatanii waxiqqo turuu rukuu'a booda.",
+          "7- Sujuuda godhuu humna qaamaa torbarratti.",
+          "8- Sujuuda lameen jidduu taa'uu.",
+          "9- Tashahuda boodaa qara'uu.",
+          "10- Tashahuda boodaatiif taa'uu.",
+          "11- Salaata nabiyyirratti (s.a.w.) buusuu tashahuda boodaa kana keessatti.",
+          "12- Salaamtaa baafachuu dhumarratti.",
+          "13- Hunda keessatti xuma'iniinaa godhanii jarjarsuu dhabuu.",
+          "14- Tartiibaan oofuu."
+        ],
+        "poem": "Kudhanii afurii arkaanni salaataa.\nhundi nama baruuf qophaaye fakkataa.\ntanduraa dandeenyaan ol ka'ee dhaabbataa.\nlammeysaan takbiirtaa hidhannaa salaataa.\nsadeysaan suuratul faatihaa qaraataa.\nafreysaan rukuu'a duuydaan gadi jattee.\nharks kee lameniin jilba kee qabattee.\nshaneysaan ol jachuu sujuunnii jaheysaa.\nhumna 7tti inni moo dhageysaa.\nqubbeen miilaa jilbaa shanacha harkaatii.\nfunyaaniif addasaa walitti qindeyseetii.\nirraa oljechuufii taa'uu mijjeyfataa.\nxumaaniinaa godhuu dhiistee jarjarfataa.\ngurbaan sahaabaadhaa kan salaataa guysee.\nkallaad ibnu raafi'i maqaansaa dhageysee.\nmasgiida ol seenee salaatee jarjarsee.\nnabitti s.a.w. asgoree salaamtaan dubbisee.\njedheen nabiin salaamtaa irratti deebisee.\nsirreeysi yaa gurbaa salaata balleysee.\nammas nisalaate sanuma fakkeysee.\nerga yeroo hedduu akka deddeebisee.\nufbira teysisee salaataa barsiisee.\nizaa qumta ila ssalaatirraa kaasee.\nhattaa taxma'innaa irradeddeebisee.\nhadiisa sahiihaan oduun nugeysee.\nabbaa hureyraa irraa muslim nuuf odeeyse.\ntuunis teysoo boodaati attahiyyaaataa.\nisakana ammoo teyseeti qaraataa.\ndhuma isaarrattis ni buufta salaataa.\nnabii keenyarratti caalaa anbiyootaa.\nmirgaa bitaa laaltee salaamtaa baafattaa.\nakka himametti tartiibaan oofattaa."
+      },
+      "nullifiers_and_prohibitions": {
+        "title": "Walaloo Waan salaata balleysaa tiifii waan salaata keysatti dhoowwame",
+        "poem": "qalbii as deebisaa gurra naaf liqeysaa.\nisiniif himaa waan salaata balleysaa.\nnyaachuu dhuguu kofluu haasawuufii deemsaa.\nwuduu'a balleysuuf saaqamuu owraan saa.\nqiblarra deebi'uuf tuqamuu najisaan.\nammas wan dhoowame yero salaata keysaa.\nsamii ol laaluufii qabachuu kaleesaa.\nbitaaf mirga laaluu kunis mil'atiinsaa.\nsheyxaanaatu butee miidhe salaataa saa.\nxumaaniinaa dhiisee salaataa jarjarsaa.\nirrahamaa hattuu hate salaata saa.\nfincaanii fii udaan ufitti ittisaa.\nqalbiidhaan kajeelaa qopheysee nyaata saa.\nkun hunduu dhoowwamee irraa uf sirreysaa.\nsuraa adda addaa waan nama waswaasaa.\ndhoowwameeti jiraa firraa dhbamsiisaa.\nkeysaawuu gaa ammoo kan lubbuqabeysaa.\nmalaykaa rahmataas manarraa fageysaa\nnabiin lolee kaasee fooxaa warreetiisaa\nhundaawu eeggadhaa salaata sirreysaa.\nsalaata eeggadhaa dhaamsa obboleysaa."
+      }
+    },
+    {
+      "id": "congregational_prayer",
+      "arabic_title": "صلاة الجماعة",
+      "oromo_title": "Salaata Jamaa'aa (Gamtaa)",
+      "description": "Salaanni jamaa'aa sadarkaa guddaa qabdi. Guyyarra isiidhaaf jecha muslimtoonni masgiidatti walitti qabaman. Kuni dirqama Rabbiin isaanirra kaaye. Salaanni jamaa'aa namaaf baay'ifamti.",
+      "hadiths": [
+        {
+          "arabic": "عَنْ عَبْدِ اللَّهِ بْنِ عُمَرَ رضي الله عنهما: أَنَّ رَسُولَ اللَّهِ - صلى الله عليه وسلم - قَالَ: ((صَلاةُ الْجَمَاعَةِ أَفْضَلُ مِنْ صَلاةِ الْفَذِّ بِسَبْعٍ وَعِشْرِينَ دَرَجَةً)).",
+          "oromo": "Abdullaah bin Umar (r.a.) irraa odeeffamee Ergamaan Rabbii (s.a.w.) ni jedhan: 'Salaanni jamaa'aa salaata kophaa irra sadarkaa digdamii torbaan caala.'"
+        },
+        {
+          "arabic": "عَنْ أَبِي هُرَيْرَةَ - رضي الله عنه - قَالَ: قَالَ رَسُولُ اللَّهِ - صلى الله عليه وسلم -: ((صَلاةُ الرَّجُلِ فِي جَمَاعَةٍ تُضَعَّفُ عَلَى صَلاتِهِ فِي بَيْتِهِ وَفِي سُوقِهِ خَمْساً وَعِشْرِينَ ضِعْفاً، وَذَلِكَ: أَنَّهُ إذَا تَوَضَّأَ، فَأَحْسَنَ الْوُضُوءَ. ثُمَّ خَرَجَ إلَى الْمَسْجِدِ لا يُخْرِجُهُ إلا الصَّلاةُ لَمْ يَخْطُ خَطْوَةً إلا رُفِعَتْ لَهُ بِهَا دَرَجَةٌ، وَحُطَّ عَنْهُ خَطِيئَةٌ. فَإِذَا صَلَّى لَمْ تَزَلْ الْمَلائِكَةُ تُصَلِّي عَلَيْهِ، مَا دَامَ فِي مُصَلاهُ: اللَّهُمَّ صَلِّ عَلَيْهِ، اللَّهُمَّ اغْفِرْ لَهُ، اللَّهُمَّ ارْحَمْهُ، وَلا يَزَالُ فِي صَلاةٍ مَا انْتَظَرَ الصَّلاةَ)).",
+          "oromo": "Abuu Hurayraa (r.a.) irraa odeeffamee Ergamaan Rabbii (s.a.w.) ni jedhan: 'Salaanni namichaa kan jamaa'aa keessaa salaata isaa kan mana isaa fi magaalaa isaa keessaa irra dachaa digdamii shan dachaafamaaf...'"
+        },
+        {
+          "arabic": "عَنْ أَبِي هُرَيْرَةَ رضي الله عنه - قَالَ: قَالَ رَسُولُ اللَّه- صلى الله عليه وسلم -: ((أَثْقَلُ الصَّلاةِ عَلَى الْمُنَافِقِينَ: صَلاةُ الْعِشَاءِ، وَصَلاةُ الْفَجْرِ. وَلَوْ يَعْلَمُونَ مَا فِيهَا لأَتَوْهُمَا وَلَوْ حَبْوًا...))",
+          "oromo": "Abuu Hurayraa (r.a.) irraa odeeffamee Ergamaan Rabbii (s.a.w.) ni jedhan: 'Irra ulfaataan salaataa munaafiqoota irratti salaata Ishaatii fi salaata Fajriiti. Odoo waan isaan lamaan keessa jiru beekanii odoma siquun ta'eeyyuu ni dhufu ture...'"
+        }
+      ],
+      "subtopics": [
+        {
+          "arabic_title": "تسوية الصفوف",
+          "oromo_title": "Saffii diriirsuu",
+          "explanation": "Saffii salaataa sirreessuu barbaachisa. Walqixxaawuufii walitti maxxananii banana akka nama jiddutti hin hafne godhuu barbaachisa.",
+          "hadiths": [
+            {
+              "arabic": "سَوُّوا صُفُوفَكُمْ، فَإِنَّ تَسْوِيَةَ الصُّفُوفِ مِنْ تَمَامِ الصَّلاةِ",
+              "oromo": "Saffii keessan sirreessaa! Sababni isaas saffii sirreessuun salaanni guutuu ta'uu irraayyi."
+            },
+            {
+              "arabic": "لَتُسَوُّنَّ صُفُوفَكُمْ أَوْ لَيُخَالِفَنَّ اللَّهُ بَيْنَ وُجُوهِكُمْ",
+              "oromo": "Hiriira keessan wal-qixxeessitu! Yookiin immoo Rabbiin jidduu kallattii keessanii wal-dhabsiisa."
+            }
+          ]
+        },
+        {
+          "arabic_title": "موقف الصبيان والنساء",
+          "oromo_title": "Dhaabbata joolleefii dubartii",
+          "explanation": "Salaata jamaa'aa keessatti dhiirti (namni gurguddaan) gama duraa dhaabbatan. Isaanitti aanee joolleetu dhaabbata, isaanitti aanee dubartootaatu dhaabbata.",
+          "hadith": "Hadiisa Anas bin Maalik (r.a.): Anii fi yatiimni tokko duuba isaanii hiriirre. Dulloomtuun immoo duuba keenya. Raka'aa lama nuuf salaatanii ergasii gara mana isaanii gara galan."
+        },
+        {
+          "arabic_title": "الواحد يقوم عن يمين إمامه",
+          "oromo_title": "Namni tokkichi mirga imaamaati dhaabbata",
+          "explanation": "Namni lama yoo jamaa'ah wajji salaatan tokko imaama tahee salaachisa. Kuun isatti hidhatee mirga isaa dhaabbata.",
+          "hadith": "Hadiisa Abdullaah bin Abbaas (r.a.): Bitaa isaaniitiinin dhaabbadhe. Mataa koo qabanii gara mirgaatiin na dhaaban."
+        }
+      ]
+    },
+    {
+      "id": "witr_prayer",
+      "arabic_title": "الوِتْرِ",
+      "oromo_title": "Salaata Witrii",
+      "description": "Salaanni witrii sunnaa jabeeyfamtuudha. Galgala eega ishaa'ii salaatanirraa kaasee hanga fajriin bahutti yeroo salaata witriiti. Raka'aa 1rraa kaasee hanga raka'aa 11tti taati. Qarii taati (1, 3, 5, 7, 9, 11).",
+      "hadiths": [
+        {
+          "arabic": "مَثْنَى، مَثْنَى. فَإِذَا خَشِيَ أَحَدُكُمْ الصُّبْحَ صَلَّى وَاحِدَةً. فَأَوْتَرَتْ لَهُ مَا صَلَّى... اجْعَلُوا آخِرَ صَلاتِكُمْ بِاللَّيْلِ وِتْراً",
+          "oromo": "Lama lamaan salaataa. Tokkoon keessan yeroo subhii sodaate raka'aa tokko salaata. Waan inni salaatee dabarse mango (witrii) isaaf gooti... Dhuma salaata keessanii kan halkanii witrii godhaa."
+        },
+        {
+          "arabic": "مِنْ كُلِّ اللَّيْلِ أَوْتَرَ رَسُولُ اللَّهِ - صلى الله عليه وسلم -: مِنْ أَوَّلِ اللَّيْلِ، وَأَوْسَطِهِ، وَآخِرِهِ. وَانْتَهَى وِتْرُهُ إلَى السَّحَرِ",
+          "oromo": "Halkan hunda irraayyuu Ergamaan Rabbii (s.a.w.) witrii sagadaniiru: jalqaba halkanii, walakkaa isaa yookiin dhuma isaa irraa. Witriin isaaniis hanga suhurii (obboroo) turteetti."
+        }
+      ]
+    },
+    {
+      "id": "prayer_of_traveler",
+      "oromo_title": "Salaata warra rakkoo qabanii (Imala)",
+      "subtopics": [
+        {
+          "arabic_title": "جمع الصلاة في السفر",
+          "oromo_title": "Imala keessatti salaata walitti qabuu",
+          "explanation": "Namni karaa deemuu salaata zuhriifii asrii walitti qabuu dandaya. Yoo fedhe duratti zuhrirratti yoo fedhe duubatti asrirratti. Magriibaafii ishaais akkasumatti yookaa duratti magriibarratti yookaa duubatti ishaa'irratti walitti qabee salaata. Roobaaf jecha walitti qabuulleen ni taha."
+        },
+        {
+          "arabic_title": "قصر الصلاة في السفرِ",
+          "oromo_title": "Imala keessatti salaata gabaabsuu",
+          "explanation": "Namni imala deemu salaatoowwan raka'aa afur afurii lama lamatti gadi gabaabsee salaatuun hayyamamee jira. Zuhrii, asriifii ishaa'ii raka'aa lama lamatti gabaabsee salaata."
+        },
+        {
+          "arabic_title": "متى يتم المسافر؟",
+          "oromo_title": "Musaafirri yoom guutee salaata?",
+          "conditions": [
+            "1- Yoo warra biyyaatti hidhate akkuma isaan guutanitti guuta. Imaama jala deemuun barbaachisaa waan taheef.",
+            "2- Yoo nama itti hidhate kana nama karaa deemu moo kan biyya taa'uu adda wallaalee shakes ni guuta.",
+            "3- Salaata biyyatti jalaa dabartee osoo karaa deemuu yoo yaadate guuteeti salaata, yeroon isiin isarratti dirqama taate sun yeroo guutu waan taateef."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jumuah_prayer",
+      "arabic_title": "الجمعة",
+      "oromo_title": "Jum'ah",
+      "description": "Guyyaan jum'aa muslimtootaaf sadarkaa qaba, iida torbaaniiti. Salaanni jum'ah raka'aa lama, khuxbaa lama qabdi. Ganamaan gara salaata deemuun ajrii guddaa qaba.",
+      "khutbah": {
+        "arabic_title": "الخطبة",
+        "oromo_title": "Khuxbaa",
+        "details": "Khuxbaafii salaata namummaan tokko xumuruu barbaachisa. Khuxbaa keessatti sagalee olfuudhee ummata gorsuu qaba. Du'aa'ii muslimtootaa kadhata. Khuxbaa dhaabbatee godha, jiddutti taa'ee tan lammeessaatis olka'ee godha. Khuxbaan boodaa tan duraarra gabaabduu taati."
+      },
+      "sunnahs": [
+        "1- Ganamaan gara salaata jum'ah deemuun barbaachisaadha.",
+        "2- Guyyaa jum'ataa qaama dhiqachuun barbaachisaadha.",
+        "3- Qulqulleefachuufii urgeeffachuun barbaachisaadha, qeensa cirachuufii rifeensota haaduun barbaachisu haadachuu.",
+        "4- Uffata bareedaa uffachuun barbaachisa.",
+        "5- Halkaniif guyyaa jum'ah salawaata nabiyyirratti buusuu heddummeessuu.",
+        "6- Salaata fajrii ganama jum'ah irratti suuraa sajdah fii suratul insaan qara'uu, guyyaa jum'ah ammo suuratul kahfi qara'uu.",
+        "7- Guyyaa jum'aatis tahee guyyaa biroo namni masgiida seene osoo hin teenye raka'aa lama salaatuu qaba.",
+        "8- Du'aa'ii (kadhaa Rabbii) heddummeessuu barbaachisa."
+      ]
+    },
+    {
+      "id": "eid_prayers",
+      "arabic_title": "صلاة العيدين",
+      "oromo_title": "Salaata Iidaa lameen",
+      "description": "Ummata islaamaa biratti iida lamaatu jira: Iida Fixrii fi Iidul Adhaa. Salaanni iidaa waggaa 1ffaa hijraatti eegalamte.",
+      "time": "Yeroon salaata iidaa yogguu aduun baatee hanga ulee takka olfuudhamte (daqiiqaa 15) irraa kaasee hanga yeroo zuhrii jalatti dhihaatutti dhaabbatti. Iida adhaa ganamaan dursuu, kan fixrii ammoo tursiisuutu gaariidha.",
+      "etiquette": [
+        "Qaama dhiqachuu, uffata bareedaa uffachuu, dhiirri qofti shittoo godhachuu.",
+        "Guyyaa iida fixrii osoo salaatatti hin deemne waa nyaachuu; iida adhaa ammoo hanga salaatarraa deebi'anii nyaatarraa turuu.",
+        "Ganamaan gama dirree iidaa bahuufi yoo dandayame miilaan deemuu.",
+        "Karaa tokkoon salaata dhaqanii karaa birootiin galuu.",
+        "Dhiirri sagalee ol fuudhee takbiiraa jechuu."
+      ],
+      "takbir_formula": {
+        "arabic": "الله أكبر، الله أكبر، الله أكبر، لا إله إلا الله، والله أكبر الله أكبر، ولله الحمد",
+        "transliteration": "Allaahu akbar, Allaahu akbar, Allaahu akbar, Laailaaha illallaahu, wallaahu akbar, Allaahu akbar, walillaahil hamdu."
+      },
+      "how_to_pray": "Salaanni iidaa raka'aa lama qabdi, azaanaa fi iqaamaan hin qabdu, khuxbaa dura salaatamti. Raka'aa duraa keessatti eega takbiiraa hidhannaatii yoggu torba Allaahu akbar jedhama. Raka'aa lammaffaatti yoggu shan Allaahu akbar jedhama. Raka'aa duraatti suratul a'ilaa kan lammeessaatti suratul gaashiyaa (yookaan qaaf fi qamar) qara'a.",
+      "greeting": "Wal'eebbisuu: 'Taqabbalallaahu minnaa wa minka' (Nuufii sirraayis Rabbiin haa qeebalu)."
+    },
+    {
+      "id": "eclipse_prayer",
+      "arabic_title": "صلاة الخسوف",
+      "oromo_title": "Salaata Kusuufa (Gaaddiddeessuu)",
+      "description": "Salaatni kusuufaa salaata yeroo ji'aafii aduun dukkanooyte salaatamu. Raka'aa lama tan rukuu'a afuriifii sujuuda afur qabdu. Dhaabbii, rukuu'aa fi sujuuda ni dheeressan, ergasii khuxbaa godhanii du'aa'ii fi sadaqaa heddummeessan."
+    },
+    {
+      "id": "rain_prayer",
+      "arabic_title": "الإستسقاء",
+      "oromo_title": "Salaata Istisqaa'a (Kadhaa roobaa)",
+      "description": "Yeroo bonni jabeeysee roobni dhabame bahanii salaata kadhaa roobaa salaatan. Raka'aa lama, salaatuma iidaati fakkaatti. Salaata booda imaamni khuxbaa takka godha, istigfaara heddummeessa, afrii/hansoolaa isaa garagalcha.",
+      "duas": [
+        "Allaahumma agisnaa (Yaa Rabbi nuuf roobsi)",
+        "Allaahumma asqinaa geysan mugiisan marii'an mariiagn agjilan geyra aajilin naafi'an geyra daarrin",
+        "Allaahumma antallaahu laa ilaaha illaa anta, antal ganiyyu wanahnul fuqaraau, anzil aleynal geysa waj'al maa anzalta lanaa quwwatan wabalaagan ilaa hiin.",
+        "Yeroo roobni roobu: Allaahumma sayyiban naafi'an",
+        "Yoo roobni guddate: Allaahumma hawaaleynaa walaa aleynaa, allaahumma alazziraabi wal'aakaam wabuxuunil owdiyaa wa manaabitishajar"
+      ]
+    },
+    {
+      "id": "fear_prayer",
+      "arabic_title": "صلاة الخوف",
+      "oromo_title": "Salaata Sodaa",
+      "description": "Yeroo sodaa kan akka duula bahanii fuuldura diinaa dhaabbataniifaa gareen tokko imaama waliin raka'aa tokko salaatee gareen biraa diina eega, ergasii wal jijjiiranii guuttatu."
+    },
+    {
+      "id": "funeral_rites",
+      "arabic_title": "الجنائز",
+      "oromo_title": "Seera Janaazaa",
+      "overview": "Nama yeroo du'atti jiru shahaadaa qabsiisan. Eega du'e ijaafii afaan walitti qaban. Janaazaa qopheessuun dhiiquu, kafanuu, irratti salaatuufii awwaaluu ufkeessaa qaba.",
+      "subtopics": [
+        {
+          "arabic_title": "غسل الميت",
+          "oromo_title": "Janaazaa Dhiquu",
+          "details": "Yoggu sadihi yookaa shan yookaa torba bishaaniifii qurquraan dhiqan, tan boodatti kaafuur godhan. Mirgaan eegalu. Jaarsi jaartii, jaartiinis jaarsa ni dhiqxi. Shahiidni hin dhiqamu. Daaimni garaa bahe yoo ji'a afur gaye dhiqamee irratti salaatama."
+        },
+        {
+          "arabic_title": "تكفين الميت",
+          "oromo_title": "Janaazaa Kafanuu",
+          "details": "Uffata adii qulqulluun kafanama. Dhiirti marxoofii hansoola lamaan kafanamti. Dubartiin marxoo, guftaa, qamisaafii hansoolaa lamaan kafanamti. Namni ihraama keessa jiru urgooftuu hin dibamu, mataa fi fuulli isaa hin haguugamu."
+        },
+        {
+          "arabic_title": "الصلاة على الميت وكيفية الصلاة",
+          "oromo_title": "Janaazaa Irratti Salaatuu fi Akkaataa Isaa",
+          "details": "Fardii kifaayaati. Imaamni dhiira sirrii mataa, dubartii sirrii mudhii dhaabbata. Takbiiraa 4 qabdi: 1ffaa booda Faatihaa qara'a; 2ffaa booda Salawaata nabiyyirratti buusa; 3ffaa booda nama du'eef du'aa'ii godha; 4ffaa booda 'Allaahumma laa tahrimnaa ajrahuu walaa taftinnaa ba'idahu' jedhee salaammata.",
+          "dua_for_deceased": "Allaahummagfir lahuu warhamhu, wa'aafihi wa afu anhu, wa akrim nuzulahu, wawassi'i madkalahuu, wagsilhu bilmaa'i wassalji walbarad, wanaqqihi minal kaxaayaa kamaa yunaqqaa assowbul abyadu mina ddanas, wa abdilhu daaran keyran min daarihii, wa ahlan keyran minahlihii, wa zowjan keyran minzowjihii, wa adkhilhul jannah, wa aizhu min azaabil qabri wa azaabinnaar."
+        },
+        {
+          "arabic_title": "دفن الموتى",
+          "oromo_title": "Janaazaa Awwaaluu",
+          "details": "Janaazaa daddafanii geggeessuu barbaachisa. Sagalee gadi qabachaati deemaniin. Dubartiin janaazaan wajji hin deemtu. Namni janaazaa arge hanga lafa kaayamtutti dhaabbata."
+        },
+        {
+          "arabic_title": "القبر",
+          "oromo_title": "Qabrii",
+          "details": "Gadi fageessanii bal'isanii qotan, lahdii godhan. Reeffi mirgarratti qiblatti fuula deeffamee ciibsama. Qabrii hanga taakkuu takka olfuudhan. Qabrirratti jaaruun, masgiida irratti jaaruun, irra taa'uun, irra deemuu fi qabrirratti Qur'aana qara'uun dhoowwaadha. Awwaalcha booda: 'Astaghfiruu li-akhiikum wa saluu lahuu bittathbiit fa-innahul aana yus'al' jedhanii araaramaa fi sabaata kadhatu."
+        },
+        {
+          "arabic_title": "التعزية وأحكامها",
+          "oromo_title": "Seera Taaziyaa",
+          "details": "Nama namni irra du'e itti dhaqanii jajjabeessuu fi sabbarsiisuudha. Firaafii ollaan maatii duuti itti galteef nyaata godhanii fiduufiin sunnaadha. Booyinsi aaraafii dallansuun wajji tahuu hin qabu; iyya, mallaa ufdhawuu, uffata dhoosuu fi uf abaaruun dhoowwaadha."
+        }
+      ]
+    }
+  ]
+}
