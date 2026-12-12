@@ -679,7 +679,7 @@
           </div>
           <div>
             <label for="inputStreamUrl">Radio Stream URL (HTTPS)</label>
-            <input id="inputStreamUrl" type="url" placeholder="https://..." />
+            <input id="inputStreamUrl" type="url" placeholder="https://stream.zeno.fm/rqx24qj7offvv" />
           </div>
         </div>
         <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
@@ -739,7 +739,7 @@
       placeLabel: "Adaamaa, Ethiopia",
       latitude: 8.54,
       longitude: 39.27,
-      streamUrl: "",
+      streamUrl: "https://stream.zeno.fm/rqx24qj7offvv",
       news: [
         {
           id: "n-1",
@@ -767,6 +767,7 @@
         return {
           ...structuredClone(DEFAULT_STATE),
           ...parsed,
+          streamUrl: parsed.streamUrl || DEFAULT_STATE.streamUrl,
           latitude: Number.isFinite(Number(parsed.latitude)) ? Number(parsed.latitude) : DEFAULT_STATE.latitude,
           longitude: Number.isFinite(Number(parsed.longitude)) ? Number(parsed.longitude) : DEFAULT_STATE.longitude,
           news: Array.isArray(parsed.news) && parsed.news.length ? parsed.news : structuredClone(DEFAULT_STATE.news)
@@ -917,10 +918,6 @@
       }[c]));
     }
 
-    function escapeAttr(s) {
-      return String(s).replace(/"/g, "&quot;");
-    }
-
     function renderNews() {
       const top = state.news[0] || DEFAULT_STATE.news[0];
       document.getElementById("featuredHeadline").textContent = top.title;
@@ -978,12 +975,9 @@
 
     playBtn.addEventListener("click", async () => {
       if (!isPlaying) {
-        if (!state.streamUrl) {
-          showToast("Radio Stream URL galchi (⚙️ keessatti).");
-          return;
-        }
+        const url = state.streamUrl || DEFAULT_STATE.streamUrl;
         try {
-          audioEl.src = state.streamUrl;
+          audioEl.src = url;
           await audioEl.play();
           isPlaying = true;
           syncRadioUi();
@@ -1023,7 +1017,7 @@
       if (place) state.placeLabel = place;
       if (Number.isFinite(lat) && lat >= -90 && lat <= 90) state.latitude = lat;
       if (Number.isFinite(lng) && lng >= -180 && lng <= 180) state.longitude = lng;
-      state.streamUrl = url;
+      state.streamUrl = url || DEFAULT_STATE.streamUrl;
       saveState();
       updateClockAndPrayers();
       showToast("Ol-kaa'ameera.");
@@ -1080,6 +1074,7 @@
         state = {
           ...structuredClone(DEFAULT_STATE),
           ...next,
+          streamUrl: next.streamUrl || DEFAULT_STATE.streamUrl,
           latitude: Number.isFinite(Number(next.latitude)) ? Number(next.latitude) : state.latitude,
           longitude: Number.isFinite(Number(next.longitude)) ? Number(next.longitude) : state.longitude,
           news: Array.isArray(next.news) && next.news.length ? next.news : state.news
