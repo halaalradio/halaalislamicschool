@@ -3,223 +3,464 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Halaal Media — Web Control & Dashboard</title>
+  <title>Halaal Radio FM — Halaal Media</title>
   <style>
     :root {
-      --green: #005336;
-      --deep-green: #003626;
-      --gold: #d4af37;
-      --cream: #f8f7ee;
+      --bg-dark: #062a1d;
+      --green-mid: #0c4d35;
+      --green-light: #167a54;
+      --gold: #e6c245;
+      --gold-soft: rgba(230, 194, 69, 0.35);
+      --cream: #f7f6ef;
       --card: #ffffff;
-      --border: #e2decb;
-      --text: #1b2420;
-      --muted: #5c6862;
+      --border: #e3dfd0;
+      --text: #15211b;
+      --muted: #5d6a63;
+      --red: #d62839;
+      --play-green: #22b14c;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: var(--cream);
+      background: linear-gradient(180deg, #073323 0%, #0b4630 340px, var(--cream) 340px, var(--cream) 100%);
       color: var(--text);
-      padding-bottom: 84px;
+      padding-bottom: 92px;
+      min-height: 100vh;
     }
 
-    .header {
-      background: linear-gradient(135deg, var(--deep-green), var(--green));
-      color: #fff;
-      padding: 22px 20px 26px;
-      border-bottom-left-radius: 24px;
-      border-bottom-right-radius: 24px;
-      box-shadow: 0 6px 20px rgba(0, 54, 38, 0.18);
+    .app-wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 12px 12px 0;
     }
 
-    .header-top {
+    /* TOP RADIO BAR */
+    .top-radio-bar {
+      background: linear-gradient(90deg, #073826, #0d5b3e, #073826);
+      border: 1.5px solid var(--gold);
+      border-radius: 999px;
+      padding: 7px 12px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
     }
 
-    .brand h1 {
-      font-size: 24px;
-      font-weight: 800;
-      letter-spacing: 0.4px;
-    }
-
-    .brand p {
-      font-size: 13px;
-      color: #ebe8d3;
-      margin-top: 4px;
-    }
-
-    .lang-group {
+    .top-left-badges {
       display: flex;
-      gap: 6px;
-      background: rgba(255, 255, 255, 0.14);
-      padding: 4px;
-      border-radius: 10px;
+      align-items: center;
+      gap: 8px;
     }
 
-    .lang-btn {
-      border: none;
-      background: transparent;
-      color: #fff;
-      padding: 6px 10px;
-      border-radius: 7px;
-      font-size: 12px;
-      font-weight: 700;
+    .circle-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      background: #fff;
+      color: var(--bg-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 15px;
       cursor: pointer;
+      flex-shrink: 0;
     }
 
-    .lang-btn.active {
-      background: var(--gold);
-      color: var(--deep-green);
+    .badge-menu {
+      background: linear-gradient(135deg, #6b21a8, #c026d3);
+      color: #fff;
+      font-size: 17px;
     }
 
-    .clock-box {
-      margin-top: 16px;
-      background: rgba(0, 0, 0, 0.22);
-      border: 1px solid rgba(212, 175, 55, 0.35);
-      border-radius: 16px;
-      padding: 14px 16px;
+    .badge-emblem {
+      background: radial-gradient(circle, #fff 55%, #16a34a 56%, #dc2626 100%);
+      font-size: 9px;
+      text-align: center;
+      line-height: 1.05;
+    }
+
+    .top-center {
+      text-align: center;
+      color: #fff;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .station-name {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .on-air-sub {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      color: #6ee7b7;
+      margin-top: 1px;
+    }
+
+    .on-air-sub.paused {
+      color: #fca5a5;
+    }
+
+    .play-fab {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 2px solid #bbf7d0;
+      background: radial-gradient(circle at 30% 30%, #34d399, var(--play-green));
+      color: #fff;
+      font-size: 16px;
+      font-weight: 900;
+      cursor: pointer;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    /* CLOCK + NEXT PRAYER ROW */
+    .hero-row {
+      display: grid;
+      grid-template-columns: 168px 1fr;
+      gap: 10px;
+      margin-top: 12px;
+      align-items: stretch;
+    }
+
+    .clock-ring {
+      background: radial-gradient(circle at center, #0a442f 0%, #05261a 100%);
+      border: 3px solid var(--gold);
+      border-radius: 50%;
+      aspect-ratio: 1 / 1;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.32);
+    }
+
+    .clock-kicker {
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: var(--gold);
+      text-transform: uppercase;
     }
 
     .clock-time {
-      font-size: 26px;
-      font-weight: 800;
+      font-size: 16px;
+      font-weight: 900;
+      margin-top: 4px;
       color: #fff;
     }
 
     .clock-date {
-      font-size: 13px;
-      color: #ebe8d3;
-      margin-top: 2px;
+      font-size: 10px;
+      color: #d1fae5;
+      margin-top: 3px;
     }
 
-    .next-prayer-pill {
-      background: var(--gold);
-      color: var(--deep-green);
+    .clock-loc {
+      font-size: 9.5px;
+      color: #fde68a;
+      margin-top: 4px;
+      font-weight: 700;
+    }
+
+    .next-prayer-card {
+      background: linear-gradient(135deg, rgba(6, 42, 29, 0.92), rgba(14, 92, 63, 0.9));
+      border: 2px solid var(--gold);
+      border-radius: 18px;
+      padding: 14px 14px;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .next-label {
+      font-size: 11px;
       font-weight: 800;
-      font-size: 13px;
-      padding: 8px 14px;
+      letter-spacing: 0.9px;
+      color: #fde68a;
+      text-transform: uppercase;
+    }
+
+    .next-prayer-main {
+      font-size: 21px;
+      font-weight: 900;
+      color: #fff;
+      margin-top: 6px;
+    }
+
+    .countdown-pill {
+      margin-top: 8px;
+      background: rgba(0, 0, 0, 0.36);
+      border: 1px solid var(--gold-soft);
+      color: #fef08a;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
       border-radius: 999px;
     }
 
-    .container {
-      max-width: 820px;
-      margin: 18px auto 0;
-      padding: 0 16px;
+    /* PRAYER RINGS PANEL */
+    .prayers-panel {
+      margin-top: 12px;
+      background: linear-gradient(180deg, #083b28, #05261a);
+      border: 2px solid var(--gold);
+      border-radius: 20px;
+      padding: 10px 10px 12px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.24);
     }
 
+    .prayers-heading {
+      text-align: center;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      color: #fde68a;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .prayer-rings-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+
+    .prayer-ring-item {
+      background: radial-gradient(circle, #0e583d 0%, #052519 100%);
+      border: 2px solid #22c55e;
+      box-shadow: inset 0 0 0 2px var(--gold);
+      border-radius: 50%;
+      aspect-ratio: 1 / 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 4px;
+    }
+
+    .prayer-ring-item.next {
+      border-color: var(--gold);
+      box-shadow: 0 0 12px rgba(230, 194, 69, 0.65), inset 0 0 0 2px #fff;
+    }
+
+    .p-name {
+      font-size: 11px;
+      font-weight: 800;
+      color: #6ee7b7;
+    }
+
+    .p-time {
+      font-size: 10.5px;
+      font-weight: 900;
+      color: #fde047;
+      margin-top: 2px;
+    }
+
+    /* NEWS FEED CARD */
+    .news-card {
+      margin-top: 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    }
+
+    .news-top-bar {
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px solid #ece8d8;
+      flex-wrap: wrap;
+    }
+
+    .pill-gold {
+      background: var(--gold);
+      color: var(--bg-dark);
+      font-size: 11px;
+      font-weight: 900;
+      padding: 4px 10px;
+      border-radius: 6px;
+      letter-spacing: 0.6px;
+    }
+
+    .world-live-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--muted);
+    }
+
+    .live-red-pill {
+      background: var(--red);
+      color: #fff;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .news-hero-wrap {
+      position: relative;
+      background: #102a20;
+      min-height: 195px;
+    }
+
+    .news-hero-img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .news-hero-tag {
+      position: absolute;
+      left: 12px;
+      bottom: 12px;
+      background: rgba(12, 34, 26, 0.85);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      padding: 5px 10px;
+      border-radius: 6px;
+    }
+
+    .news-body-box {
+      padding: 14px 16px;
+    }
+
+    .news-kicker {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .news-headline {
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.35;
+      color: var(--text);
+      margin-top: 6px;
+    }
+
+    .news-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .news-footer-meta {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid #efece0;
+      display: flex;
+      justify-content: space-between;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.7px;
+      color: var(--muted);
+    }
+
+    .hatattama-box {
+      margin: 0 14px 14px;
+      border: 1.5px solid #2dd4bf;
+      background: #f0fdfa;
+      border-radius: 12px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow: hidden;
+    }
+
+    .hatattama-badge {
+      background: #be123c;
+      color: #fff;
+      font-size: 10px;
+      font-weight: 900;
+      padding: 4px 8px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    .hatattama-text {
+      font-size: 12px;
+      font-weight: 700;
+      color: #134e4a;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .station-banner-footer {
+      text-align: center;
+      padding: 10px 8px 4px;
+    }
+
+    .station-banner-footer .b-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: #eab308;
+    }
+
+    .station-banner-footer .b-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* ADMIN & JSON PANELS */
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 16px;
-      margin-bottom: 14px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      margin-top: 14px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
     }
 
     .card-title {
       font-size: 16px;
-      font-weight: 700;
-      color: var(--green);
-      margin-bottom: 10px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .muted {
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    .radio-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-top: 8px;
-    }
-
-    .radio-status {
-      font-weight: 700;
-      font-size: 14px;
-    }
-
-    .btn {
-      border: none;
-      border-radius: 10px;
-      padding: 10px 16px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn-primary {
-      background: var(--green);
-      color: #fff;
-    }
-
-    .btn-gold {
-      background: var(--gold);
-      color: var(--deep-green);
-    }
-
-    .btn-outline {
-      background: transparent;
-      color: var(--green);
-      border: 1px solid var(--green);
-    }
-
-    .prayer-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
-      gap: 10px;
-      margin-top: 10px;
-    }
-
-    .prayer-item {
-      background: var(--cream);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      text-align: center;
-    }
-
-    .prayer-item.next {
-      border-color: var(--gold);
-      background: #fffbeb;
-    }
-
-    .prayer-name {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--muted);
-    }
-
-    .prayer-val {
-      font-size: 16px;
       font-weight: 800;
-      color: var(--deep-green);
-      margin-top: 4px;
+      color: var(--green-mid);
+      margin-bottom: 10px;
     }
 
     .form-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-      margin-top: 10px;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
     }
 
     label {
@@ -230,147 +471,203 @@
       margin-bottom: 4px;
     }
 
-    input, select, textarea {
+    input, textarea {
       width: 100%;
       padding: 9px 11px;
       border-radius: 10px;
-      border: 1px solid #cbd2ce;
-      font-size: 14px;
-      background: #fff;
+      border: 1px solid #cbd5cf;
+      font-size: 13px;
       color: var(--text);
+      background: #fff;
     }
 
     textarea { min-height: 76px; resize: vertical; }
 
-    .news-item {
-      border-top: 1px solid var(--border);
-      padding-top: 10px;
-      margin-top: 10px;
-    }
-
-    .news-item:first-child {
-      border-top: none;
-      padding-top: 0;
-      margin-top: 0;
-    }
-
-    .bottom-nav {
-      position: fixed;
-      bottom: 12px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: calc(100% - 24px);
-      max-width: 796px;
-      background: var(--deep-green);
-      color: #fff;
-      border-radius: 18px;
-      padding: 8px;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
-    }
-
-    .nav-btn {
-      background: transparent;
-      color: #dce4df;
+    .btn {
       border: none;
-      padding: 10px 8px;
-      border-radius: 12px;
-      font-size: 13px;
-      font-weight: 700;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 12.5px;
+      font-weight: 800;
       cursor: pointer;
     }
 
-    .nav-btn.active {
+    .btn-primary { background: var(--green-mid); color: #fff; }
+    .btn-gold { background: var(--gold); color: var(--bg-dark); }
+    .btn-outline { background: transparent; color: var(--green-mid); border: 1px solid var(--green-mid); }
+
+    /* BOTTOM PILL BAR */
+    .bottom-pill-nav {
+      position: fixed;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 20px);
+      max-width: 756px;
+      background: #141c18;
+      border: 1px solid rgba(230, 194, 69, 0.35);
+      border-radius: 999px;
+      padding: 6px;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 6px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+      z-index: 50;
+    }
+
+    .pill-nav-btn {
+      border: none;
+      border-radius: 999px;
+      padding: 8px 10px;
+      background: transparent;
+      color: #d1d5db;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .pill-nav-btn.active {
+      background: #374128;
+      color: #fff;
+    }
+
+    .mini-avatar {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
       background: var(--gold);
-      color: var(--deep-green);
+      color: var(--bg-dark);
+      font-size: 11px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .hidden { display: none; }
 
     .toast {
       position: fixed;
-      top: 16px;
-      right: 16px;
-      background: var(--deep-green);
+      top: 14px;
+      right: 14px;
+      background: var(--bg-dark);
       color: #fff;
       border-left: 4px solid var(--gold);
-      padding: 12px 16px;
+      padding: 10px 14px;
       border-radius: 10px;
-      font-size: 13px;
-      font-weight: 600;
+      font-size: 12.5px;
+      font-weight: 700;
       z-index: 999;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+    }
+
+    @media (max-width: 480px) {
+      .hero-row { grid-template-columns: 146px 1fr; }
+      .clock-time { font-size: 14px; }
+      .next-prayer-main { font-size: 18px; }
+      .p-name { font-size: 9.5px; }
+      .p-time { font-size: 9px; }
     }
   </style>
 </head>
 <body>
   <div id="toast" class="toast hidden"></div>
 
-  <header class="header">
-    <div class="header-top">
-      <div class="brand">
-        <h1>HALAAL MEDIA</h1>
-        <p id="subtitleText">Odeeffannoo • Sagantaa • Raadiyoo • TV</p>
+  <div class="app-wrap">
+    <!-- TOP RADIO BAR -->
+    <div class="top-radio-bar">
+      <div class="top-left-badges">
+        <button id="btnTopMenu" class="circle-badge badge-menu" title="Bulchiinsa">☰</button>
+        <div class="circle-badge badge-emblem">HM<br/>LIVE</div>
       </div>
-      <div class="lang-group">
-        <button class="lang-btn active" data-lang="om">OM</button>
-        <button class="lang-btn" data-lang="en">EN</button>
-        <button class="lang-btn" data-lang="ar">AR</button>
+
+      <div class="top-center">
+        <div class="station-name">Halaal Radio FM</div>
+        <div id="onAirSub" class="on-air-sub paused">PAUSED</div>
       </div>
+
+      <button id="btnToggleRadio" class="play-fab" title="Play / Pause">▶</button>
     </div>
 
-    <div class="clock-box">
-      <div>
-        <div id="clockDisplay" class="clock-time">--:--:--</div>
-        <div id="dateDisplay" class="clock-date">---</div>
-        <div id="locationDisplay" class="clock-date" style="margin-top:4px;">📍 ---</div>
-      </div>
-      <div id="nextPrayerBadge" class="next-prayer-pill">---</div>
-    </div>
-  </header>
-
-  <main class="container">
-    <!-- TAB 1: HOME & PRAYERS -->
+    <!-- HOME VIEW -->
     <section id="tab-home">
-      <div class="card">
-        <div class="card-title">
-          <span id="radioCardTitle">Raadiyoo Halaal Live</span>
-          <span id="radioStatus" class="radio-status">🔴 Raadiyoon Cufaa jira</span>
+      <div class="hero-row">
+        <div class="clock-ring">
+          <div class="clock-kicker">YEROO AMMAA</div>
+          <div id="clockDisplay" class="clock-time">--:--:--</div>
+          <div id="dateDisplay" class="clock-date">---</div>
+          <div id="locationDisplay" class="clock-loc">📍 Adaamaa, Ethiopia</div>
         </div>
-        <p id="radioDesc" class="muted">Tamsaasa kallattii sagalee Halaal Media.</p>
-        <div class="radio-row">
-          <button id="btnToggleRadio" class="btn btn-primary">▶ Tamsaasa Jalqabi</button>
-          <button id="btnUseBrowserGps" class="btn btn-outline">📍 Bakka Browser</button>
+
+        <div class="next-prayer-card">
+          <div class="next-label">🕌 SALAATA ITTI AANU</div>
+          <div id="nextPrayerTitle" class="next-prayer-main">Subhii — --:--</div>
+          <div id="countdownText" class="countdown-pill">Yeroo hafte: --:--:--</div>
         </div>
-        <audio id="radioAudio" preload="none" style="width:100%; margin-top:12px;" controls></audio>
       </div>
 
-      <div class="card">
-        <div class="card-title">
-          <span id="prayerCardTitle">Yeroo Salaataa Har'aa</span>
-          <span id="coordsBadge" class="muted">8.5400, 39.2700</span>
-        </div>
-        <div id="prayerGrid" class="prayer-grid"></div>
+      <div class="prayers-panel">
+        <div class="prayers-heading">🕌 YEROOWWAN SALAATAA</div>
+        <div id="prayerRingsRow" class="prayer-rings-row"></div>
       </div>
 
-      <div class="card">
-        <div class="card-title">
-          <span id="newsCardTitle">Oduu & Beeksisa Haaraa</span>
+      <div class="news-card">
+        <div class="news-top-bar">
+          <span class="pill-gold">HALAAL MEDIA</span>
+          <div class="world-live-group">
+            <span>WORLD NEWS</span>
+            <span class="live-red-pill">• LIVE</span>
+          </div>
         </div>
-        <div id="newsList"></div>
+
+        <div class="news-hero-wrap">
+          <img
+            id="newsHeroImg"
+            class="news-hero-img"
+            src="https://images.unsplash.com/photo-1540962351504-03099e0a754b?auto=format&fit=crop&w=900&q=70"
+            alt="Halaal Media News"
+          />
+          <div class="news-hero-tag">HATATAMAA | GLOBAL NEWS</div>
+        </div>
+
+        <div class="news-body-box">
+          <div class="news-kicker">LATEST NEWS • ODUU HAARAA</div>
+          <div id="featuredHeadline" class="news-headline">Baga nagaan gara Halaal Media dhuftan</div>
+          <div id="featuredSub" class="news-sub">Odeeffannoo, sagantaa, raadiyoo fi yeroo salaataa bakka tokkotti argadhaa.</div>
+
+          <div id="extraNewsList"></div>
+
+          <div class="news-footer-meta">
+            <span>HALAAL RADIO FM</span>
+            <span>NEWSROOM</span>
+          </div>
+        </div>
+
+        <div class="hatattama-box">
+          <span class="hatattama-badge">HATATAMAA</span>
+          <div id="hatattamaTicker" class="hatattama-text">
+            Tamsaasa kallattii Halaal Radio FM fi odeeffannoo haaraa hordofaa.
+          </div>
+        </div>
+
+        <div class="station-banner-footer">
+          <div class="b-title">Halaal Radio FM</div>
+          <div class="b-sub">Osoo hin dhaabatin tamsaasa irra jira</div>
+        </div>
       </div>
     </section>
 
-    <!-- TAB 2: ADMIN / CONTENT & SETTINGS -->
+    <!-- ADMIN VIEW -->
     <section id="tab-admin" class="hidden">
       <div class="card">
-        <div class="card-title" id="adminLocTitle">Qindaa'ina Bakka Jireenyaa & Raadiyoo</div>
+        <div class="card-title">Qindaa'ina Bakka Jireenyaa & Raadiyoo</div>
         <div class="form-grid">
           <div>
-            <label for="inputPlace" id="lblPlace">Maqaa Bakka / Magaalaa</label>
-            <input id="inputPlace" type="text" placeholder="Adama, Ethiopia" />
+            <label for="inputPlace">Maqaa Bakka</label>
+            <input id="inputPlace" type="text" placeholder="Adaamaa, Ethiopia" />
           </div>
           <div>
             <label for="inputLat">Latitude</label>
@@ -381,31 +678,33 @@
             <input id="inputLng" type="number" step="0.00001" />
           </div>
           <div>
-            <label for="inputStreamUrl" id="lblStream">Radio Stream URL (MP3/AAC/HLS)</label>
+            <label for="inputStreamUrl">Radio Stream URL (HTTPS)</label>
             <input id="inputStreamUrl" type="url" placeholder="https://..." />
           </div>
         </div>
         <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
-          <button id="btnSaveSettings" class="btn btn-primary">💾 Qindaa'ina Ol-kaa'i</button>
-          <button id="btnResetDefaults" class="btn btn-outline">↺ Deebisi (Default)</button>
+          <button id="btnSaveSettings" class="btn btn-primary">💾 Ol-kaa'i</button>
+          <button id="btnUseBrowserGps" class="btn btn-outline">📍 Bakka GPS</button>
+          <button id="btnResetDefaults" class="btn btn-outline">↺ Default</button>
         </div>
+        <audio id="radioAudio" preload="none" style="width:100%; margin-top:12px;" controls></audio>
       </div>
 
       <div class="card">
-        <div class="card-title" id="adminNewsTitle">Oduu / Beeksisa Haaraa Dabalii</div>
+        <div class="card-title">Oduu / Hatattamaa Haaraa Dabalii</div>
         <div class="form-grid">
           <div>
-            <label for="newsTitle" id="lblNewsTitle">Mata-duree</label>
+            <label for="newsTitle">Mata-duree Oduu</label>
             <input id="newsTitle" type="text" placeholder="Mata-duree oduu..." />
           </div>
           <div>
-            <label for="newsLink" id="lblNewsLink">Linkii (Filannoo)</label>
-            <input id="newsLink" type="url" placeholder="https://..." />
+            <label for="newsImage">URL Suuraa (Filannoo)</label>
+            <input id="newsImage" type="url" placeholder="https://..." />
           </div>
         </div>
         <div style="margin-top:10px;">
-          <label for="newsBody" id="lblNewsBody">Gabaasa / Barreeffama</label>
-          <textarea id="newsBody" placeholder="Barreeffama oduu ykn beeksisa..."></textarea>
+          <label for="newsBody">Gabaasa Gabaabaa</label>
+          <textarea id="newsBody" placeholder="Odeeffannoo ykn beeksisa..."></textarea>
         </div>
         <div style="margin-top:10px;">
           <button id="btnAddNews" class="btn btn-gold">➕ Oduu Dabali</button>
@@ -413,134 +712,51 @@
       </div>
     </section>
 
-    <!-- TAB 3: EXPORT / IMPORT JSON -->
+    <!-- JSON VIEW -->
     <section id="tab-data" class="hidden">
       <div class="card">
-        <div class="card-title" id="jsonCardTitle">Daataa Halaal Media (JSON State)</div>
-        <p id="jsonDesc" class="muted" style="margin-bottom:10px;">
-          Qindaa'inaa fi oduu keessoo appii kana bifa JSON dubbisuu, kopii gochuu, ykn galchuuf fayyadamaa.
-        </p>
+        <div class="card-title">Daataa Halaal Media (JSON)</div>
         <div style="margin-bottom:10px; display:flex; gap:8px; flex-wrap:wrap;">
           <button id="btnRefreshJson" class="btn btn-outline">🔄 Haaromsuu</button>
-          <button id="btnCopyJson" class="btn btn-primary">📋 Kopii Godhi</button>
-          <button id="btnApplyJson" class="btn btn-gold">✅ JSON Kanaan Bakka Buusi</button>
+          <button id="btnCopyJson" class="btn btn-primary">📋 Kopii</button>
+          <button id="btnApplyJson" class="btn btn-gold">✅ Bakka Buusi</button>
         </div>
         <textarea id="jsonBox" style="min-height:240px; font-family:monospace; font-size:12px;"></textarea>
       </div>
     </section>
-  </main>
+  </div>
 
-  <nav class="bottom-nav">
-    <button class="nav-btn active" data-tab="home" id="navHome">🏠 Jalqaba</button>
-    <button class="nav-btn" data-tab="admin" id="navAdmin">⚙️ Bulchiinsa</button>
-    <button class="nav-btn" data-tab="data" id="navData">{ } JSON</button>
+  <nav class="bottom-pill-nav">
+    <button class="pill-nav-btn active" data-tab="home">🏠</button>
+    <button class="pill-nav-btn" data-tab="admin">⚙️</button>
+    <button class="pill-nav-btn" data-tab="data"><span class="mini-avatar">HM</span></button>
   </nav>
 
   <script>
-    const STORAGE_KEY = "halaal_media_web_state_v1";
+    const STORAGE_KEY = "halaal_media_fm_state_v1";
 
     const DEFAULT_STATE = {
-      lang: "om",
-      placeLabel: "Adama, Ethiopia",
+      placeLabel: "Adaamaa, Ethiopia",
       latitude: 8.54,
       longitude: 39.27,
       streamUrl: "",
       news: [
         {
           id: "n-1",
-          title: "Baga nagaan gara Halaal Media dhuftan",
-          body: "Odeeffannoo, sagantaa, raadiyoo fi yeroo salaataa bakka tokkotti argadhaa.",
-          link: "",
+          title: "Baga nagaan gara Halaal Radio FM dhuftan",
+          body: "Odeeffannoo, yeroo salaataa fi tamsaasa raadiyoo bakka tokkotti hordofaa.",
+          imageUrl: "https://images.unsplash.com/photo-1540962351504-03099e0a754b?auto=format&fit=crop&w=900&q=70",
           date: "2026-12-13"
         }
       ]
     };
 
-    const I18N = {
-      om: {
-        subtitle: "Odeeffannoo • Sagantaa • Raadiyoo • TV",
-        radioCard: "Raadiyoo Halaal Live",
-        radioDesc: "Tamsaasa kallattii sagalee Halaal Media.",
-        radioOff: "🔴 Raadiyoon Cufaa jira",
-        radioOn: "🟢 Raadiyoon Tamsaasa Irra Jira",
-        radioErr: "🔴 Walqunnamtiin hin milkoofne",
-        playBtn: "▶ Tamsaasa Jalqabi",
-        pauseBtn: "⏸ Dhaabi",
-        gpsBtn: "📍 Bakka Browser",
-        prayerCard: "Yeroo Salaataa Har'aa",
-        newsCard: "Oduu & Beeksisa Haaraa",
-        navHome: "🏠 Jalqaba",
-        navAdmin: "⚙️ Bulchiinsa",
-        navData: "{ } JSON",
-        tomorrowFajr: "Subhii Boruu",
-        prayers: {
-          subhii: "Subhii",
-          zuhrii: "Zuhrii",
-          asrii: "Asrii",
-          maghrib: "Maghrib",
-          ishaa: "Ishaa"
-        },
-        savedToast: "Qindaa'inni ol-kaa'ameera.",
-        newsAddedToast: "Oduun haaraan dabalameera.",
-        copiedToast: "JSON kopii ta'eera.",
-        jsonAppliedToast: "JSON hojiirra ooleera."
-      },
-      en: {
-        subtitle: "News • Programs • Radio • TV",
-        radioCard: "Halaal Radio Live",
-        radioDesc: "Live audio stream from Halaal Media.",
-        radioOff: "🔴 Radio is Off",
-        radioOn: "🟢 Radio is Live",
-        radioErr: "🔴 Connection failed",
-        playBtn: "▶ Start Stream",
-        pauseBtn: "⏸ Stop Stream",
-        gpsBtn: "📍 Browser Location",
-        prayerCard: "Today's Prayer Times",
-        newsCard: "Latest News & Notices",
-        navHome: "🏠 Home",
-        navAdmin: "⚙️ Admin",
-        navData: "{ } JSON",
-        tomorrowFajr: "Tomorrow's Fajr",
-        prayers: {
-          subhii: "Fajr",
-          zuhrii: "Dhuhr",
-          asrii: "Asr",
-          maghrib: "Maghrib",
-          ishaa: "Isha"
-        },
-        savedToast: "Settings saved.",
-        newsAddedToast: "News item added.",
-        copiedToast: "JSON copied.",
-        jsonAppliedToast: "JSON state applied."
-      },
-      ar: {
-        subtitle: "أخبار • برامج • راديو • تلفاز",
-        radioCard: "راديو حلال مباشر",
-        radioDesc: "البث الصوتي المباشر من حلال ميديا.",
-        radioOff: "🔴 الراديو متوقف",
-        radioOn: "🟢 الراديو يبث الآن",
-        radioErr: "🔴 فشل الاتصال",
-        playBtn: "▶ تشغيل البث",
-        pauseBtn: "⏸ إيقاف البث",
-        gpsBtn: "📍 موقع المتصفح",
-        prayerCard: "مواقيت الصلاة اليوم",
-        newsCard: "أحدث الأخبار والإعلانات",
-        navHome: "🏠 الرئيسية",
-        navAdmin: "⚙️ الإدارة",
-        navData: "{ } JSON",
-        tomorrowFajr: "فجر الغد",
-        prayers: {
-          subhii: "الفجر",
-          zuhrii: "الظهر",
-          asrii: "العصر",
-          maghrib: "المغرب",
-          ishaa: "العشاء"
-        },
-        savedToast: "تم حفظ الإعدادات.",
-        newsAddedToast: "تمت إضافة الخبر.",
-        copiedToast: "تم نسخ JSON.",
-        jsonAppliedToast: "تم تطبيق بيانات JSON."
-      }
+    const PRAYER_LABELS = {
+      subhii: "Subhii",
+      zuhrii: "Zuhrii",
+      asrii: "Asrii",
+      maghrib: "Maghrib",
+      ishaa: "Ishaa"
     };
 
     function loadState() {
@@ -553,7 +769,7 @@
           ...parsed,
           latitude: Number.isFinite(Number(parsed.latitude)) ? Number(parsed.latitude) : DEFAULT_STATE.latitude,
           longitude: Number.isFinite(Number(parsed.longitude)) ? Number(parsed.longitude) : DEFAULT_STATE.longitude,
-          news: Array.isArray(parsed.news) ? parsed.news : structuredClone(DEFAULT_STATE.news)
+          news: Array.isArray(parsed.news) && parsed.news.length ? parsed.news : structuredClone(DEFAULT_STATE.news)
         };
       } catch (_) {
         return structuredClone(DEFAULT_STATE);
@@ -571,11 +787,10 @@
       const el = document.getElementById("toast");
       el.textContent = msg;
       el.classList.remove("hidden");
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => el.classList.add("hidden"), 2500);
+      clearTimeout(window._t);
+      window._t = setTimeout(() => el.classList.add("hidden"), 2400);
     }
 
-    // Solar prayer times calculation (degrees helper)
     const deg2rad = (d) => (d * Math.PI) / 180;
     const rad2deg = (r) => (r * 180) / Math.PI;
     const sinDeg = (d) => Math.sin(deg2rad(d));
@@ -608,8 +823,7 @@
 
     function hoursToDate(baseDate, hoursFloat) {
       const d = new Date(baseDate.getFullYear(), baseDate.getMonth(), baseDate.getDate());
-      const totalMinutes = Math.round(fixHour(hoursFloat) * 60);
-      d.setMinutes(totalMinutes);
+      d.setMinutes(Math.round(fixHour(hoursFloat) * 60));
       return d;
     }
 
@@ -618,22 +832,14 @@
       const jd = julianDate(dateObj.getFullYear(), dateObj.getMonth() + 1, dateObj.getDate()) - lng / (15 * 24);
       const { decl, eqt } = sunPosition(jd);
       const dhuhr = fixHour(12 + tzOffset - lng / 15 - eqt);
+      const angleTime = (ang) =>
+        acosDeg((-sinDeg(ang) - sinDeg(lat) * sinDeg(decl)) / (cosDeg(lat) * cosDeg(decl))) / 15;
 
-      const sunAngleTime = (angle) => {
-        const cosH =
-          (-sinDeg(angle) - sinDeg(lat) * sinDeg(decl)) /
-          (cosDeg(lat) * cosDeg(decl));
-        return acosDeg(cosH) / 15;
-      };
-
-      const fajrAngle = 18;
-      const ishaAngle = 17;
-
-      const subhiiH = dhuhr - sunAngleTime(fajrAngle);
+      const subhiiH = dhuhr - angleTime(18);
       const asrCot = 1 + tanDeg(Math.abs(lat - decl));
       const asrH = dhuhr + rad2deg(Math.atan(1 / asrCot)) / 15;
-      const maghribH = dhuhr + sunAngleTime(0.833);
-      const ishaaH = dhuhr + sunAngleTime(ishaAngle);
+      const maghribH = dhuhr + angleTime(0.833);
+      const ishaaH = dhuhr + angleTime(17);
 
       return [
         { key: "subhii", date: hoursToDate(dateObj, subhiiH) },
@@ -644,145 +850,65 @@
       ];
     }
 
-    function localeCode() {
-      if (state.lang === "ar") return "ar";
-      if (state.lang === "en") return "en-US";
-      return "en-GB";
-    }
-
-    function fmtTime(date) {
-      return date.toLocaleTimeString(localeCode(), {
+    function fmt12(date) {
+      return date.toLocaleTimeString("en-US", {
         hour: "2-digit",
         minute: "2-digit",
         hour12: true
       });
     }
 
-    function renderI18n() {
-      const t = I18N[state.lang] || I18N.om;
-      document.documentElement.lang = state.lang;
-      document.documentElement.dir = state.lang === "ar" ? "rtl" : "ltr";
-
-      document.querySelectorAll(".lang-btn").forEach((b) => {
-        b.classList.toggle("active", b.dataset.lang === state.lang);
-      });
-
-      document.getElementById("subtitleText").textContent = t.subtitle;
-      document.getElementById("radioCardTitle").textContent = t.radioCard;
-      document.getElementById("radioDesc").textContent = t.radioDesc;
-      document.getElementById("btnUseBrowserGps").textContent = t.gpsBtn;
-      document.getElementById("prayerCardTitle").textContent = t.prayerCard;
-      document.getElementById("newsCardTitle").textContent = t.newsCard;
-      document.getElementById("navHome").textContent = t.navHome;
-      document.getElementById("navAdmin").textContent = t.navAdmin;
-      document.getElementById("navData").textContent = t.navData;
-
-      updateRadioUi();
-      updateClockAndPrayers();
-      renderNews();
-    }
-
-    function updateRadioUi(errorState = false) {
-      const t = I18N[state.lang] || I18N.om;
-      const statusEl = document.getElementById("radioStatus");
-      const btnEl = document.getElementById("btnToggleRadio");
-
-      if (errorState) {
-        statusEl.textContent = t.radioErr;
-      } else if (isPlaying) {
-        statusEl.textContent = t.radioOn;
-      } else {
-        statusEl.textContent = t.radioOff;
-      }
-      btnEl.textContent = isPlaying ? t.pauseBtn : t.playBtn;
+    function fmtCountdown(ms) {
+      const totalSec = Math.max(0, Math.floor(ms / 1000));
+      const h = String(Math.floor(totalSec / 3600)).padStart(2, "0");
+      const m = String(Math.floor((totalSec % 3600) / 60)).padStart(2, "0");
+      const s = String(totalSec % 60).padStart(2, "0");
+      return `${h}:${m}:${s}`;
     }
 
     function updateClockAndPrayers() {
       const now = new Date();
-      const t = I18N[state.lang] || I18N.om;
-
-      document.getElementById("clockDisplay").textContent = now.toLocaleTimeString(localeCode(), {
+      document.getElementById("clockDisplay").textContent = now.toLocaleTimeString("en-US", {
         hour: "2-digit",
         minute: "2-digit",
         second: "2-digit",
         hour12: true
       });
 
-      document.getElementById("dateDisplay").textContent = now.toLocaleDateString(localeCode(), {
-        weekday: "long",
-        day: "2-digit",
-        month: "long",
-        year: "numeric"
-      });
-
-      document.getElementById("locationDisplay").textContent =
-        `📍 ${state.placeLabel} (${state.latitude.toFixed(4)}, ${state.longitude.toFixed(4)})`;
-      document.getElementById("coordsBadge").textContent =
-        `${state.latitude.toFixed(4)}, ${state.longitude.toFixed(4)}`;
+      const weekdays = ["Dil", "Wix", "Qam", "Rob", "Kam", "Jima", "San"];
+      const months = ["Ama", "Gur", "Bit", "Ebl", "Caa", "Wax", "Ado", "Hag", "Ful", "Onk", "Sad", "Mud"];
+      document.getElementById("dateDisplay").textContent =
+        `${weekdays[now.getDay()]}, ${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()}`;
+      document.getElementById("locationDisplay").textContent = `📍 ${state.placeLabel}`;
 
       const prayers = calculatePrayers(state.latitude, state.longitude, now);
-      let nextIndex = prayers.findIndex((p) => p.date.getTime() > now.getTime());
+      const nextIdx = prayers.findIndex((p) => p.date.getTime() > now.getTime());
 
-      let nextLabel = t.tomorrowFajr;
-      let nextTimeStr = "";
-
-      if (nextIndex >= 0) {
-        nextLabel = t.prayers[prayers[nextIndex].key];
-        nextTimeStr = fmtTime(prayers[nextIndex].date);
+      let nextName = "Subhii";
+      let nextDate;
+      if (nextIdx >= 0) {
+        nextName = PRAYER_LABELS[prayers[nextIdx].key];
+        nextDate = prayers[nextIdx].date;
       } else {
         const tomorrow = new Date(now);
         tomorrow.setDate(tomorrow.getDate() + 1);
-        const tomorrowPrayers = calculatePrayers(state.latitude, state.longitude, tomorrow);
-        nextTimeStr = fmtTime(tomorrowPrayers[0].date);
+        const tPrayers = calculatePrayers(state.latitude, state.longitude, tomorrow);
+        nextName = "Subhii";
+        nextDate = tPrayers[0].date;
       }
 
-      document.getElementById("nextPrayerBadge").textContent = `${nextLabel} — ${nextTimeStr}`;
+      document.getElementById("nextPrayerTitle").textContent = `${nextName} — ${fmt12(nextDate)}`;
+      document.getElementById("countdownText").textContent =
+        `Yeroo hafte: ${fmtCountdown(nextDate.getTime() - now.getTime())}`;
 
-      const grid = document.getElementById("prayerGrid");
-      grid.innerHTML = prayers
-        .map((p, idx) => {
-          const isNext = idx === nextIndex;
-          return `
-            <div class="prayer-item ${isNext ? "next" : ""}">
-              <div class="prayer-name">${t.prayers[p.key]}</div>
-              <div class="prayer-val">${fmtTime(p.date)}</div>
-            </div>
-          `;
-        })
+      document.getElementById("prayerRingsRow").innerHTML = prayers
+        .map((p, idx) => `
+          <div class="prayer-ring-item ${idx === nextIdx ? "next" : ""}">
+            <div class="p-name">${PRAYER_LABELS[p.key]}</div>
+            <div class="p-time">${fmt12(p.date)}</div>
+          </div>
+        `)
         .join("");
-    }
-
-    function renderNews() {
-      const list = document.getElementById("newsList");
-      if (!state.news.length) {
-        list.innerHTML = `<p class="muted">—</p>`;
-        return;
-      }
-      list.innerHTML = state.news
-        .map(
-          (item) => `
-          <article class="news-item">
-            <div style="font-weight:700; color:var(--deep-green);">${escapeHtml(item.title)}</div>
-            <p style="font-size:13px; margin-top:4px;">${escapeHtml(item.body)}</p>
-            <div class="muted" style="margin-top:4px; font-size:11px;">
-              ${escapeHtml(item.date || "")}
-              ${item.link ? ` • <a href="${escapeAttr(item.link)}" target="_blank" rel="noopener">Link</a>` : ""}
-            </div>
-          </article>
-        `
-        )
-        .join("");
-    }
-
-    function populateAdminForm() {
-      document.getElementById("inputPlace").value = state.placeLabel;
-      document.getElementById("inputLat").value = state.latitude;
-      document.getElementById("inputLng").value = state.longitude;
-      document.getElementById("inputStreamUrl").value = state.streamUrl;
-    }
-
-    function refreshJsonBox() {
-      document.getElementById("jsonBox").value = JSON.stringify(state, null, 2);
     }
 
     function escapeHtml(s) {
@@ -795,136 +921,160 @@
       return String(s).replace(/"/g, "&quot;");
     }
 
-    // Events
-    document.querySelectorAll(".lang-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        state.lang = btn.dataset.lang;
-        saveState();
-        renderI18n();
-      });
-    });
+    function renderNews() {
+      const top = state.news[0] || DEFAULT_STATE.news[0];
+      document.getElementById("featuredHeadline").textContent = top.title;
+      document.getElementById("featuredSub").textContent =
+        `${top.body} • ${top.date || ""}`;
+      if (top.imageUrl) {
+        document.getElementById("newsHeroImg").src = top.imageUrl;
+      }
+      document.getElementById("hatattamaTicker").textContent = top.title;
 
-    document.querySelectorAll(".nav-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const tab = btn.dataset.tab;
-        document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
-        document.getElementById("tab-home").classList.toggle("hidden", tab !== "home");
-        document.getElementById("tab-admin").classList.toggle("hidden", tab !== "admin");
-        document.getElementById("tab-data").classList.toggle("hidden", tab !== "data");
-        if (tab === "admin") populateAdminForm();
-        if (tab === "data") refreshJsonBox();
+      const rest = state.news.slice(1);
+      document.getElementById("extraNewsList").innerHTML = rest
+        .map((n) => `
+          <div style="margin-top:10px; padding-top:8px; border-top:1px dashed #e5e1d2;">
+            <div style="font-size:13px; font-weight:700;">${escapeHtml(n.title)}</div>
+            <div style="font-size:11.5px; color:#5d6a63;">${escapeHtml(n.body)}</div>
+          </div>
+        `)
+        .join("");
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll(".pill-nav-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.tab === tab);
       });
+      document.getElementById("tab-home").classList.toggle("hidden", tab !== "home");
+      document.getElementById("tab-admin").classList.toggle("hidden", tab !== "admin");
+      document.getElementById("tab-data").classList.toggle("hidden", tab !== "data");
+
+      if (tab === "admin") {
+        document.getElementById("inputPlace").value = state.placeLabel;
+        document.getElementById("inputLat").value = state.latitude;
+        document.getElementById("inputLng").value = state.longitude;
+        document.getElementById("inputStreamUrl").value = state.streamUrl;
+      }
+      if (tab === "data") {
+        document.getElementById("jsonBox").value = JSON.stringify(state, null, 2);
+      }
+    }
+
+    document.querySelectorAll(".pill-nav-btn").forEach((btn) => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
     });
+    document.getElementById("btnTopMenu").addEventListener("click", () => switchTab("admin"));
 
     const audioEl = document.getElementById("radioAudio");
-    document.getElementById("btnToggleRadio").addEventListener("click", async () => {
+    const subEl = document.getElementById("onAirSub");
+    const playBtn = document.getElementById("btnToggleRadio");
+
+    function syncRadioUi() {
+      subEl.textContent = isPlaying ? "ON AIR" : "PAUSED";
+      subEl.classList.toggle("paused", !isPlaying);
+      playBtn.textContent = isPlaying ? "⏸" : "▶";
+    }
+
+    playBtn.addEventListener("click", async () => {
       if (!isPlaying) {
         if (!state.streamUrl) {
-          showToast("Radio Stream URL galchi (Bulchiinsa keessatti).");
-          updateRadioUi(true);
+          showToast("Radio Stream URL galchi (⚙️ keessatti).");
           return;
         }
         try {
           audioEl.src = state.streamUrl;
           await audioEl.play();
           isPlaying = true;
-          updateRadioUi(false);
+          syncRadioUi();
         } catch (_) {
           isPlaying = false;
-          updateRadioUi(true);
+          syncRadioUi();
+          showToast("Stream banuu hin dandeenye.");
         }
       } else {
         audioEl.pause();
         isPlaying = false;
-        updateRadioUi(false);
+        syncRadioUi();
       }
     });
 
     document.getElementById("btnUseBrowserGps").addEventListener("click", () => {
-      if (!navigator.geolocation) {
-        showToast("Browser GPS hin deeggaru.");
-        return;
-      }
+      if (!navigator.geolocation) return showToast("GPS hin deeggaramu.");
       navigator.geolocation.getCurrentPosition(
         (pos) => {
           state.latitude = Number(pos.coords.latitude.toFixed(5));
           state.longitude = Number(pos.coords.longitude.toFixed(5));
+          document.getElementById("inputLat").value = state.latitude;
+          document.getElementById("inputLng").value = state.longitude;
           saveState();
           updateClockAndPrayers();
           showToast("Bakki GPS argameera.");
         },
-        () => showToast("Hayyama GPS kenni ykn harkaan galchi.")
+        () => showToast("Hayyama GPS kenni.")
       );
     });
 
     document.getElementById("btnSaveSettings").addEventListener("click", () => {
-      const t = I18N[state.lang] || I18N.om;
       const place = document.getElementById("inputPlace").value.trim();
       const lat = Number(document.getElementById("inputLat").value);
       const lng = Number(document.getElementById("inputLng").value);
       const url = document.getElementById("inputStreamUrl").value.trim();
-
       if (place) state.placeLabel = place;
       if (Number.isFinite(lat) && lat >= -90 && lat <= 90) state.latitude = lat;
       if (Number.isFinite(lng) && lng >= -180 && lng <= 180) state.longitude = lng;
       state.streamUrl = url;
-
       saveState();
       updateClockAndPrayers();
-      showToast(t.savedToast);
+      showToast("Ol-kaa'ameera.");
     });
 
     document.getElementById("btnResetDefaults").addEventListener("click", () => {
-      const t = I18N[state.lang] || I18N.om;
       state = structuredClone(DEFAULT_STATE);
       saveState();
-      populateAdminForm();
-      renderI18n();
-      refreshJsonBox();
-      showToast(t.savedToast);
+      renderNews();
+      updateClockAndPrayers();
+      switchTab("admin");
+      showToast("Default tti deebi'eera.");
     });
 
     document.getElementById("btnAddNews").addEventListener("click", () => {
-      const t = I18N[state.lang] || I18N.om;
       const title = document.getElementById("newsTitle").value.trim();
       const body = document.getElementById("newsBody").value.trim();
-      const link = document.getElementById("newsLink").value.trim();
-      if (!title || !body) {
-        showToast("Mata-duree fi barreeffama galchi.");
-        return;
-      }
+      const img = document.getElementById("newsImage").value.trim();
+      if (!title || !body) return showToast("Mata-duree fi gabaasa galchi.");
       state.news.unshift({
         id: "n-" + Date.now(),
         title,
         body,
-        link,
+        imageUrl: img || DEFAULT_STATE.news[0].imageUrl,
         date: new Date().toISOString().slice(0, 10)
       });
       saveState();
       document.getElementById("newsTitle").value = "";
       document.getElementById("newsBody").value = "";
-      document.getElementById("newsLink").value = "";
+      document.getElementById("newsImage").value = "";
       renderNews();
-      showToast(t.newsAddedToast);
+      showToast("Oduun dabalameera.");
     });
 
-    document.getElementById("btnRefreshJson").addEventListener("click", refreshJsonBox);
+    document.getElementById("btnRefreshJson").addEventListener("click", () => {
+      document.getElementById("jsonBox").value = JSON.stringify(state, null, 2);
+    });
 
     document.getElementById("btnCopyJson").addEventListener("click", async () => {
-      const t = I18N[state.lang] || I18N.om;
-      refreshJsonBox();
+      const box = document.getElementById("jsonBox");
+      box.value = JSON.stringify(state, null, 2);
       try {
-        await navigator.clipboard.writeText(document.getElementById("jsonBox").value);
-        showToast(t.copiedToast);
+        await navigator.clipboard.writeText(box.value);
       } catch (_) {
-        document.getElementById("jsonBox").select();
+        box.select();
         document.execCommand("copy");
-        showToast(t.copiedToast);
       }
+      showToast("JSON kopii ta'eera.");
     });
 
     document.getElementById("btnApplyJson").addEventListener("click", () => {
-      const t = I18N[state.lang] || I18N.om;
       try {
         const next = JSON.parse(document.getElementById("jsonBox").value);
         state = {
@@ -932,21 +1082,20 @@
           ...next,
           latitude: Number.isFinite(Number(next.latitude)) ? Number(next.latitude) : state.latitude,
           longitude: Number.isFinite(Number(next.longitude)) ? Number(next.longitude) : state.longitude,
-          news: Array.isArray(next.news) ? next.news : state.news
+          news: Array.isArray(next.news) && next.news.length ? next.news : state.news
         };
         saveState();
-        populateAdminForm();
-        renderI18n();
-        showToast(t.jsonAppliedToast);
+        renderNews();
+        updateClockAndPrayers();
+        showToast("JSON hojiirra ooleera.");
       } catch (_) {
-        showToast("JSON dogoggoraa dha; bifa sirrii qabaachuu qaba.");
+        showToast("JSON dogoggoraa dha.");
       }
     });
 
-    // Init
-    populateAdminForm();
-    renderI18n();
-    refreshJsonBox();
+    syncRadioUi();
+    renderNews();
+    updateClockAndPrayers();
     setInterval(updateClockAndPrayers, 1000);
   </script>
 </body>
