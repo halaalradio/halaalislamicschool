@@ -1,184 +1,953 @@
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->
-    <meta name="description" content="">
-    <meta name="author" content="">
+<html lang="om" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Halaal Media — Web Control & Dashboard</title>
+  <style>
+    :root {
+      --green: #005336;
+      --deep-green: #003626;
+      --gold: #d4af37;
+      --cream: #f8f7ee;
+      --card: #ffffff;
+      --border: #e2decb;
+      --text: #1b2420;
+      --muted: #5c6862;
+    }
 
-    <title>Carousel Template for Bootstrap</title>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
-    <!-- Bootstrap core CSS -->
-    <link href="css/bootstrap.min.css" rel="stylesheet">
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      padding-bottom: 84px;
+    }
 
-    <!-- IE10 viewport hack for Surface/desktop Windows 8 bug -->
-    <link href="ie10-viewport-bug-workaround.css" rel="stylesheet">
+    .header {
+      background: linear-gradient(135deg, var(--deep-green), var(--green));
+      color: #fff;
+      padding: 22px 20px 26px;
+      border-bottom-left-radius: 24px;
+      border-bottom-right-radius: 24px;
+      box-shadow: 0 6px 20px rgba(0, 54, 38, 0.18);
+    }
 
-    <!-- Just for debugging purposes. Don't actually copy these 2 lines! -->
-    <!--[if lt IE 9]><script src="../../assets/js/ie8-responsive-file-warning.js"></script><![endif]-->
-    <script src="ie-emulation-modes-warning.js"></script>
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
 
-    <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
-    <!--[if lt IE 9]>
-      <script src="https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>
-      <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
-    <![endif]-->
+    .brand h1 {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+    }
 
-    <!-- Custom styles for this template -->
-    <link href="carousel.css" rel="stylesheet">
-  </head>
-<!-- NAVBAR
-================================================== -->
-  <body>
-    <div class="navbar-wrapper">
-      <div class="container">
+    .brand p {
+      font-size: 13px;
+      color: #ebe8d3;
+      margin-top: 4px;
+    }
 
-        <nav class="navbar navbar-inverse navbar-static-top">
-          <div class="container">
-            <div class="navbar-header">
-              <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
-                <span class="sr-only">Toggle navigation</span>
-                <span class="icon-bar"></span>
-                <span class="icon-bar"></span>
-                <span class="icon-bar"></span>
-              </button>
-              <a class="navbar-brand" href="#">Simple Azure Site</a>
-            </div>
-            <div id="navbar" class="navbar-collapse collapse">
-              <ul class="nav navbar-nav">
-                <li class="active"><a href="#">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#contact">Contact</a></li>
-              </ul>
-            </div>
-          </div>
-        </nav>
+    .lang-group {
+      display: flex;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 4px;
+      border-radius: 10px;
+    }
 
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: #fff;
+      padding: 6px 10px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .lang-btn.active {
+      background: var(--gold);
+      color: var(--deep-green);
+    }
+
+    .clock-box {
+      margin-top: 16px;
+      background: rgba(0, 0, 0, 0.22);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .clock-time {
+      font-size: 26px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .clock-date {
+      font-size: 13px;
+      color: #ebe8d3;
+      margin-top: 2px;
+    }
+
+    .next-prayer-pill {
+      background: var(--gold);
+      color: var(--deep-green);
+      font-weight: 800;
+      font-size: 13px;
+      padding: 8px 14px;
+      border-radius: 999px;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 18px auto 0;
+      padding: 0 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--green);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .muted {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .radio-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .radio-status {
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--green);
+      color: #fff;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--deep-green);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--green);
+      border: 1px solid var(--green);
+    }
+
+    .prayer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .prayer-item {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .prayer-item.next {
+      border-color: var(--gold);
+      background: #fffbeb;
+    }
+
+    .prayer-name {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .prayer-val {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--deep-green);
+      margin-top: 4px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid #cbd2ce;
+      font-size: 14px;
+      background: #fff;
+      color: var(--text);
+    }
+
+    textarea { min-height: 76px; resize: vertical; }
+
+    .news-item {
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+      margin-top: 10px;
+    }
+
+    .news-item:first-child {
+      border-top: none;
+      padding-top: 0;
+      margin-top: 0;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 24px);
+      max-width: 796px;
+      background: var(--deep-green);
+      color: #fff;
+      border-radius: 18px;
+      padding: 8px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+    }
+
+    .nav-btn {
+      background: transparent;
+      color: #dce4df;
+      border: none;
+      padding: 10px 8px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .nav-btn.active {
+      background: var(--gold);
+      color: var(--deep-green);
+    }
+
+    .hidden { display: none; }
+
+    .toast {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      background: var(--deep-green);
+      color: #fff;
+      border-left: 4px solid var(--gold);
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 999;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+    }
+  </style>
+</head>
+<body>
+  <div id="toast" class="toast hidden"></div>
+
+  <header class="header">
+    <div class="header-top">
+      <div class="brand">
+        <h1>HALAAL MEDIA</h1>
+        <p id="subtitleText">Odeeffannoo • Sagantaa • Raadiyoo • TV</p>
+      </div>
+      <div class="lang-group">
+        <button class="lang-btn active" data-lang="om">OM</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="ar">AR</button>
       </div>
     </div>
 
+    <div class="clock-box">
+      <div>
+        <div id="clockDisplay" class="clock-time">--:--:--</div>
+        <div id="dateDisplay" class="clock-date">---</div>
+        <div id="locationDisplay" class="clock-date" style="margin-top:4px;">📍 ---</div>
+      </div>
+      <div id="nextPrayerBadge" class="next-prayer-pill">---</div>
+    </div>
+  </header>
 
-    <!-- Carousel
-    ================================================== -->
-    <div id="myCarousel" class="carousel slide" data-ride="carousel">
-      <!-- Indicators -->
-      <ol class="carousel-indicators">
-        <li data-target="#myCarousel" data-slide-to="0" class="active"></li>
-        <li data-target="#myCarousel" data-slide-to="1"></li>
-        <li data-target="#myCarousel" data-slide-to="2"></li>
-      </ol>
-      <div class="carousel-inner" role="listbox">
-        <div class="item active">
-          <img class="first-slide" src="data:image/gif;base64,R0lGODlhAQABAIAAAHd3dwAAACH5BAAAAAAALAAAAAABAAEAAAICRAEAOw==" alt="First slide">
-          <div class="container">
-            <div class="carousel-caption">
-              <h1>Azure App Service Web Apps</h1>
-              <p>Create and deploy mission-critical web apps that scale with your business.</p>
-              <ul class="list-unstyled">
-                  <li>Supports .NET, Java, PHP, Node.js, and Python</li>
-                  <li>Built-in autoscale and load balancing</li>
-                  <li>High availability with auto-patching</li>
-                  <li>Continuous deployment with Git, TFS, GitHub, and Visual Studio Team Services</li>
-                  <li>Supports WordPress, Umbraco, Joomla, and Drupal</li>
-              </ul>
-              <p>
-                  <a class="btn btn-lg btn-primary" href="https://azure.microsoft.com/en-us/pricing/details/app-service/" role="button">Pricing details</a>
-                  <a class="btn btn-lg btn-primary" href="https://azure.microsoft.com/en-us/documentation/services/app-service/web/" role="button">Documentation</a>
-              </p>
-            </div>
+  <main class="container">
+    <!-- TAB 1: HOME & PRAYERS -->
+    <section id="tab-home">
+      <div class="card">
+        <div class="card-title">
+          <span id="radioCardTitle">Raadiyoo Halaal Live</span>
+          <span id="radioStatus" class="radio-status">🔴 Raadiyoon Cufaa jira</span>
+        </div>
+        <p id="radioDesc" class="muted">Tamsaasa kallattii sagalee Halaal Media.</p>
+        <div class="radio-row">
+          <button id="btnToggleRadio" class="btn btn-primary">▶ Tamsaasa Jalqabi</button>
+          <button id="btnUseBrowserGps" class="btn btn-outline">📍 Bakka Browser</button>
+        </div>
+        <audio id="radioAudio" preload="none" style="width:100%; margin-top:12px;" controls></audio>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span id="prayerCardTitle">Yeroo Salaataa Har'aa</span>
+          <span id="coordsBadge" class="muted">8.5400, 39.2700</span>
+        </div>
+        <div id="prayerGrid" class="prayer-grid"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span id="newsCardTitle">Oduu & Beeksisa Haaraa</span>
+        </div>
+        <div id="newsList"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: ADMIN / CONTENT & SETTINGS -->
+    <section id="tab-admin" class="hidden">
+      <div class="card">
+        <div class="card-title" id="adminLocTitle">Qindaa'ina Bakka Jireenyaa & Raadiyoo</div>
+        <div class="form-grid">
+          <div>
+            <label for="inputPlace" id="lblPlace">Maqaa Bakka / Magaalaa</label>
+            <input id="inputPlace" type="text" placeholder="Adama, Ethiopia" />
+          </div>
+          <div>
+            <label for="inputLat">Latitude</label>
+            <input id="inputLat" type="number" step="0.00001" />
+          </div>
+          <div>
+            <label for="inputLng">Longitude</label>
+            <input id="inputLng" type="number" step="0.00001" />
+          </div>
+          <div>
+            <label for="inputStreamUrl" id="lblStream">Radio Stream URL (MP3/AAC/HLS)</label>
+            <input id="inputStreamUrl" type="url" placeholder="https://..." />
           </div>
         </div>
-        <div class="item">
-          <img class="second-slide" src="data:image/gif;base64,R0lGODlhAQABAIAAAHd3dwAAACH5BAAAAAAALAAAAAABAAEAAAICRAEAOw==" alt="Second slide">
-          <div class="container">
-            <div class="carousel-caption">
-              <h1>Want to try it out? Get going in seconds.</h1>
-              <p>Create a web app and use it for up to an hour. No credit card required, no commitments, no hassles.</p>
-              <p><a class="btn btn-lg btn-primary" href="https://go.microsoft.com/fwlink/?LinkId=523751&language=default" role="button">Let's go!</a></p>
-            </div>
-          </div>
-        </div>
-        <div class="item">
-          <img class="third-slide" src="data:image/gif;base64,R0lGODlhAQABAIAAAHd3dwAAACH5BAAAAAAALAAAAAABAAEAAAICRAEAOw==" alt="Third slide">
-          <div class="container">
-            <div class="carousel-caption">
-              <h1>Create your free Azure account today</h1>
-              <p>Get started with $200 in credit, and keep going with free options. Use your $200 credit to build web, mobile, and API apps that use Redis Cache, Search, or Content Delivery Network, and much, much more.</p>
-              <p><a class="btn btn-lg btn-primary" href="https://azure.microsoft.com/free/" role="button">Get free trial</a></p>
-            </div>
-          </div>
+        <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
+          <button id="btnSaveSettings" class="btn btn-primary">💾 Qindaa'ina Ol-kaa'i</button>
+          <button id="btnResetDefaults" class="btn btn-outline">↺ Deebisi (Default)</button>
         </div>
       </div>
-      <a class="left carousel-control" href="#myCarousel" role="button" data-slide="prev">
-        <span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>
-        <span class="sr-only">Previous</span>
-      </a>
-      <a class="right carousel-control" href="#myCarousel" role="button" data-slide="next">
-        <span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span>
-        <span class="sr-only">Next</span>
-      </a>
-    </div><!-- /.carousel -->
 
+      <div class="card">
+        <div class="card-title" id="adminNewsTitle">Oduu / Beeksisa Haaraa Dabalii</div>
+        <div class="form-grid">
+          <div>
+            <label for="newsTitle" id="lblNewsTitle">Mata-duree</label>
+            <input id="newsTitle" type="text" placeholder="Mata-duree oduu..." />
+          </div>
+          <div>
+            <label for="newsLink" id="lblNewsLink">Linkii (Filannoo)</label>
+            <input id="newsLink" type="url" placeholder="https://..." />
+          </div>
+        </div>
+        <div style="margin-top:10px;">
+          <label for="newsBody" id="lblNewsBody">Gabaasa / Barreeffama</label>
+          <textarea id="newsBody" placeholder="Barreeffama oduu ykn beeksisa..."></textarea>
+        </div>
+        <div style="margin-top:10px;">
+          <button id="btnAddNews" class="btn btn-gold">➕ Oduu Dabali</button>
+        </div>
+      </div>
+    </section>
 
-    <!-- Marketing messaging and featurettes
-    ================================================== -->
-    <!-- Wrap the rest of the page in another container to center all the content. -->
+    <!-- TAB 3: EXPORT / IMPORT JSON -->
+    <section id="tab-data" class="hidden">
+      <div class="card">
+        <div class="card-title" id="jsonCardTitle">Daataa Halaal Media (JSON State)</div>
+        <p id="jsonDesc" class="muted" style="margin-bottom:10px;">
+          Qindaa'inaa fi oduu keessoo appii kana bifa JSON dubbisuu, kopii gochuu, ykn galchuuf fayyadamaa.
+        </p>
+        <div style="margin-bottom:10px; display:flex; gap:8px; flex-wrap:wrap;">
+          <button id="btnRefreshJson" class="btn btn-outline">🔄 Haaromsuu</button>
+          <button id="btnCopyJson" class="btn btn-primary">📋 Kopii Godhi</button>
+          <button id="btnApplyJson" class="btn btn-gold">✅ JSON Kanaan Bakka Buusi</button>
+        </div>
+        <textarea id="jsonBox" style="min-height:240px; font-family:monospace; font-size:12px;"></textarea>
+      </div>
+    </section>
+  </main>
 
-    <div class="container marketing">
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="home" id="navHome">🏠 Jalqaba</button>
+    <button class="nav-btn" data-tab="admin" id="navAdmin">⚙️ Bulchiinsa</button>
+    <button class="nav-btn" data-tab="data" id="navData">{ } JSON</button>
+  </nav>
 
-      <!-- Three columns of text below the carousel -->
-      <div class="row">
-        <div class="col-lg-4">
-          <img class="img-rectangle" src="img/azure-app-service-web-apps-with-yochay-kiriaty.png" alt="Azure App Service Web Apps with Yochay Kiriaty" height="140">
-          <h2>Websites and apps</h2>
-          <p>The Web Apps feature in Azure App Service lets developers rapidly build, deploy, and manage powerful websites and web apps. Build standards-based web apps and APIs using .NET, Node.js, PHP, Python, and Java. Deliver both web and mobile apps for employees or customers using a single back end. Securely deliver APIs that enable additional apps and devices.</p>
-          <p><a class="btn btn-default" href="https://azure.microsoft.com/en-us/documentation/videos/azure-app-service-web-apps-with-yochay-kiriaty/" role="button">Watch a video &raquo;</a></p>
-        </div><!-- /.col-lg-4 -->
-        <div class="col-lg-4">
-          <img class="img-rectangle" src="img/02-familiar.png" alt="" height="140">
-          <h2>Familiar and fast</h2>
-          <p>Use your existing skills to code in your favorite language and IDE to build APIs and apps faster than ever. Access a rich gallery of pre-built APIs that make connecting to cloud services like Office 365 and Salesforce.com easy. Use templates to automate common workflows and accelerate your development. Experience unparalleled developer productivity with continuous integration using Visual Studio Team Services, Github, and live-site debugging.</p>
-          <p><a class="btn btn-default" href="#" role="button">View details &raquo;</a></p>
-        </div><!-- /.col-lg-4 -->
-        <div class="col-lg-4">
-          <img class="img-rectangle" src="img/03-enterprise.png" alt="" height="140">
-          <h2>Enterprise grade</h2>
-          <p>App Service is designed for building and hosting secure mission-critical applications. Build Azure Active Directory-integrated business apps that connect securely to on-premises resources, then host them on a secure cloud platform that's compliant with ISO information security standard, SOC2 accounting standards, and PCI security standards. Automatically back up and restore your apps, all while enjoying enterprise-level SLAs.</p>
-          <p><a class="btn btn-default" href="#" role="button">View details &raquo;</a></p>
-        </div><!-- /.col-lg-4 -->
-        <div class="col-lg-4">
-          <img class="img-rectangle" src="img/04-scale.png" alt="" height="140">
-          <h2>Global scale</h2>
-          <p>App Service provides availability and automatic scale on a global datacenter infrastructure. Easily scale applications up or down on demand, and get high availability within and across different geographical regions. Replicating data and hosting services in multiple locations is quick and easy, making expansion into new regions and geographies as simple as a mouse click.</p>
-          <p><a class="btn btn-default" href="#" role="button">View details &raquo;</a></p>
-        </div><!-- /.col-lg-4 -->
-        <div class="col-lg-4">
-          <img class="img-rectangle" src="img/05-dev.png" alt="" height="140">
-          <h2>Optimized for DevOps</h2>
-          <p>Focus on rapidly improving your apps without ever worrying about infrastructure. Deploy app updates with built-in staging, roll-back, testing-in-production, and performance testing capabilities. Achieve high availability with geo-distributed deployments. Monitor all aspects of your apps in real-time and historically with detailed operational logs. Never worry about maintaining or patching your infrastructure again.</p>
-          <p><a class="btn btn-default" href="#" role="button">View details &raquo;</a></p>
-        </div><!-- /.col-lg-4 -->
-      </div><!-- /.row -->
+  <script>
+    const STORAGE_KEY = "halaal_media_web_state_v1";
 
+    const DEFAULT_STATE = {
+      lang: "om",
+      placeLabel: "Adama, Ethiopia",
+      latitude: 8.54,
+      longitude: 39.27,
+      streamUrl: "",
+      news: [
+        {
+          id: "n-1",
+          title: "Baga nagaan gara Halaal Media dhuftan",
+          body: "Odeeffannoo, sagantaa, raadiyoo fi yeroo salaataa bakka tokkotti argadhaa.",
+          link: "",
+          date: "2026-12-13"
+        }
+      ]
+    };
 
-      <!-- FOOTER -->
-      <footer>
-        <p class="pull-right"><a href="#">Back to top</a></p>
-        <p>&copy; 2016 Microsoft Corp. &middot; <a href="#">Privacy</a> &middot; <a href="#">Terms</a></p>
-      </footer>
+    const I18N = {
+      om: {
+        subtitle: "Odeeffannoo • Sagantaa • Raadiyoo • TV",
+        radioCard: "Raadiyoo Halaal Live",
+        radioDesc: "Tamsaasa kallattii sagalee Halaal Media.",
+        radioOff: "🔴 Raadiyoon Cufaa jira",
+        radioOn: "🟢 Raadiyoon Tamsaasa Irra Jira",
+        radioErr: "🔴 Walqunnamtiin hin milkoofne",
+        playBtn: "▶ Tamsaasa Jalqabi",
+        pauseBtn: "⏸ Dhaabi",
+        gpsBtn: "📍 Bakka Browser",
+        prayerCard: "Yeroo Salaataa Har'aa",
+        newsCard: "Oduu & Beeksisa Haaraa",
+        navHome: "🏠 Jalqaba",
+        navAdmin: "⚙️ Bulchiinsa",
+        navData: "{ } JSON",
+        tomorrowFajr: "Subhii Boruu",
+        prayers: {
+          subhii: "Subhii",
+          zuhrii: "Zuhrii",
+          asrii: "Asrii",
+          maghrib: "Maghrib",
+          ishaa: "Ishaa"
+        },
+        savedToast: "Qindaa'inni ol-kaa'ameera.",
+        newsAddedToast: "Oduun haaraan dabalameera.",
+        copiedToast: "JSON kopii ta'eera.",
+        jsonAppliedToast: "JSON hojiirra ooleera."
+      },
+      en: {
+        subtitle: "News • Programs • Radio • TV",
+        radioCard: "Halaal Radio Live",
+        radioDesc: "Live audio stream from Halaal Media.",
+        radioOff: "🔴 Radio is Off",
+        radioOn: "🟢 Radio is Live",
+        radioErr: "🔴 Connection failed",
+        playBtn: "▶ Start Stream",
+        pauseBtn: "⏸ Stop Stream",
+        gpsBtn: "📍 Browser Location",
+        prayerCard: "Today's Prayer Times",
+        newsCard: "Latest News & Notices",
+        navHome: "🏠 Home",
+        navAdmin: "⚙️ Admin",
+        navData: "{ } JSON",
+        tomorrowFajr: "Tomorrow's Fajr",
+        prayers: {
+          subhii: "Fajr",
+          zuhrii: "Dhuhr",
+          asrii: "Asr",
+          maghrib: "Maghrib",
+          ishaa: "Isha"
+        },
+        savedToast: "Settings saved.",
+        newsAddedToast: "News item added.",
+        copiedToast: "JSON copied.",
+        jsonAppliedToast: "JSON state applied."
+      },
+      ar: {
+        subtitle: "أخبار • برامج • راديو • تلفاز",
+        radioCard: "راديو حلال مباشر",
+        radioDesc: "البث الصوتي المباشر من حلال ميديا.",
+        radioOff: "🔴 الراديو متوقف",
+        radioOn: "🟢 الراديو يبث الآن",
+        radioErr: "🔴 فشل الاتصال",
+        playBtn: "▶ تشغيل البث",
+        pauseBtn: "⏸ إيقاف البث",
+        gpsBtn: "📍 موقع المتصفح",
+        prayerCard: "مواقيت الصلاة اليوم",
+        newsCard: "أحدث الأخبار والإعلانات",
+        navHome: "🏠 الرئيسية",
+        navAdmin: "⚙️ الإدارة",
+        navData: "{ } JSON",
+        tomorrowFajr: "فجر الغد",
+        prayers: {
+          subhii: "الفجر",
+          zuhrii: "الظهر",
+          asrii: "العصر",
+          maghrib: "المغرب",
+          ishaa: "العشاء"
+        },
+        savedToast: "تم حفظ الإعدادات.",
+        newsAddedToast: "تمت إضافة الخبر.",
+        copiedToast: "تم نسخ JSON.",
+        jsonAppliedToast: "تم تطبيق بيانات JSON."
+      }
+    };
 
-    </div><!-- /.container -->
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(DEFAULT_STATE),
+          ...parsed,
+          latitude: Number.isFinite(Number(parsed.latitude)) ? Number(parsed.latitude) : DEFAULT_STATE.latitude,
+          longitude: Number.isFinite(Number(parsed.longitude)) ? Number(parsed.longitude) : DEFAULT_STATE.longitude,
+          news: Array.isArray(parsed.news) ? parsed.news : structuredClone(DEFAULT_STATE.news)
+        };
+      } catch (_) {
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
 
+    let state = loadState();
+    let isPlaying = false;
 
-    <!-- Bootstrap core JavaScript
-    ================================================== -->
-    <!-- Placed at the end of the document so the pages load faster -->
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.3/jquery.min.js"></script>
-    <script>window.jQuery || document.write('<script src="../../assets/js/vendor/jquery.min.js"><\/script>')</script>
-    <script src="js/bootstrap.min.js"></script>
-    <!-- IE10 viewport hack for Surface/desktop Windows 8 bug -->
-    <script src="ie10-viewport-bug-workaround.js"></script>
-  </body>
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.add("hidden"), 2500);
+    }
+
+    // Solar prayer times calculation (degrees helper)
+    const deg2rad = (d) => (d * Math.PI) / 180;
+    const rad2deg = (r) => (r * 180) / Math.PI;
+    const sinDeg = (d) => Math.sin(deg2rad(d));
+    const cosDeg = (d) => Math.cos(deg2rad(d));
+    const tanDeg = (d) => Math.tan(deg2rad(d));
+    const acosDeg = (x) => rad2deg(Math.acos(Math.max(-1, Math.min(1, x))));
+    const asinDeg = (x) => rad2deg(Math.asin(Math.max(-1, Math.min(1, x))));
+    const atan2Deg = (y, x) => rad2deg(Math.atan2(y, x));
+    const fixHour = (h) => ((h % 24) + 24) % 24;
+
+    function julianDate(year, month, day) {
+      let y = year, m = month;
+      if (m <= 2) { y -= 1; m += 12; }
+      const A = Math.floor(y / 100);
+      const B = 2 - A + Math.floor(A / 4);
+      return Math.floor(365.25 * (y + 4716)) + Math.floor(30.6001 * (m + 1)) + day + B - 1524.5;
+    }
+
+    function sunPosition(jd) {
+      const D = jd - 2451545.0;
+      const g = ((357.529 + 0.98560028 * D) % 360 + 360) % 360;
+      const q = ((280.459 + 0.98564736 * D) % 360 + 360) % 360;
+      const L = ((q + 1.915 * sinDeg(g) + 0.020 * sinDeg(2 * g)) % 360 + 360) % 360;
+      const e = 23.439 - 0.00000036 * D;
+      const RA = atan2Deg(cosDeg(e) * sinDeg(L), cosDeg(L)) / 15;
+      const eqt = q / 15 - fixHour(RA);
+      const decl = asinDeg(sinDeg(e) * sinDeg(L));
+      return { decl, eqt };
+    }
+
+    function hoursToDate(baseDate, hoursFloat) {
+      const d = new Date(baseDate.getFullYear(), baseDate.getMonth(), baseDate.getDate());
+      const totalMinutes = Math.round(fixHour(hoursFloat) * 60);
+      d.setMinutes(totalMinutes);
+      return d;
+    }
+
+    function calculatePrayers(lat, lng, dateObj) {
+      const tzOffset = -dateObj.getTimezoneOffset() / 60;
+      const jd = julianDate(dateObj.getFullYear(), dateObj.getMonth() + 1, dateObj.getDate()) - lng / (15 * 24);
+      const { decl, eqt } = sunPosition(jd);
+      const dhuhr = fixHour(12 + tzOffset - lng / 15 - eqt);
+
+      const sunAngleTime = (angle) => {
+        const cosH =
+          (-sinDeg(angle) - sinDeg(lat) * sinDeg(decl)) /
+          (cosDeg(lat) * cosDeg(decl));
+        return acosDeg(cosH) / 15;
+      };
+
+      const fajrAngle = 18;
+      const ishaAngle = 17;
+
+      const subhiiH = dhuhr - sunAngleTime(fajrAngle);
+      const asrCot = 1 + tanDeg(Math.abs(lat - decl));
+      const asrH = dhuhr + rad2deg(Math.atan(1 / asrCot)) / 15;
+      const maghribH = dhuhr + sunAngleTime(0.833);
+      const ishaaH = dhuhr + sunAngleTime(ishaAngle);
+
+      return [
+        { key: "subhii", date: hoursToDate(dateObj, subhiiH) },
+        { key: "zuhrii", date: hoursToDate(dateObj, dhuhr) },
+        { key: "asrii", date: hoursToDate(dateObj, asrH) },
+        { key: "maghrib", date: hoursToDate(dateObj, maghribH) },
+        { key: "ishaa", date: hoursToDate(dateObj, ishaaH) }
+      ];
+    }
+
+    function localeCode() {
+      if (state.lang === "ar") return "ar";
+      if (state.lang === "en") return "en-US";
+      return "en-GB";
+    }
+
+    function fmtTime(date) {
+      return date.toLocaleTimeString(localeCode(), {
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: true
+      });
+    }
+
+    function renderI18n() {
+      const t = I18N[state.lang] || I18N.om;
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = state.lang === "ar" ? "rtl" : "ltr";
+
+      document.querySelectorAll(".lang-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.lang === state.lang);
+      });
+
+      document.getElementById("subtitleText").textContent = t.subtitle;
+      document.getElementById("radioCardTitle").textContent = t.radioCard;
+      document.getElementById("radioDesc").textContent = t.radioDesc;
+      document.getElementById("btnUseBrowserGps").textContent = t.gpsBtn;
+      document.getElementById("prayerCardTitle").textContent = t.prayerCard;
+      document.getElementById("newsCardTitle").textContent = t.newsCard;
+      document.getElementById("navHome").textContent = t.navHome;
+      document.getElementById("navAdmin").textContent = t.navAdmin;
+      document.getElementById("navData").textContent = t.navData;
+
+      updateRadioUi();
+      updateClockAndPrayers();
+      renderNews();
+    }
+
+    function updateRadioUi(errorState = false) {
+      const t = I18N[state.lang] || I18N.om;
+      const statusEl = document.getElementById("radioStatus");
+      const btnEl = document.getElementById("btnToggleRadio");
+
+      if (errorState) {
+        statusEl.textContent = t.radioErr;
+      } else if (isPlaying) {
+        statusEl.textContent = t.radioOn;
+      } else {
+        statusEl.textContent = t.radioOff;
+      }
+      btnEl.textContent = isPlaying ? t.pauseBtn : t.playBtn;
+    }
+
+    function updateClockAndPrayers() {
+      const now = new Date();
+      const t = I18N[state.lang] || I18N.om;
+
+      document.getElementById("clockDisplay").textContent = now.toLocaleTimeString(localeCode(), {
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: true
+      });
+
+      document.getElementById("dateDisplay").textContent = now.toLocaleDateString(localeCode(), {
+        weekday: "long",
+        day: "2-digit",
+        month: "long",
+        year: "numeric"
+      });
+
+      document.getElementById("locationDisplay").textContent =
+        `📍 ${state.placeLabel} (${state.latitude.toFixed(4)}, ${state.longitude.toFixed(4)})`;
+      document.getElementById("coordsBadge").textContent =
+        `${state.latitude.toFixed(4)}, ${state.longitude.toFixed(4)}`;
+
+      const prayers = calculatePrayers(state.latitude, state.longitude, now);
+      let nextIndex = prayers.findIndex((p) => p.date.getTime() > now.getTime());
+
+      let nextLabel = t.tomorrowFajr;
+      let nextTimeStr = "";
+
+      if (nextIndex >= 0) {
+        nextLabel = t.prayers[prayers[nextIndex].key];
+        nextTimeStr = fmtTime(prayers[nextIndex].date);
+      } else {
+        const tomorrow = new Date(now);
+        tomorrow.setDate(tomorrow.getDate() + 1);
+        const tomorrowPrayers = calculatePrayers(state.latitude, state.longitude, tomorrow);
+        nextTimeStr = fmtTime(tomorrowPrayers[0].date);
+      }
+
+      document.getElementById("nextPrayerBadge").textContent = `${nextLabel} — ${nextTimeStr}`;
+
+      const grid = document.getElementById("prayerGrid");
+      grid.innerHTML = prayers
+        .map((p, idx) => {
+          const isNext = idx === nextIndex;
+          return `
+            <div class="prayer-item ${isNext ? "next" : ""}">
+              <div class="prayer-name">${t.prayers[p.key]}</div>
+              <div class="prayer-val">${fmtTime(p.date)}</div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function renderNews() {
+      const list = document.getElementById("newsList");
+      if (!state.news.length) {
+        list.innerHTML = `<p class="muted">—</p>`;
+        return;
+      }
+      list.innerHTML = state.news
+        .map(
+          (item) => `
+          <article class="news-item">
+            <div style="font-weight:700; color:var(--deep-green);">${escapeHtml(item.title)}</div>
+            <p style="font-size:13px; margin-top:4px;">${escapeHtml(item.body)}</p>
+            <div class="muted" style="margin-top:4px; font-size:11px;">
+              ${escapeHtml(item.date || "")}
+              ${item.link ? ` • <a href="${escapeAttr(item.link)}" target="_blank" rel="noopener">Link</a>` : ""}
+            </div>
+          </article>
+        `
+        )
+        .join("");
+    }
+
+    function populateAdminForm() {
+      document.getElementById("inputPlace").value = state.placeLabel;
+      document.getElementById("inputLat").value = state.latitude;
+      document.getElementById("inputLng").value = state.longitude;
+      document.getElementById("inputStreamUrl").value = state.streamUrl;
+    }
+
+    function refreshJsonBox() {
+      document.getElementById("jsonBox").value = JSON.stringify(state, null, 2);
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, (c) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[c]));
+    }
+
+    function escapeAttr(s) {
+      return String(s).replace(/"/g, "&quot;");
+    }
+
+    // Events
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.lang = btn.dataset.lang;
+        saveState();
+        renderI18n();
+      });
+    });
+
+    document.querySelectorAll(".nav-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const tab = btn.dataset.tab;
+        document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
+        document.getElementById("tab-home").classList.toggle("hidden", tab !== "home");
+        document.getElementById("tab-admin").classList.toggle("hidden", tab !== "admin");
+        document.getElementById("tab-data").classList.toggle("hidden", tab !== "data");
+        if (tab === "admin") populateAdminForm();
+        if (tab === "data") refreshJsonBox();
+      });
+    });
+
+    const audioEl = document.getElementById("radioAudio");
+    document.getElementById("btnToggleRadio").addEventListener("click", async () => {
+      if (!isPlaying) {
+        if (!state.streamUrl) {
+          showToast("Radio Stream URL galchi (Bulchiinsa keessatti).");
+          updateRadioUi(true);
+          return;
+        }
+        try {
+          audioEl.src = state.streamUrl;
+          await audioEl.play();
+          isPlaying = true;
+          updateRadioUi(false);
+        } catch (_) {
+          isPlaying = false;
+          updateRadioUi(true);
+        }
+      } else {
+        audioEl.pause();
+        isPlaying = false;
+        updateRadioUi(false);
+      }
+    });
+
+    document.getElementById("btnUseBrowserGps").addEventListener("click", () => {
+      if (!navigator.geolocation) {
+        showToast("Browser GPS hin deeggaru.");
+        return;
+      }
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          state.latitude = Number(pos.coords.latitude.toFixed(5));
+          state.longitude = Number(pos.coords.longitude.toFixed(5));
+          saveState();
+          updateClockAndPrayers();
+          showToast("Bakki GPS argameera.");
+        },
+        () => showToast("Hayyama GPS kenni ykn harkaan galchi.")
+      );
+    });
+
+    document.getElementById("btnSaveSettings").addEventListener("click", () => {
+      const t = I18N[state.lang] || I18N.om;
+      const place = document.getElementById("inputPlace").value.trim();
+      const lat = Number(document.getElementById("inputLat").value);
+      const lng = Number(document.getElementById("inputLng").value);
+      const url = document.getElementById("inputStreamUrl").value.trim();
+
+      if (place) state.placeLabel = place;
+      if (Number.isFinite(lat) && lat >= -90 && lat <= 90) state.latitude = lat;
+      if (Number.isFinite(lng) && lng >= -180 && lng <= 180) state.longitude = lng;
+      state.streamUrl = url;
+
+      saveState();
+      updateClockAndPrayers();
+      showToast(t.savedToast);
+    });
+
+    document.getElementById("btnResetDefaults").addEventListener("click", () => {
+      const t = I18N[state.lang] || I18N.om;
+      state = structuredClone(DEFAULT_STATE);
+      saveState();
+      populateAdminForm();
+      renderI18n();
+      refreshJsonBox();
+      showToast(t.savedToast);
+    });
+
+    document.getElementById("btnAddNews").addEventListener("click", () => {
+      const t = I18N[state.lang] || I18N.om;
+      const title = document.getElementById("newsTitle").value.trim();
+      const body = document.getElementById("newsBody").value.trim();
+      const link = document.getElementById("newsLink").value.trim();
+      if (!title || !body) {
+        showToast("Mata-duree fi barreeffama galchi.");
+        return;
+      }
+      state.news.unshift({
+        id: "n-" + Date.now(),
+        title,
+        body,
+        link,
+        date: new Date().toISOString().slice(0, 10)
+      });
+      saveState();
+      document.getElementById("newsTitle").value = "";
+      document.getElementById("newsBody").value = "";
+      document.getElementById("newsLink").value = "";
+      renderNews();
+      showToast(t.newsAddedToast);
+    });
+
+    document.getElementById("btnRefreshJson").addEventListener("click", refreshJsonBox);
+
+    document.getElementById("btnCopyJson").addEventListener("click", async () => {
+      const t = I18N[state.lang] || I18N.om;
+      refreshJsonBox();
+      try {
+        await navigator.clipboard.writeText(document.getElementById("jsonBox").value);
+        showToast(t.copiedToast);
+      } catch (_) {
+        document.getElementById("jsonBox").select();
+        document.execCommand("copy");
+        showToast(t.copiedToast);
+      }
+    });
+
+    document.getElementById("btnApplyJson").addEventListener("click", () => {
+      const t = I18N[state.lang] || I18N.om;
+      try {
+        const next = JSON.parse(document.getElementById("jsonBox").value);
+        state = {
+          ...structuredClone(DEFAULT_STATE),
+          ...next,
+          latitude: Number.isFinite(Number(next.latitude)) ? Number(next.latitude) : state.latitude,
+          longitude: Number.isFinite(Number(next.longitude)) ? Number(next.longitude) : state.longitude,
+          news: Array.isArray(next.news) ? next.news : state.news
+        };
+        saveState();
+        populateAdminForm();
+        renderI18n();
+        showToast(t.jsonAppliedToast);
+      } catch (_) {
+        showToast("JSON dogoggoraa dha; bifa sirrii qabaachuu qaba.");
+      }
+    });
+
+    // Init
+    populateAdminForm();
+    renderI18n();
+    refreshJsonBox();
+    setInterval(updateClockAndPrayers, 1000);
+  </script>
+</body>
 </html>
