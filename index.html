@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="om" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Halaal Radio FM — Halaal Media</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div id="toast" class="toast hidden"></div>
+
+  <div class="app-wrap">
+    <!-- TOP RADIO BAR -->
+    <div class="top-radio-bar">
+      <div class="top-left-badges">
+        <button id="btnTopMenu" class="circle-badge badge-menu" title="Bulchiinsa">☰</button>
+        <div class="circle-badge badge-emblem">HM<br />LIVE</div>
+      </div>
+
+      <div class="top-center">
+        <div class="station-name">Halaal Radio FM</div>
+        <div id="onAirSub" class="on-air-sub paused">PAUSED</div>
+      </div>
+
+      <button id="btnToggleRadio" class="play-fab" title="Play / Pause">▶</button>
+    </div>
+
+    <!-- HOME VIEW -->
+    <section id="tab-home">
+      <div class="hero-row">
+        <div class="clock-ring">
+          <div class="clock-kicker">YEROO AMMAA</div>
+          <div id="clockDisplay" class="clock-time">--:--:--</div>
+          <div id="dateDisplay" class="clock-date">---</div>
+          <div id="locationDisplay" class="clock-loc">📍 Adaamaa, Ethiopia</div>
+        </div>
+
+        <div class="next-prayer-card">
+          <div class="next-label">🕌 SALAATA ITTI AANU</div>
+          <div id="nextPrayerTitle" class="next-prayer-main">Subhii — --:--</div>
+          <div id="countdownText" class="countdown-pill">Yeroo hafte: --:--:--</div>
+        </div>
+      </div>
+
+      <div class="prayers-panel">
+        <div class="prayers-heading">🕌 YEROOWWAN SALAATAA</div>
+        <div id="prayerRingsRow" class="prayer-rings-row"></div>
+      </div>
+
+      <div class="news-card">
+        <div class="news-top-bar">
+          <span class="pill-gold">HALAAL MEDIA</span>
+          <div class="world-live-group">
+            <span>WORLD NEWS</span>
+            <span class="live-red-pill">• LIVE</span>
+          </div>
+        </div>
+
+        <div class="news-hero-wrap">
+          <img
+            id="newsHeroImg"
+            class="news-hero-img"
+            src="https://images.unsplash.com/photo-1540962351504-03099e0a754b?auto=format&fit=crop&w=900&q=70"
+            alt="Halaal Media News"
+          />
+          <div class="news-hero-tag">HATATAMAA | GLOBAL NEWS</div>
+        </div>
+
+        <div class="news-body-box">
+          <div class="news-kicker">LATEST NEWS • ODUU HAARAA</div>
+          <div id="featuredHeadline" class="news-headline">Baga nagaan gara Halaal Media dhuftan</div>
+          <div id="featuredSub" class="news-sub">Odeeffannoo, sagantaa, raadiyoo fi yeroo salaataa bakka tokkotti argadhaa.</div>
+
+          <div id="extraNewsList"></div>
+
+          <div class="news-footer-meta">
+            <span>HALAAL RADIO FM</span>
+            <span>NEWSROOM</span>
+          </div>
+        </div>
+
+        <div class="hatattama-box">
+          <span class="hatattama-badge">HATATAMAA</span>
+          <div id="hatattamaTicker" class="hatattama-text">
+            Tamsaasa kallattii Halaal Radio FM fi odeeffannoo haaraa hordofaa.
+          </div>
+        </div>
+
+        <div class="station-banner-footer">
+          <div class="b-title">Halaal Radio FM</div>
+          <div class="b-sub">Osoo hin dhaabatin tamsaasa irra jira</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADMIN VIEW -->
+    <section id="tab-admin" class="hidden">
+      <div class="card">
+        <div class="card-title">Qindaa'ina Bakka Jireenyaa &amp; Raadiyoo</div>
+        <div class="form-grid">
+          <div>
+            <label for="inputPlace">Maqaa Bakka</label>
+            <input id="inputPlace" type="text" placeholder="Adaamaa, Ethiopia" />
+          </div>
+          <div>
+            <label for="inputLat">Latitude</label>
+            <input id="inputLat" type="number" step="0.00001" />
+          </div>
+          <div>
+            <label for="inputLng">Longitude</label>
+            <input id="inputLng" type="number" step="0.00001" />
+          </div>
+          <div>
+            <label for="inputStreamUrl">Radio Stream URL (HTTPS)</label>
+            <input id="inputStreamUrl" type="url" placeholder="https://stream.zeno.fm/rqx24qj7offvv" />
+          </div>
+        </div>
+        <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
+          <button id="btnSaveSettings" class="btn btn-primary">💾 Ol-kaa'i</button>
+          <button id="btnUseBrowserGps" class="btn btn-outline">📍 Bakka GPS</button>
+          <button id="btnResetDefaults" class="btn btn-outline">↺ Default</button>
+        </div>
+        <audio id="radioAudio" preload="none" style="width:100%; margin-top:12px;" controls></audio>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Oduu / Hatattamaa Haaraa Dabalii</div>
+        <div class="form-grid">
+          <div>
+            <label for="newsTitle">Mata-duree Oduu</label>
+            <input id="newsTitle" type="text" placeholder="Mata-duree oduu..." />
+          </div>
+          <div>
+            <label for="newsImage">URL Suuraa (Filannoo)</label>
+            <input id="newsImage" type="url" placeholder="https://..." />
+          </div>
+        </div>
+        <div style="margin-top:10px;">
+          <label for="newsBody">Gabaasa Gabaabaa</label>
+          <textarea id="newsBody" placeholder="Odeeffannoo ykn beeksisa..."></textarea>
+        </div>
+        <div style="margin-top:10px;">
+          <button id="btnAddNews" class="btn btn-gold">➕ Oduu Dabali</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- JSON VIEW -->
+    <section id="tab-data" class="hidden">
+      <div class="card">
+        <div class="card-title">Daataa Halaal Media (JSON)</div>
+        <div style="margin-bottom:10px; display:flex; gap:8px; flex-wrap:wrap;">
+          <button id="btnRefreshJson" class="btn btn-outline">🔄 Haaromsuu</button>
+          <button id="btnCopyJson" class="btn btn-primary">📋 Kopii</button>
+          <button id="btnApplyJson" class="btn btn-gold">✅ Bakka Buusi</button>
+        </div>
+        <textarea id="jsonBox" style="min-height:240px; font-family:monospace; font-size:12px;"></textarea>
+      </div>
+    </section>
+  </div>
+
+  <nav class="bottom-pill-nav">
+    <button class="pill-nav-btn active" data-tab="home">🏠</button>
+    <button class="pill-nav-btn" data-tab="admin">⚙️</button>
+    <button class="pill-nav-btn" data-tab="data"><span class="mini-avatar">HM</span></button>
+  </nav>
+
+  <script src="./app.js"></script>
+</body>
+</html>
