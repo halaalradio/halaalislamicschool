@@ -1,1145 +1,2100 @@
+
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE html>
-<html b:css='false' b:defaultwidgetversion='2' b:layoutsVersion='3' b:responsive='true' b:templateVersion='1.3.3' expr:dir='data:blog.languageDirection' expr:lang='data:blog.locale' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<html b:css='false' b:defaultwidgetversion='2'
+ b:layoutsVersion='3' b:responsive='true'
+ b:templateVersion='1.3.3'
+ expr:dir='data:blog.languageDirection'
+ expr:lang='data:blog.locale'
+ xmlns='http://www.w3.org/1999/xhtml'
+ xmlns:b='http://www.google.com/2005/gml/b'
+ xmlns:data='http://www.google.com/2005/gml/data'
+ xmlns:expr='http://www.google.com/2005/gml/expr'>
+
 <head>
   <meta content='width=device-width, initial-scale=1' name='viewport'/>
   <meta content='#043822' name='theme-color'/>
-  <meta content='Halaal Radio FM — Oduu Afaan Oromoo, oduu ariifachiisaa, yeroo salaataa fi raadiyoo kallattii.' name='description'/>
+  <meta name='description' content='Halaal Radio FM — Oduu Afaan Oromoo, oduu ariifachiisaa, yeroo salaataa fi raadiyoo kallattii.'/>
+  <meta name='robots' content='index,follow'/>
   <title><data:view.title.escaped/></title>
   <b:include data='blog' name='all-head-content'/>
-  <link href='https://fonts.googleapis.com' rel='preconnect'/>
-  <link crossorigin='anonymous' href='https://fonts.gstatic.com' rel='preconnect'/>
+
+  <link rel='preconnect' href='https://fonts.googleapis.com'/>
+  <link rel='preconnect' href='https://fonts.gstatic.com' crossorigin='anonymous'/>
   <link href='https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&amp;family=Noto+Sans+Ethiopic:wght@400;500;600;700;800&amp;display=swap' rel='stylesheet'/>
-  <b:skin><![CDATA[
+
+<b:skin><![CDATA[
+
 :root{
-  --bg-forest:#043822;
-  --bg-forest-deep:#022315;
-  --gold:#f0c419;
-  --gold-bright:#ffe352;
-  --red:#d6001c;
-  --ink-light:#ffffff;
-  --ink-muted:#cde4d7;
-  --paper:#f3f5f2;
-  --ink-dark:#14231b;
-  --border-soft:#dfe6e0;
+ --forest:#043822;
+ --deep:#021f13;
+ --green:#075333;
+ --green2:#0b6841;
+ --gold:#f0c419;
+ --gold2:#ffe352;
+ --red:#d6001c;
+ --white:#fff;
+ --muted:#cde4d7;
+ --paper:#f3f5f2;
+ --dark:#14231b;
+ --border:#dfe6e0;
 }
+
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{
-  margin:0;
-  padding-bottom:78px;
-  background:var(--bg-forest);
-  color:var(--ink-light);
-  font-family:'Noto Sans Ethiopic',Montserrat,sans-serif;
-  font-size:15px;
-  line-height:1.5;
-  overflow-x:hidden;
+
+html{
+ scroll-behavior:smooth;
+ -webkit-text-size-adjust:100%;
 }
+
+body{
+ margin:0;
+ padding-bottom:76px;
+ background:var(--forest);
+ color:var(--white);
+ font-family:'Noto Sans Ethiopic',Montserrat,sans-serif;
+ font-size:14px;
+ line-height:1.5;
+ overflow-x:hidden;
+}
+
 a{color:inherit;text-decoration:none}
 img{max-width:100%;height:auto;display:block}
+button{font-family:inherit}
 .hidden{display:none!important}
 
-/* TOP LIVE RADIO BAR */
+/* HEADER */
+
 .hr-top-bar{
-  position:sticky;
-  top:0;
-  z-index:200;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  padding:8px 12px;
-  margin:8px 10px 0;
-  background:linear-gradient(90deg,#032a1a,#074e31);
-  border:1.5px solid var(--gold);
-  border-radius:36px;
-  box-shadow:0 6px 18px rgba(0,0,0,.35);
-}
-.hr-top-left{display:flex;align-items:center;gap:8px;flex-shrink:0}
-.hr-icon-btn{
-  width:42px;
-  height:42px;
-  border-radius:50%;
-  border:1.5px solid rgba(255,255,255,.35);
-  background:linear-gradient(135deg,#7a1fa2,#c2185b);
-  color:#fff;
-  font-size:19px;
-  font-weight:800;
-  display:grid;
-  place-items:center;
-  cursor:pointer;
-}
-.hr-logo-badge{
-  width:42px;
-  height:42px;
-  border-radius:50%;
-  border:2px solid var(--gold);
-  background:#0a3b26;
-  color:var(--gold-bright);
-  font:800 9px/1.1 Montserrat,sans-serif;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-}
-.hr-logo-badge .live-pill{
-  background:var(--red);
-  color:#fff;
-  font-size:7px;
-  padding:1px 4px;
-  border-radius:3px;
-  margin-top:2px;
-}
-.hr-top-center{text-align:center;min-width:0;flex:1}
-.hr-station-name{
-  font:800 16px/1.2 'Noto Sans Ethiopic',Montserrat,sans-serif;
-  color:#fff;
-  white-space:nowrap;
-  overflow:hidden;
-  text-overflow:ellipsis;
-}
-.hr-on-air{
-  display:inline-flex;
-  align-items:center;
-  gap:5px;
-  font:800 10px/1.2 Montserrat,sans-serif;
-  color:#52f29c;
-  letter-spacing:.5px;
-}
-.hr-on-air:before{
-  content:"";
-  width:6px;
-  height:6px;
-  border-radius:50%;
-  background:#36eb88;
-}
-.hr-play-btn{
-  width:42px;
-  height:42px;
-  border-radius:50%;
-  border:none;
-  background:linear-gradient(145deg,#27ae60,#147a3e);
-  color:#fff;
-  font-size:16px;
-  display:grid;
-  place-items:center;
-  cursor:pointer;
-  flex-shrink:0;
-  box-shadow:0 3px 10px rgba(0,0,0,.35);
+ position:sticky;
+ top:0;
+ z-index:200;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:10px;
+ padding:8px 12px;
+ margin:8px 10px 0;
+ background:linear-gradient(90deg,#032a1a,#074e31);
+ border:1.5px solid var(--gold);
+ border-radius:36px;
+ box-shadow:0 6px 18px rgba(0,0,0,.35);
 }
 
-/* DRAWER MENU + FULL BLOGGER POSTS LIST WITH IMAGES */
+.hr-top-left{
+ display:flex;
+ align-items:center;
+ gap:8px;
+ flex-shrink:0;
+}
+
+.hr-icon-btn{
+ width:42px;
+ height:42px;
+ border-radius:50%;
+ border:1.5px solid rgba(255,255,255,.35);
+ background:linear-gradient(135deg,#7a1fa2,#c2185b);
+ color:#fff;
+ font-size:20px;
+ font-weight:800;
+ display:grid;
+ place-items:center;
+ cursor:pointer;
+}
+
+.hr-logo-badge{
+ width:42px;
+ height:42px;
+ border-radius:50%;
+ border:2px solid var(--gold);
+ background:#0a3b26;
+ color:var(--gold2);
+ font:800 10px/1.1 Montserrat,sans-serif;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+}
+
+.live-pill{
+ background:var(--red);
+ color:white;
+ font-size:7px;
+ padding:1px 4px;
+ border-radius:3px;
+ margin-top:2px;
+}
+
+.hr-top-center{
+ text-align:center;
+ min-width:0;
+ flex:1;
+}
+
+.hr-station-name{
+ font:800 16px/1.2 'Noto Sans Ethiopic',sans-serif;
+ white-space:nowrap;
+ overflow:hidden;
+ text-overflow:ellipsis;
+}
+
+.hr-on-air{
+ display:inline-flex;
+ align-items:center;
+ gap:5px;
+ font:800 10px/1.2 Montserrat,sans-serif;
+ color:#52f29c;
+}
+
+.hr-on-air:before{
+ content:"";
+ width:7px;
+ height:7px;
+ border-radius:50%;
+ background:#36eb88;
+ box-shadow:0 0 8px #36eb88;
+}
+
+.hr-play-btn{
+ width:42px;
+ height:42px;
+ border-radius:50%;
+ border:none;
+ background:linear-gradient(145deg,#27ae60,#147a3e);
+ color:#fff;
+ font-size:16px;
+ display:grid;
+ place-items:center;
+ cursor:pointer;
+ flex-shrink:0;
+ box-shadow:0 3px 10px rgba(0,0,0,.35);
+}
+
+/* DRAWER */
+
 .hr-drawer-backdrop{
-  position:fixed;
-  inset:0;
-  background:rgba(0,0,0,.65);
-  z-index:400;
-  display:none;
+ position:fixed;
+ inset:0;
+ background:rgba(0,0,0,.7);
+ z-index:400;
+ display:none;
 }
+
 .hr-drawer-backdrop.open{display:block}
+
 .hr-drawer{
-  position:fixed;
-  top:0;
-  left:0;
-  right:0;
-  bottom:0;
-  width:100%;
-  max-width:100%;
-  background:#043320;
-  z-index:410;
-  padding:14px 14px 86px;
-  transform:translateX(-100%);
-  transition:transform .25s ease;
-  overflow-y:auto;
+ position:fixed;
+ top:0;
+ left:0;
+ bottom:0;
+ width:100%;
+ max-width:440px;
+ background:#043320;
+ z-index:410;
+ padding:14px 14px 90px;
+ transform:translateX(-105%);
+ transition:transform .28s ease;
+ overflow-y:auto;
 }
+
 .hr-drawer.open{transform:translateX(0)}
+
 .hr-drawer-header{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  margin-bottom:12px;
-  padding-bottom:10px;
-  border-bottom:1px solid rgba(240,196,25,.35);
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:10px;
+ margin-bottom:14px;
+ padding-bottom:12px;
+ border-bottom:1px solid rgba(240,196,25,.4);
 }
-.hr-drawer h3{margin:0;color:var(--gold-bright);font-size:17px}
+
+.hr-drawer h3{
+ margin:0;
+ color:var(--gold2);
+ font-size:17px;
+}
+
 .hr-drawer-close{
-  border:1px solid var(--gold);
-  background:rgba(240,196,25,.15);
-  color:var(--gold-bright);
-  border-radius:18px;
-  padding:5px 12px;
-  font-weight:800;
-  font-size:12px;
-  cursor:pointer;
+ border:1px solid var(--gold);
+ background:rgba(240,196,25,.15);
+ color:var(--gold2);
+ border-radius:18px;
+ padding:7px 13px;
+ font-weight:800;
+ cursor:pointer;
 }
+
 .hr-drawer ul{
-  list-style:none;
-  margin:0 0 14px;
-  padding:0;
-  display:flex;
-  flex-wrap:wrap;
-  gap:6px;
+ list-style:none;
+ margin:0 0 16px;
+ padding:0;
+ display:flex;
+ flex-wrap:wrap;
+ gap:7px;
 }
+
 .hr-drawer li a{
-  display:inline-block;
-  padding:7px 12px;
-  border-radius:18px;
-  background:rgba(255,255,255,.09);
-  border:1px solid rgba(240,196,25,.25);
-  color:#fff;
-  font-weight:700;
-  font-size:12px;
+ display:inline-block;
+ padding:8px 12px;
+ border-radius:18px;
+ background:rgba(255,255,255,.09);
+ border:1px solid rgba(240,196,25,.25);
+ color:#fff;
+ font-weight:700;
+ font-size:12px;
 }
-.hr-drawer li a:hover{background:var(--gold);color:#052819}
+
+.hr-drawer li a:hover{
+ background:var(--gold);
+ color:#052819;
+}
 
 .hr-drawer-news-section{
-  background:var(--paper);
-  color:var(--ink-dark);
-  border-radius:16px;
-  padding:12px;
+ background:var(--paper);
+ color:var(--dark);
+ border-radius:16px;
+ padding:12px;
 }
+
 .hr-drawer-news-heading{
-  margin:0 0 10px;
-  font-size:15px;
-  font-weight:800;
-  color:#063b26;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
+ margin:0 0 12px;
+ font-size:15px;
+ font-weight:800;
+ color:#063b26;
 }
+
 .hr-drawer-post-card{
-  display:grid;
-  grid-template-columns:96px minmax(0,1fr);
-  gap:10px;
-  align-items:center;
-  background:#fff;
-  border:1px solid var(--border-soft);
-  border-radius:12px;
-  padding:8px;
-  margin-bottom:10px;
-  box-shadow:0 3px 10px rgba(0,0,0,.06);
+ display:grid;
+ grid-template-columns:96px minmax(0,1fr);
+ gap:10px;
+ align-items:center;
+ background:#fff;
+ border:1px solid var(--border);
+ border-radius:12px;
+ padding:8px;
+ margin-bottom:9px;
 }
+
 .hr-drawer-post-thumb{
-  width:96px;
-  height:72px;
-  object-fit:cover;
-  border-radius:8px;
-  background:#dce6df;
+ width:96px;
+ height:72px;
+ object-fit:cover;
+ border-radius:8px;
+ background:#dce6df;
 }
+
 .hr-drawer-post-title{
-  margin:0;
-  font-size:13px;
-  font-weight:800;
-  line-height:1.3;
-  color:#0c2218;
-  display:-webkit-box;
-  -webkit-line-clamp:2;
-  -webkit-box-orient:vertical;
-  overflow:hidden;
+ margin:0;
+ font-size:13px;
+ font-weight:800;
+ line-height:1.3;
+ color:#0c2218;
+ display:-webkit-box;
+ -webkit-line-clamp:2;
+ -webkit-box-orient:vertical;
+ overflow:hidden;
 }
+
 .hr-drawer-post-excerpt{
-  font-size:11px;
-  color:#42534a;
-  line-height:1.3;
-  margin-top:3px;
-  display:-webkit-box;
-  -webkit-line-clamp:2;
-  -webkit-box-orient:vertical;
-  overflow:hidden;
+ font-size:11px;
+ color:#42534a;
+ line-height:1.3;
+ margin-top:3px;
+ display:-webkit-box;
+ -webkit-line-clamp:2;
+ -webkit-box-orient:vertical;
+ overflow:hidden;
 }
+
 .hr-drawer-post-meta{
-  font-size:10px;
-  color:#6c7b73;
-  margin-top:3px;
+ font-size:10px;
+ color:#6c7b73;
+ margin-top:3px;
 }
 
-/* MAIN WRAPPER */
+/* MAIN */
+
 .hr-shell{
-  max-width:1180px;
-  margin:0 auto;
-  padding:12px 12px 18px;
-  display:flex;
-  flex-direction:column;
-  gap:13px;
+ max-width:1180px;
+ margin:0 auto;
+ padding:12px 12px 18px;
+ display:flex;
+ flex-direction:column;
+ gap:13px;
 }
 
-/* ROW 1: CLOCK RING + NEXT SALAAH CARD */
+/* CLOCK */
+
 .hr-top-grid{
-  display:grid;
-  grid-template-columns:162px minmax(0,1fr);
-  gap:12px;
-  align-items:stretch;
+ display:grid;
+ grid-template-columns:162px minmax(0,1fr);
+ gap:12px;
+ align-items:stretch;
 }
+
 .hr-clock-ring{
-  background:radial-gradient(circle at top,#0a5c3a,#032c1b 82%);
-  border:2px solid var(--gold);
-  border-radius:24px;
-  padding:12px 10px;
-  text-align:center;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  box-shadow:0 8px 20px rgba(0,0,0,.28);
+ background:radial-gradient(circle at top,#0a5c3a,#032c1b 82%);
+ border:2px solid var(--gold);
+ border-radius:24px;
+ padding:12px 8px;
+ text-align:center;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ box-shadow:0 8px 20px rgba(0,0,0,.28);
+ min-width:0;
 }
-.hr-clock-kicker{font:800 9px/1.2 Montserrat,sans-serif;color:var(--gold);letter-spacing:.6px}
+
+.hr-clock-kicker{
+ font:800 9px/1.2 Montserrat,sans-serif;
+ color:var(--gold);
+}
+
 .hr-clock-digits{
-  font:800 18px/1.25 Montserrat,sans-serif;
-  color:#fff;
-  margin:4px 0 3px;
-  white-space:nowrap;
+ font:800 17px/1.25 Montserrat,sans-serif;
+ color:#fff;
+ margin:5px 0;
+ white-space:nowrap;
 }
-.hr-clock-sub{font-size:10px;line-height:1.35;color:var(--ink-muted)}
+
+.hr-clock-sub{
+ font-size:10px;
+ color:var(--muted);
+}
+
 .hr-clock-loc{
-  font-size:10px;
-  line-height:1.3;
-  color:var(--gold-bright);
-  margin-top:2px;
-  font-weight:700;
-  max-width:100%;
-  overflow:hidden;
-  text-overflow:ellipsis;
-  display:-webkit-box;
-  -webkit-line-clamp:2;
-  -webkit-box-orient:vertical;
+ font-size:10px;
+ color:var(--gold2);
+ margin-top:3px;
+ font-weight:700;
+ overflow-wrap:anywhere;
 }
+
 .hr-mini-avatar{
-  width:28px;
-  height:28px;
-  border-radius:50%;
-  border:1.5px solid var(--gold);
-  background:#0d5b3b;
-  color:var(--gold-bright);
-  display:grid;
-  place-items:center;
-  font-size:13px;
-  margin-top:6px;
+ width:28px;
+ height:28px;
+ border-radius:50%;
+ border:1.5px solid var(--gold);
+ background:#0d5b3b;
+ color:var(--gold2);
+ display:grid;
+ place-items:center;
+ font-size:13px;
+ margin-top:6px;
 }
 
 .hr-next-salaah{
-  position:relative;
-  border-radius:16px;
-  overflow:hidden;
-  border:1.5px solid rgba(240,196,25,.65);
-  background:linear-gradient(125deg,#074d31,#032919);
-  min-height:164px;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  align-items:center;
-  text-align:center;
-  padding:14px 16px;
-  box-shadow:0 8px 20px rgba(0,0,0,.28);
+ position:relative;
+ border-radius:16px;
+ overflow:hidden;
+ border:1.5px solid rgba(240,196,25,.65);
+ background:linear-gradient(125deg,#074d31,#032919);
+ min-height:160px;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ text-align:center;
+ padding:12px;
+ box-shadow:0 8px 20px rgba(0,0,0,.28);
 }
+
 .hr-next-salaah:before{
-  content:"";
-  position:absolute;
-  inset:0;
-  background:radial-gradient(circle at 75% 30%,rgba(240,196,25,.16),transparent 55%);
-  pointer-events:none;
+ content:"";
+ position:absolute;
+ inset:0;
+ background:radial-gradient(circle at 75% 30%,rgba(240,196,25,.16),transparent 55%);
+ pointer-events:none;
 }
+
 .hr-salaah-tag{
-  position:relative;
-  display:inline-flex;
-  align-items:center;
-  gap:5px;
-  background:rgba(2,28,18,.85);
-  border:1px solid rgba(240,196,25,.45);
-  color:#fff;
-  font-size:11px;
-  font-weight:700;
-  padding:3px 10px;
-  border-radius:20px;
+ position:relative;
+ background:rgba(2,28,18,.85);
+ border:1px solid rgba(240,196,25,.45);
+ color:#fff;
+ font-size:10px;
+ font-weight:700;
+ padding:4px 10px;
+ border-radius:20px;
 }
+
 .hr-salaah-name-time{
-  position:relative;
-  font:800 clamp(18px,3.6vw,26px)/1.3 'Noto Sans Ethiopic',Montserrat,sans-serif;
-  color:var(--gold-bright);
-  margin:8px 0 6px;
-  text-shadow:0 2px 10px rgba(0,0,0,.5);
+ position:relative;
+ font:800 clamp(17px,3.6vw,25px)/1.3 'Noto Sans Ethiopic',sans-serif;
+ color:var(--gold2);
+ margin:8px 0;
 }
+
 .hr-salaah-countdown{
-  position:relative;
-  background:rgba(2,24,15,.85);
-  color:#e5f5ec;
-  font:700 12px/1.3 Montserrat,sans-serif;
-  padding:4px 12px;
-  border-radius:8px;
+ position:relative;
+ background:rgba(2,24,15,.85);
+ color:#e5f5ec;
+ font:700 12px/1.3 Montserrat,sans-serif;
+ padding:6px 12px;
+ border-radius:8px;
 }
 
-/* ROW 2: 5 DAILY PRAYER RINGS CARD */
+/* PRAYER STRIP */
+
 .hr-salaah-strip{
-  background:linear-gradient(180deg,#06452c,#042e1d);
-  border:1.5px solid var(--gold);
-  border-radius:18px;
-  padding:12px 10px 14px;
-  box-shadow:0 8px 20px rgba(0,0,0,.25);
+ background:linear-gradient(180deg,#06452c,#042e1d);
+ border:1.5px solid var(--gold);
+ border-radius:18px;
+ padding:12px 9px 14px;
+ box-shadow:0 8px 20px rgba(0,0,0,.25);
 }
-.hr-salaah-strip-title{
-  text-align:center;
-  font:800 12px/1.3 'Noto Sans Ethiopic',Montserrat,sans-serif;
-  color:var(--gold-bright);
-  margin-bottom:10px;
-  letter-spacing:.4px;
-}
-.hr-salaah-rings{
-  display:grid;
-  grid-template-columns:repeat(5,minmax(0,1fr));
-  gap:8px;
-}
-.hr-prayer-item{
-  aspect-ratio:1/1;
-  border-radius:50%;
-  border:2px solid var(--gold);
-  outline:2px solid rgba(214,0,28,.65);
-  background:radial-gradient(circle at center,#074f32,#032618);
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  padding:4px;
-  text-align:center;
-}
-.hr-prayer-name{font-size:11px;font-weight:800;color:#fff;line-height:1.2}
-.hr-prayer-time{font:800 10px/1.25 Montserrat,sans-serif;color:var(--gold-bright);margin-top:3px}
 
-/* ROW 3: HALAAL MEDIA NEWS CARD */
+.hr-salaah-strip-title{
+ text-align:center;
+ font:800 12px/1.3 'Noto Sans Ethiopic',sans-serif;
+ color:var(--gold2);
+ margin-bottom:12px;
+}
+
+.hr-salaah-rings{
+ display:grid;
+ grid-template-columns:repeat(5,minmax(0,1fr));
+ gap:6px;
+}
+
+.hr-prayer-item{
+ aspect-ratio:1/1;
+ min-width:0;
+ border-radius:50%;
+ border:2px solid var(--gold);
+ background:radial-gradient(circle at center,#074f32,#032618);
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ padding:3px;
+ text-align:center;
+ transition:.2s;
+}
+
+.hr-prayer-item.active{
+ background:linear-gradient(145deg,#b78b00,#f0c419);
+ box-shadow:0 0 14px rgba(240,196,25,.55);
+}
+
+.hr-prayer-item.active .hr-prayer-name,
+.hr-prayer-item.active .hr-prayer-time{
+ color:#062b1b;
+}
+
+.hr-prayer-name{
+ font-size:clamp(9px,2vw,11px);
+ font-weight:800;
+ color:#fff;
+ line-height:1.2;
+}
+
+.hr-prayer-time{
+ font:800 clamp(8px,1.9vw,10px)/1.25 Montserrat,sans-serif;
+ color:var(--gold2);
+ margin-top:3px;
+}
+
+/* NEWS */
+
 .hr-news-box{
-  background:var(--paper);
-  color:var(--ink-dark);
-  border-radius:18px;
-  padding:14px 12px 16px;
-  box-shadow:0 10px 26px rgba(0,0,0,.35);
+ background:var(--paper);
+ color:var(--dark);
+ border-radius:18px;
+ padding:14px 12px 16px;
+ box-shadow:0 10px 26px rgba(0,0,0,.35);
 }
+
 .hr-news-top-meta{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:8px;
-  margin-bottom:10px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:8px;
+ margin-bottom:10px;
 }
+
 .hr-brand-pill{
-  background:var(--gold-bright);
-  color:#072b1c;
-  font:800 11px/1.2 Montserrat,sans-serif;
-  padding:5px 11px;
-  border-radius:20px;
-  letter-spacing:.4px;
+ background:var(--gold2);
+ color:#072b1c;
+ font:800 11px/1.2 Montserrat,sans-serif;
+ padding:5px 11px;
+ border-radius:20px;
 }
+
 .hr-world-live{
-  display:flex;
-  align-items:center;
-  gap:8px;
-  font:800 10px/1.2 Montserrat,sans-serif;
-  color:#3c4d44;
+ display:flex;
+ align-items:center;
+ gap:8px;
+ font:800 10px/1.2 Montserrat,sans-serif;
+ color:#3c4d44;
 }
+
 .hr-live-badge{
-  display:inline-flex;
-  align-items:center;
-  gap:4px;
-  background:var(--red);
-  color:#fff;
-  padding:4px 9px;
-  border-radius:20px;
-  font-size:10px;
+ background:var(--red);
+ color:#fff;
+ padding:4px 9px;
+ border-radius:20px;
+ font-size:10px;
 }
 
 .hr-hero-card{
-  position:relative;
-  border-radius:12px;
-  overflow:hidden;
-  background:#0a261b;
-  margin-bottom:12px;
-}
-.hr-hero-card img{
-  width:100%;
-  height:205px;
-  object-fit:cover;
+ position:relative;
+ border-radius:12px;
+ overflow:hidden;
+ background:#0a261b;
+ margin-bottom:12px;
 }
 
-/* MARQUEE RIGHT UNDER AIRPLANE IMAGE */
+.hr-hero-card img{
+ width:100%;
+ height:205px;
+ object-fit:cover;
+}
+
 .hr-hero-marquee-wrap{
-  position:absolute;
-  left:8px;
-  right:8px;
-  bottom:8px;
-  background:rgba(10,22,17,.88);
-  border:1px solid rgba(240,196,25,.65);
-  border-radius:6px;
-  padding:4px 8px;
-  overflow:hidden;
-  white-space:nowrap;
+ position:absolute;
+ left:8px;
+ right:8px;
+ bottom:8px;
+ background:rgba(10,22,17,.9);
+ border:1px solid rgba(240,196,25,.65);
+ border-radius:6px;
+ padding:5px 8px;
+ overflow:hidden;
+ white-space:nowrap;
 }
+
 .hr-hero-marquee-track{
-  display:inline-block;
-  font:800 11px/1.3 'Noto Sans Ethiopic',Montserrat,sans-serif;
-  color:var(--gold-bright);
-  padding-left:100%;
-  animation:hrMarqueeScroll 14s linear infinite;
+ display:inline-block;
+ font:800 11px/1.3 'Noto Sans Ethiopic',sans-serif;
+ color:var(--gold2);
+ padding-left:100%;
+ animation:hrMarqueeScroll 20s linear infinite;
 }
-.hr-hero-marquee-wrap:hover .hr-hero-marquee-track{animation-play-state:paused}
+
 @keyframes hrMarqueeScroll{
-  0%{transform:translateX(0)}
-  100%{transform:translateX(-100%)}
+ 0%{transform:translateX(0)}
+ 100%{transform:translateX(-100%)}
+}
+
+.hr-hero-marquee-wrap:hover .hr-hero-marquee-track{
+ animation-play-state:paused;
 }
 
 .hr-latest-kicker{
-  font:800 10px/1.2 Montserrat,sans-serif;
-  color:#c62828;
-  letter-spacing:.5px;
-  margin-bottom:4px;
+ font:800 10px/1.2 Montserrat,sans-serif;
+ color:#c62828;
+ margin-bottom:5px;
 }
+
 .hr-headline{
-  margin:0 0 5px;
-  font:800 clamp(16px,3.8vw,20px)/1.32 'Noto Sans Ethiopic',sans-serif;
-  color:#0c1d15;
-  display:-webkit-box;
-  -webkit-line-clamp:2;
-  -webkit-box-orient:vertical;
-  overflow:hidden;
+ margin:0 0 5px;
+ font:800 clamp(16px,3.8vw,20px)/1.35 'Noto Sans Ethiopic',sans-serif;
+ color:#0c1d15;
 }
+
 .hr-headline a{color:#0c1d15}
+
 .hr-short-summary{
-  font-size:12.5px;
-  color:#314239;
-  line-height:1.4;
-  margin-bottom:6px;
-  display:-webkit-box;
-  -webkit-line-clamp:2;
-  -webkit-box-orient:vertical;
-  overflow:hidden;
+ font-size:12.5px;
+ color:#314239;
+ line-height:1.5;
+ margin-bottom:7px;
 }
+
 .hr-sub-cta{
-  font-size:11.5px;
-  color:#6c7a72;
-  padding-bottom:10px;
-  border-bottom:1px solid var(--border-soft);
-  margin-bottom:10px;
+ font-size:11.5px;
+ color:#6c7a72;
+ padding-bottom:10px;
+ border-bottom:1px solid var(--border);
+ margin-bottom:10px;
 }
+
 .hr-newsroom-footer-row{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  font:800 10px/1.2 Montserrat,sans-serif;
-  color:#66756c;
-  margin-bottom:10px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ font:800 10px/1.2 Montserrat,sans-serif;
+ color:#66756c;
+ margin-bottom:10px;
 }
+
 .hr-hatattamaa-bar{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  background:#fff;
-  border:1.5px solid var(--gold);
-  border-radius:28px;
-  padding:6px 12px 6px 7px;
-  box-shadow:0 3px 10px rgba(0,0,0,.06);
+ display:flex;
+ align-items:center;
+ gap:10px;
+ background:#fff;
+ border:1.5px solid var(--gold);
+ border-radius:28px;
+ padding:7px 12px 7px 7px;
 }
+
 .hr-hatattamaa-pill{
-  background:var(--red);
-  color:#fff;
-  font:800 10px/1.2 Montserrat,sans-serif;
-  padding:5px 10px;
-  border-radius:20px;
-  white-space:nowrap;
-  flex-shrink:0;
+ background:var(--red);
+ color:#fff;
+ font:800 10px/1.2 Montserrat,sans-serif;
+ padding:6px 10px;
+ border-radius:20px;
+ white-space:nowrap;
 }
+
 .hr-hatattamaa-text{
-  font-size:12px;
-  font-weight:700;
-  color:#15251d;
-  white-space:nowrap;
-  overflow:hidden;
-  text-overflow:ellipsis;
+ font-size:12px;
+ font-weight:700;
+ color:#15251d;
+ white-space:nowrap;
+ overflow:hidden;
+ text-overflow:ellipsis;
 }
 
 .hr-more-posts{
-  margin-top:14px;
-  border-top:1px solid var(--border-soft);
-  padding-top:10px;
+ margin-top:14px;
+ border-top:1px solid var(--border);
+ padding-top:10px;
 }
+
 .hr-post-row{
-  display:grid;
-  grid-template-columns:86px minmax(0,1fr);
-  gap:10px;
-  padding:9px 0;
-  border-bottom:1px solid #e7ece8;
-  align-items:center;
+ display:grid;
+ grid-template-columns:86px minmax(0,1fr);
+ gap:10px;
+ padding:9px 0;
+ border-bottom:1px solid #e7ece8;
+ align-items:center;
 }
+
 .hr-post-row img{
-  width:86px;
-  height:62px;
-  object-fit:cover;
-  border-radius:6px;
+ width:86px;
+ height:62px;
+ object-fit:cover;
+ border-radius:6px;
 }
+
 .hr-post-row-title{
-  margin:0;
-  font-size:13px;
-  font-weight:800;
-  line-height:1.3;
-  display:-webkit-box;
-  -webkit-line-clamp:2;
-  -webkit-box-orient:vertical;
-  overflow:hidden;
+ margin:0;
+ font-size:13px;
+ font-weight:800;
+ line-height:1.3;
 }
+
 .hr-post-row-title a{color:#0b2b1d}
+
 .hr-post-row-excerpt{
-  font-size:11.5px;
-  color:#43544b;
-  line-height:1.3;
-  margin-top:2px;
-  display:-webkit-box;
-  -webkit-line-clamp:2;
-  -webkit-box-orient:vertical;
-  overflow:hidden;
+ font-size:11.5px;
+ color:#43544b;
+ line-height:1.4;
+ margin-top:3px;
 }
-.hr-post-row-meta{font-size:10px;color:#6c7b73;margin-top:3px}
 
-/* FOOTER TAGLINE */
+.hr-post-row-meta{
+ font-size:10px;
+ color:#6c7b73;
+ margin-top:3px;
+}
+
+.blog-pager{
+ display:flex;
+ justify-content:space-between;
+ gap:10px;
+ padding:12px 0;
+}
+
+.blog-pager a{
+ background:#06452c;
+ color:white;
+ border-radius:20px;
+ padding:8px 13px;
+ font-size:12px;
+}
+
+/* FOOTER */
+
 .hr-footer-note{
-  text-align:center;
-  padding:6px 10px 4px;
+ text-align:center;
+ padding:8px 10px;
 }
-.hr-footer-brand{font:800 15px/1.3 'Noto Sans Ethiopic',sans-serif;color:var(--gold-bright)}
-.hr-footer-sub{font-size:12px;color:#cde4d7;margin-top:2px}
 
-/* FIXED BOTTOM DOCK */
+.hr-footer-brand{
+ font:800 15px/1.3 'Noto Sans Ethiopic',sans-serif;
+ color:var(--gold2);
+}
+
+.hr-footer-sub{
+ font-size:12px;
+ color:#cde4d7;
+ margin-top:3px;
+}
+
+/* BOTTOM NAVIGATION */
+
 .hr-bottom-dock{
-  position:fixed;
-  left:0;
-  right:0;
-  bottom:0;
-  z-index:300;
-  background:linear-gradient(180deg,#032416,#01140c);
-  border-top:1px solid rgba(240,196,25,.35);
-  padding:8px 14px 10px;
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:10px;
+ position:fixed;
+ left:0;
+ right:0;
+ bottom:0;
+ z-index:300;
+ background:linear-gradient(180deg,#032416,#01140c);
+ border-top:1px solid rgba(240,196,25,.35);
+ padding:8px 14px 10px;
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:10px;
 }
+
 .hr-dock-btn{
-  height:44px;
-  border-radius:24px;
-  border:1px solid rgba(255,255,255,.16);
-  background:rgba(255,255,255,.06);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  cursor:pointer;
+ height:44px;
+ border-radius:24px;
+ border:1px solid rgba(255,255,255,.16);
+ background:rgba(255,255,255,.06);
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ cursor:pointer;
+ color:white;
 }
+
 .hr-dock-btn.active{
-  background:rgba(240,196,25,.14);
-  border-color:rgba(240,196,25,.45);
+ background:rgba(240,196,25,.14);
+ border-color:rgba(240,196,25,.65);
 }
-.hr-home-icon{font-size:20px;color:var(--gold-bright)}
+
+.hr-home-icon{
+ font-size:22px;
+ color:var(--gold2);
+}
+
 .hr-dock-avatar{
-  width:28px;
-  height:28px;
-  border-radius:50%;
-  border:1.5px solid var(--gold);
-  background:#115e3f;
-  color:var(--gold-bright);
-  font-size:13px;
-  display:grid;
-  place-items:center;
+ width:28px;
+ height:28px;
+ border-radius:50%;
+ border:1.5px solid var(--gold);
+ background:#115e3f;
+ color:var(--gold2);
+ font-size:13px;
+ display:grid;
+ place-items:center;
 }
+
+/* RESPONSIVE */
 
 @media(min-width:768px){
-  .hr-top-grid{grid-template-columns:210px minmax(0,1fr)}
-  .hr-hero-card img{height:320px}
+ .hr-shell{padding:18px 18px 24px}
+ .hr-top-grid{grid-template-columns:210px minmax(0,1fr)}
+ .hr-hero-card img{height:320px}
+ .hr-drawer{max-width:400px}
 }
+
+@media(max-width:360px){
+ .hr-top-grid{grid-template-columns:132px minmax(0,1fr);gap:7px}
+ .hr-clock-ring{padding:8px 4px}
+ .hr-clock-digits{font-size:14px}
+ .hr-salaah-countdown{font-size:10px}
+ .hr-salaah-name-time{font-size:16px}
+ .hr-prayer-name{font-size:8px}
+ .hr-prayer-time{font-size:8px}
+}
+
 ]]></b:skin>
 </head>
+
 <body>
-  <audio id='hrRadioAudio' preload='none'>
-    <source src='https://stream.zeno.fm/rqx24qj7offvv' type='audio/mpeg'/>
-  </audio>
 
-  <!-- SLIDE DRAWER NAVIGATION + FULL BLOGGER NEWS LIST -->
-  <div class='hr-drawer-backdrop' id='hrDrawerBackdrop'/>
-  <aside aria-label='Baafata Sagantaa fi Oduu' class='hr-drawer' id='hrDrawer'>
-    <div class='hr-drawer-header'>
-      <h3>Halaal Radio FM</h3>
-      <button class='hr-drawer-close' id='hrDrawerClose' type='button'>Cufi &#10005;</button>
-    </div>
-    <b:section id='drawer_nav' name='Drawer Nav' showaddelement='false'>
-      <b:widget id='LinkList1' locked='true' title='Sagantaalee' type='LinkList' version='2' visible='true'>
-        <b:includable id='main'>
-          <ul>
-            <li><a expr:href='data:blog.homepageUrl'>Jalqaba / Oduu</a></li>
-            <li><a expr:href='data:blog.homepageUrl + &quot;search/label/Addunyaa&quot;'>Addunyaa</a></li>
-            <li><a expr:href='data:blog.homepageUrl + &quot;search/label/Itoophiyaa&quot;'>Itoophiyaa</a></li>
-            <li><a expr:href='data:blog.homepageUrl + &quot;search/label/Islaamaa&quot;'>Islaamaa</a></li>
-            <li><a expr:href='data:blog.homepageUrl + &quot;search/label/Barnoota&quot;'>Barnoota</a></li>
-            <li><a expr:href='data:blog.homepageUrl + &quot;search/label/Raadiyoo&quot;'>Raadiyoo</a></li>
-          </ul>
-        </b:includable>
-      </b:widget>
-    </b:section>
+<!-- RADIO -->
 
-    <div class='hr-drawer-news-section'>
-      <div class='hr-drawer-news-heading'>
-        <span>&#128240; Tarree Oduu Blogger Guutuu</span>
-      </div>
-      <div id='hrDrawerPostsContainer'>
-        <b:section id='drawer_blog_posts' name='Drawer Blog Posts' showaddelement='false'>
-          <b:widget id='Blog2' locked='true' title='Menu Blog Posts' type='Blog' version='2' visible='true'>
-            <b:includable id='main' var='this'>
-              <div class='hr-drawer-xml-posts'>
-                <b:loop values='data:posts' var='post'>
-                  <article class='hr-drawer-post-card'>
-                    <a expr:href='data:post.url'>
-                      <b:if cond='data:post.featuredImage'>
-                        <img class='hr-drawer-post-thumb' expr:alt='data:post.title' expr:src='data:post.featuredImage'/>
-                      <b:else/>
-                        <img class='hr-drawer-post-thumb' expr:alt='data:post.title' src='https://blogger.googleusercontent.com/img/b/U2hvZWJveA/AVvXsEgfMvYAhAbdHksiBA24JKmb2Tav6K0GviwztID3Cq4VpV96HaJfy0viIu8z1SSw_G9n5FQHZWSRao61M3e58ImahqBtr7LiOUS6m_w59IvDYwjmMcbq3fKW4JSbacqkbxTo8B90dWp0Cese92xfLMPe_tg11g/w600/'/>
-                      </b:if>
-                    </a>
-                    <div>
-                      <h4 class='hr-drawer-post-title'><a expr:href='data:post.url'><data:post.title/></a></h4>
-                      <div class='hr-drawer-post-excerpt'><data:post.snippet/></div>
-                      <div class='hr-drawer-post-meta'><data:post.date/></div>
-                    </div>
-                  </article>
-                </b:loop>
-              </div>
-            </b:includable>
-          </b:widget>
-        </b:section>
-      </div>
-    </div>
-  </aside>
+<audio id='hrRadioAudio' preload='none'>
+ <source src='https://stream.zeno.fm/rqx24qj7offvv' type='audio/mpeg'/>
+</audio>
 
-  <!-- TOP HEADER BAR -->
-  <header class='hr-top-bar' id='hrTopBar'>
-    <div class='hr-top-left'>
-      <button aria-label='Baafata bani' class='hr-icon-btn' id='hrMenuBtn' type='button'>&#9776;</button>
-      <a class='hr-logo-badge' expr:href='data:blog.homepageUrl' title='Halaal Radio FM'>
-        <span>HR</span>
-        <span class='live-pill'>LIVE</span>
-      </a>
-    </div>
-    <div class='hr-top-center'>
-      <div class='hr-station-name'>Halaal Radio FM</div>
-      <div class='hr-on-air' id='hrAirStatus'>ON AIR</div>
-    </div>
-    <button aria-label='Raadiyoo taphachiisi' class='hr-play-btn' id='hrPlayBtn' type='button'>&#9654;</button>
-  </header>
+<!-- DRAWER BACKGROUND -->
 
-  <div class='hr-shell'>
-    <!-- CLOCK RING + NEXT SALAAH -->
-    <section aria-label='Yeroo fi Salaata Itti Aanu' class='hr-top-grid'>
-      <div class='hr-clock-ring'>
-        <div class='hr-clock-kicker'>YEROO AMMAA</div>
-        <div class='hr-clock-digits' id='hrClockDigits'>03:03:33 AM</div>
-        <div class='hr-clock-sub' id='hrDateText'>Dil, 13 Mud 2026</div>
-        <div class='hr-clock-loc' id='hrLocationText'>&#128205; Adaamaa, Ethiopia</div>
-        <div class='hr-mini-avatar' aria-hidden='true'>&#9770;</div>
-      </div>
+<div class='hr-drawer-backdrop' id='hrDrawerBackdrop'></div>
 
-      <div class='hr-next-salaah' id='hrNextSalaahCard'>
-        <div class='hr-salaah-tag'>&#128332; SALAATA ITTI AANU</div>
-        <div class='hr-salaah-name-time' id='hrNextSalaahText'>Subhii &#8212; 05:13 AM</div>
-        <div class='hr-salaah-countdown' id='hrSalaahCountdown'>Yeroo hafte: --:--:--</div>
-      </div>
-    </section>
+<!-- DRAWER -->
 
-    <!-- 5 DAILY PRAYER RINGS CARD -->
-    <section aria-label='Yeroowwan Salaataa' class='hr-salaah-strip'>
-      <div class='hr-salaah-strip-title'>&#128332; YEROOWWAN SALAATAA</div>
-      <div class='hr-salaah-rings'>
-        <div class='hr-prayer-item'>
-          <span class='hr-prayer-name'>Subhii</span>
-          <span class='hr-prayer-time'>05:13 AM</span>
-        </div>
-        <div class='hr-prayer-item'>
-          <span class='hr-prayer-name'>Zuhrii</span>
-          <span class='hr-prayer-time'>12:18 PM</span>
-        </div>
-        <div class='hr-prayer-item'>
-          <span class='hr-prayer-name'>Asrii</span>
-          <span class='hr-prayer-time'>03:37 PM</span>
-        </div>
-        <div class='hr-prayer-item'>
-          <span class='hr-prayer-name'>Maghrib</span>
-          <span class='hr-prayer-time'>06:06 PM</span>
-        </div>
-        <div class='hr-prayer-item'>
-          <span class='hr-prayer-name'>Ishaa</span>
-          <span class='hr-prayer-time'>07:21 PM</span>
-        </div>
-      </div>
-    </section>
+<aside aria-label='Baafata Sagantaa fi Oduu'
+ class='hr-drawer' id='hrDrawer'>
 
-    <!-- HALAAL MEDIA NEWS CARD -->
-    <main aria-label='Oduu Halaal Media' class='hr-news-box' id='main'>
-      <div class='hr-news-top-meta'>
-        <span class='hr-brand-pill'>HALAAL MEDIA</span>
-        <div class='hr-world-live'>
-          <span>WORLD NEWS</span>
-          <span class='hr-live-badge'>&#8226; LIVE</span>
-        </div>
-      </div>
+ <div class='hr-drawer-header'>
+  <h3>Halaal Radio FM</h3>
+  <button class='hr-drawer-close' id='hrDrawerClose' type='button'>
+   Cufi &#10005;
+  </button>
+ </div>
 
-      <div class='hr-hero-card'>
-        <img alt='Hatattamaa Global News' id='hrHeroImg' src='https://blogger.googleusercontent.com/img/b/U2hvZWJveA/AVvXsEgfMvYAhAbdHksiBA24JKmb2Tav6K0GviwztID3Cq4VpV96HaJfy0viIu8z1SSw_G9n5FQHZWSRao61M3e58ImahqBtr7LiOUS6m_w59IvDYwjmMcbq3fKW4JSbacqkbxTo8B90dWp0Cese92xfLMPe_tg11g/w1200/'/>
-        <div class='hr-hero-marquee-wrap'>
-          <span class='hr-hero-marquee-track' id='hrHeroMarquee'>HATATTAMAA | GLOBAL NEWS: Xiyyaarri waraanaa Ameerikaa Hulaa Hormuz keessatti kufe &#8226; Tamsaasa kallattii Halaal Radio FM</span>
-        </div>
-      </div>
+ <b:section id='drawer_nav' name='Drawer Nav' showaddelement='false'>
+  <b:widget id='LinkList1' locked='true' title='Sagantaalee' type='LinkList' version='2' visible='true'>
+   <b:includable id='main'>
+    <ul>
+     <li><a expr:href='data:blog.homepageUrl'>Jalqaba / Oduu</a></li>
+     <li><a expr:href='data:blog.homepageUrl + &quot;search/label/Addunyaa&quot;'>Addunyaa</a></li>
+     <li><a expr:href='data:blog.homepageUrl + &quot;search/label/Itoophiyaa&quot;'>Itoophiyaa</a></li>
+     <li><a expr:href='data:blog.homepageUrl + &quot;search/label/Islaamaa&quot;'>Islaamaa</a></li>
+     <li><a expr:href='data:blog.homepageUrl + &quot;search/label/Barnoota&quot;'>Barnoota</a></li>
+     <li><a expr:href='data:blog.homepageUrl + &quot;search/label/Raadiyoo&quot;'>Raadiyoo</a></li>
+    </ul>
+   </b:includable>
+  </b:widget>
+ </b:section>
 
-      <div class='hr-latest-kicker'>LATEST NEWS &#8226; ODUU HAARAA</div>
-      <h1 class='hr-headline' id='hrLeadHeadline'>
-        <a href='#hrPostsSection' id='hrLeadLink'>Xiyyaarri waraanaa Ameerikaa Hulaa Hormuz keessatti kufe</a>
-      </h1>
-      <div class='hr-short-summary' id='hrLeadSummary'>
-        Gabaasni jalqabaa akka mul'isutti, xiyyaarri waraanaa gatii olaanaa qabu Hulaa Hormuz keessatti taatee uumameen miidhaan irra ga'eera.
-      </div>
-      <div class='hr-sub-cta' id='hrLeadSub'>Guutuu dubbisuuf as cuqaasaa &#8226; 2026-12-05</div>
+ <div class='hr-drawer-news-section'>
+  <div class='hr-drawer-news-heading'>
+   &#128240; Oduu Dhiheenyaa
+  </div>
+  <div id='hrDrawerPostsContainer'>
+   <p>Oduu fe'amaa jira...</p>
+  </div>
+ </div>
 
-      <div class='hr-newsroom-footer-row'>
-        <span>HALAAL RADIO FM</span>
-        <span>NEWSROOM</span>
-      </div>
+</aside>
 
-      <a class='hr-hatattamaa-bar' href='#hrPostsSection' id='hrHatattamaaBar'>
-        <span class='hr-hatattamaa-pill'>HATATTAMAA</span>
-        <span class='hr-hatattamaa-text' id='hrHatattamaaText'>HATATTAMAA: Xiyyaarri waraanaa Ameerikaa Hulaa Hormuz keessatti kufe</span>
-      </a>
+<!-- HEADER -->
 
-      <div class='hr-more-posts' id='hrPostsSection'>
-        <b:section class='main' id='page_body' name='Barruulee' showaddelement='false'>
-          <b:widget id='Blog1' locked='true' title='Blog Posts' type='Blog' version='2' visible='true'>
-            <b:includable id='main' var='this'>
-              <div class='blog-posts hfeed'>
-                <b:loop values='data:posts' var='post'>
-                  <article class='hr-post-row'>
-                    <b:if cond='data:post.featuredImage'>
-                      <a expr:href='data:post.url'>
-                        <img expr:alt='data:post.title' expr:src='data:post.featuredImage'/>
-                      </a>
-                    </b:if>
-                    <div>
-                      <h2 class='hr-post-row-title'><a expr:href='data:post.url'><data:post.title/></a></h2>
-                      <div class='hr-post-row-excerpt'><data:post.snippet/></div>
-                      <div class='hr-post-row-meta'><data:post.date/></div>
-                    </div>
-                  </article>
-                </b:loop>
-              </div>
-              <div class='blog-pager' id='blog-pager'>
-                <b:if cond='data:newerPageUrl'><a expr:href='data:newerPageUrl'>&#8592; Haaraa</a></b:if>
-                <b:if cond='data:olderPageUrl'><a expr:href='data:olderPageUrl'>Duraa &#8594;</a></b:if>
-              </div>
-            </b:includable>
-          </b:widget>
-        </b:section>
-      </div>
-    </main>
+<header class='hr-top-bar' id='hrTopBar'>
 
-    <!-- FOOTER BRANDING -->
-    <div class='hr-footer-note'>
-      <div class='hr-footer-brand'>Halaal Radio FM</div>
-      <div class='hr-footer-sub'>Osooo hin dhaabatin tamsaasa irra jira</div>
-    </div>
+ <div class='hr-top-left'>
+  <button aria-label='Baafata bani'
+   class='hr-icon-btn' id='hrMenuBtn' type='button'>
+   &#9776;
+  </button>
+
+  <a class='hr-logo-badge'
+   expr:href='data:blog.homepageUrl'
+   title='Halaal Radio FM'>
+   <span>HR</span>
+   <span class='live-pill'>LIVE</span>
+  </a>
+ </div>
+
+ <div class='hr-top-center'>
+  <div class='hr-station-name'>Halaal Radio FM</div>
+  <div class='hr-on-air' id='hrAirStatus'>ON AIR</div>
+ </div>
+
+ <button aria-label='Raadiyoo taphachiisi'
+  class='hr-play-btn' id='hrPlayBtn' type='button'>
+  &#9654;
+ </button>
+
+</header>
+
+<div class='hr-shell'>
+
+ <!-- CLOCK AND NEXT PRAYER -->
+
+ <section class='hr-top-grid'>
+
+  <div class='hr-clock-ring'>
+   <div class='hr-clock-kicker'>YEROO AMMAA</div>
+
+   <div class='hr-clock-digits' id='hrClockDigits'>
+    --:--:--
+   </div>
+
+   <div class='hr-clock-sub' id='hrDateText'>
+    Guyyaa
+   </div>
+
+   <div class='hr-clock-loc' id='hrLocationText'>
+    &#128205; Adaamaa, Ethiopia
+   </div>
+
+   <div class='hr-mini-avatar'>&#9770;</div>
   </div>
 
-  <!-- BOTTOM FIXED DOCK -->
-  <nav aria-label='Baafata Gadii' class='hr-bottom-dock'>
-    <button aria-label='Fuula Jalqabaa' class='hr-dock-btn active' id='hrDockHome' type='button'>
-      <span class='hr-home-icon'>&#8962;</span>
-    </button>
-    <button aria-label='Sagantaa fi Fuula' class='hr-dock-btn' id='hrDockProfile' type='button'>
-      <span class='hr-dock-avatar'>&#9770;</span>
-    </button>
-  </nav>
+  <div class='hr-next-salaah'>
+
+   <div class='hr-salaah-tag'>
+    &#128332; SALAATA ITTI AANU
+   </div>
+
+   <div class='hr-salaah-name-time' id='hrNextSalaahText'>
+    Subhii --:--
+   </div>
+
+   <div class='hr-salaah-countdown' id='hrSalaahCountdown'>
+    Yeroo hafte: --:--:--
+   </div>
+
+  </div>
+
+ </section>
+
+ <!-- PRAYER TIMES -->
+
+ <section class='hr-salaah-strip'>
+
+  <div class='hr-salaah-strip-title'>
+   &#128332; YEROOWWAN SALAATAA
+  </div>
+
+  <div class='hr-salaah-rings'>
+
+   <div class='hr-prayer-item' id='prayer0'>
+    <span class='hr-prayer-name'>Subhii</span>
+    <span class='hr-prayer-time' id='time0'>--:--</span>
+   </div>
+
+   <div class='hr-prayer-item' id='prayer1'>
+    <span class='hr-prayer-name'>Zuhrii</span>
+    <span class='hr-prayer-time' id='time1'>--:--</span>
+   </div>
+
+   <div class='hr-prayer-item' id='prayer2'>
+    <span class='hr-prayer-name'>Asrii</span>
+    <span class='hr-prayer-time' id='time2'>--:--</span>
+   </div>
+
+   <div class='hr-prayer-item' id='prayer3'>
+    <span class='hr-prayer-name'>Maghrib</span>
+    <span class='hr-prayer-time' id='time3'>--:--</span>
+   </div>
+
+   <div class='hr-prayer-item' id='prayer4'>
+    <span class='hr-prayer-name'>Ishaa</span>
+    <span class='hr-prayer-time' id='time4'>--:--</span>
+   </div>
+
+  </div>
+
+ </section>
+
+ <!-- NEWS -->
+
+ <main aria-label='Oduu Halaal Media'
+  class='hr-news-box' id='main'>
+
+  <div class='hr-news-top-meta'>
+   <span class='hr-brand-pill'>HALAAL MEDIA</span>
+
+   <div class='hr-world-live'>
+    <span>WORLD NEWS</span>
+    <span class='hr-live-badge'>&#8226; LIVE</span>
+   </div>
+  </div>
+
+  <div class='hr-hero-card'>
+
+   <img alt='Halaal Media Global News'
+    id='hrHeroImg'
+    src='https://placehold.co/1200x600/043822/ffe352?text=HALAAL+MEDIA'
+   />
+
+   <div class='hr-hero-marquee-wrap'>
+    <span class='hr-hero-marquee-track' id='hrHeroMarquee'>
+     HALAAL RADIO FM | ODUU HAARAA | GLOBAL NEWS
+    </span>
+   </div>
+
+  </div>
+
+  <div class='hr-latest-kicker'>
+   LATEST NEWS &#8226; ODUU HAARAA
+  </div>
+
+  <h1 class='hr-headline' id='hrLeadHeadline'>
+   <a href='#hrPostsSection' id='hrLeadLink'>
+    Baga nagaan dhuftan gara Halaal Media
+   </a>
+  </h1>
+
+  <div class='hr-short-summary' id='hrLeadSummary'>
+   Oduu Afaan Oromoo, odeeffannoo Islaamaa fi gabaasa addunyaa Halaal Radio FM irraa argadhaa.
+  </div>
+
+  <div class='hr-sub-cta' id='hrLeadSub'>
+   Halaal Media &#8226; Oduu Dhiheenyaa
+  </div>
+
+  <div class='hr-newsroom-footer-row'>
+   <span>HALAAL RADIO FM</span>
+   <span>NEWSROOM</span>
+  </div>
+
+  <a class='hr-hatattamaa-bar'
+   href='#hrPostsSection'
+   id='hrHatattamaaBar'>
+
+   <span class='hr-hatattamaa-pill'>HATATTAMAA</span>
+
+   <span class='hr-hatattamaa-text' id='hrHatattamaaText'>
+    Halaal Media - Oduu Haarawaa
+   </span>
+
+  </a>
+
+  <!-- BLOGGER POSTS -->
+
+  <div class='hr-more-posts' id='hrPostsSection'>
+
+   <b:section class='main' id='page_body'
+    name='Barruulee' showaddelement='false'>
+
+    <b:widget id='Blog1' locked='true'
+     title='Blog Posts' type='Blog'
+     version='2' visible='true'>
+
+     <b:includable id='main' var='this'>
+
+      <div class='blog-posts hfeed'>
+
+       <b:loop values='data:posts' var='post'>
+
+        <article class='hr-post-row'>
+
+         <b:if cond='data:post.featuredImage'>
+          <a expr:href='data:post.url'>
+           <img expr:alt='data:post.title'
+            expr:src='data:post.featuredImage'/>
+          </a>
+         </b:if>
+
+         <div>
+          <h2 class='hr-post-row-title'>
+           <a expr:href='data:post.url'>
+            <data:post.title/>
+           </a>
+          </h2>
+
+          <div class='hr-post-row-excerpt'>
+           <data:post.snippet/>
+          </div>
+
+          <div class='hr-post-row-meta'>
+           <data:post.date/>
+          </div>
+         </div>
+
+        </article>
+
+       </b:loop>
+
+      </div>
+
+      <div class='blog-pager' id='blog-pager'>
+       <b:if cond='data:newerPageUrl'>
+        <a expr:href='data:newerPageUrl'>
+         &#8592; Haaraa
+        </a>
+       </b:if>
+
+       <b:if cond='data:olderPageUrl'>
+        <a expr:href='data:olderPageUrl'>
+         Duraa &#8594;
+        </a>
+       </b:if>
+      </div>
+
+     </b:includable>
+
+    </b:widget>
+   </b:section>
+
+  </div>
+
+ </main>
+
+ <!-- FOOTER -->
+
+ <div class='hr-footer-note'>
+  <div class='hr-footer-brand'>Halaal Radio FM</div>
+  <div class='hr-footer-sub'>
+   Osooo hin dhaabatin tamsaasa irra jira
+  </div>
+ </div>
+
+</div>
+
+<!-- BOTTOM NAVIGATION -->
+
+<nav aria-label='Baafata Gadii' class='hr-bottom-dock'>
+
+ <button aria-label='Fuula Jalqabaa'
+  class='hr-dock-btn active'
+  id='hrDockHome' type='button'>
+  <span class='hr-home-icon'>&#8962;</span>
+ </button>
+
+ <button aria-label='Sagantaa fi Fuula'
+  class='hr-dock-btn'
+  id='hrDockProfile' type='button'>
+  <span class='hr-dock-avatar'>&#9770;</span>
+ </button>
+
+</nav>
 
 <script type='text/javascript'>
 //<![CDATA[
+
 (function(){
-  'use strict';
 
-  window.updateUserLocation = function(loc){
-    var el = document.getElementById('hrLocationText');
-    if(el && loc && String(loc).trim()){
-      el.textContent = '\uD83D\uDCCD ' + String(loc).trim();
-    }
+ 'use strict';
+
+ /* =================================
+    CONFIGURATION
+ ================================= */
+
+ var TIME_ZONE = 'Africa/Addis_Ababa';
+
+ var DEFAULT_LAT = 8.54;
+ var DEFAULT_LON = 39.27;
+
+ var LOCATION_LAT = DEFAULT_LAT;
+ var LOCATION_LON = DEFAULT_LON;
+
+ var locationReady = false;
+ var prayerTimes = [];
+
+ var prayerNames = [
+  'Subhii',
+  'Zuhrii',
+  'Asrii',
+  'Maghrib',
+  'Ishaa'
+ ];
+
+ var prayerFactors = {
+  fajr:18,
+  isha:17.5,
+  asr:1
+ };
+
+ var currentPrayerDate = '';
+
+ function el(id){
+  return document.getElementById(id);
+ }
+
+ function pad(n){
+  return String(n).padStart(2,'0');
+ }
+
+ /* =================================
+    ETHIOPIAN LOCAL DATE
+ ================================= */
+
+ function getLocalParts(date){
+
+  var parts = new Intl.DateTimeFormat('en-GB',{
+   timeZone:TIME_ZONE,
+   year:'numeric',
+   month:'2-digit',
+   day:'2-digit',
+   hour:'2-digit',
+   minute:'2-digit',
+   second:'2-digit',
+   hourCycle:'h23'
+  }).formatToParts(date);
+
+  var result={};
+
+  parts.forEach(function(p){
+   result[p.type]=p.value;
+  });
+
+  return {
+   year:Number(result.year),
+   month:Number(result.month),
+   day:Number(result.day),
+   hour:Number(result.hour),
+   minute:Number(result.minute),
+   second:Number(result.second)
   };
+ }
 
-  if(window.AndroidLocation && typeof window.AndroidLocation.getLocationLabel === 'function'){
-    try{
-      window.updateUserLocation(window.AndroidLocation.getLocationLabel());
-    }catch(e){}
+ function dateKey(p){
+  return p.year+'-'+pad(p.month)+'-'+pad(p.day);
+ }
+
+ function dayOfYear(year,month,day){
+
+  var start=Date.UTC(year,0,1);
+  var current=Date.UTC(year,month-1,day);
+
+  return Math.floor((current-start)/86400000)+1;
+ }
+
+ /* =================================
+    SOLAR CALCULATIONS
+ ================================= */
+
+ function radians(d){
+  return d*Math.PI/180;
+ }
+
+ function degrees(r){
+  return r*180/Math.PI;
+ }
+
+ function normalizeMinutes(v){
+  v=((v%1440)+1440)%1440;
+  return v;
+ }
+
+ function solarData(lat,lon,date){
+
+  var N=dayOfYear(
+   date.year,
+   date.month,
+   date.day
+  );
+
+  var gamma=2*Math.PI/365*(N-1);
+
+  var eq=229.18*(
+   0.000075+
+   0.001868*Math.cos(gamma)-
+   0.032077*Math.sin(gamma)-
+   0.014615*Math.cos(2*gamma)-
+   0.040849*Math.sin(2*gamma)
+  );
+
+  var decl=
+   0.006918-
+   0.399912*Math.cos(gamma)+
+   0.070257*Math.sin(gamma)-
+   0.006758*Math.cos(2*gamma)+
+   0.000907*Math.sin(2*gamma)-
+   0.002697*Math.cos(3*gamma)+
+   0.00148*Math.sin(3*gamma);
+
+  var offset=180;
+
+  var noon=720-4*lon-eq+offset;
+
+  return {
+   decl:decl,
+   noon:noon
+  };
+ }
+
+ function hourAngle(lat,decl,altitude){
+
+  var phi=radians(lat);
+
+  var cosH=(
+   Math.sin(radians(altitude))-
+   Math.sin(phi)*Math.sin(decl)
+  )/(
+   Math.cos(phi)*Math.cos(decl)
+  );
+
+  if(cosH>1 || cosH< -1){
+   return null;
   }
 
-  function updateClock(){
-    var now = new Date();
-    var clockEl = document.getElementById('hrClockDigits');
-    var dateEl = document.getElementById('hrDateText');
-    if(clockEl){
-      clockEl.textContent = new Intl.DateTimeFormat('en-US',{
-        timeZone:'Africa/Addis_Ababa',
-        hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true
-      }).format(now);
-    }
-    if(dateEl){
-      dateEl.textContent = new Intl.DateTimeFormat('om-ET',{
-        timeZone:'Africa/Addis_Ababa',
-        weekday:'short',day:'2-digit',month:'short',year:'numeric'
-      }).format(now);
-    }
-    updateSalaahCountdown(now);
+  return degrees(Math.acos(cosH));
+ }
+
+ function calculatePrayerTimes(lat,lon,date){
+
+  var sun=solarData(lat,lon,date);
+
+  var noon=sun.noon;
+  var decl=sun.decl;
+
+  var sunriseAngle=hourAngle(
+   lat,decl,-0.833
+  );
+
+  var fajrAngle=hourAngle(
+   lat,decl,-prayerFactors.fajr
+  );
+
+  var ishaAngle=hourAngle(
+   lat,decl,-prayerFactors.isha
+  );
+
+  var phi=radians(lat);
+
+  var asrAltitude=degrees(
+   Math.atan(
+    1/(
+     prayerFactors.asr+
+     Math.tan(Math.abs(phi-decl))
+    )
+   )
+  );
+
+  var asrAngle=hourAngle(
+   lat,decl,asrAltitude
+  );
+
+  if(sunriseAngle===null ||
+     fajrAngle===null ||
+     ishaAngle===null ||
+     asrAngle===null){
+   return null;
   }
 
-  var prayers = [
-    {name:'Subhii', h:5, m:13, label:'05:13 AM'},
-    {name:'Zuhrii', h:12, m:18, label:'12:18 PM'},
-    {name:'Asrii',  h:15, m:37, label:'03:37 PM'},
-    {name:'Maghrib',h:18, m:6,  label:'06:06 PM'},
-    {name:'Ishaa',  h:19, m:21, label:'07:21 PM'}
+  var sunrise=noon-4*sunriseAngle;
+  var sunset=noon+4*sunriseAngle;
+
+  var fajr=noon-4*fajrAngle;
+  var zuhr=noon+2;
+  var asr=noon+4*asrAngle;
+  var maghrib=sunset+2;
+  var isha=noon+4*ishaAngle;
+
+  return [
+   normalizeMinutes(fajr),
+   normalizeMinutes(zuhr),
+   normalizeMinutes(asr),
+   normalizeMinutes(maghrib),
+   normalizeMinutes(isha)
   ];
+ }
 
-  function updateSalaahCountdown(now){
-    var nextEl = document.getElementById('hrNextSalaahText');
-    var cdEl = document.getElementById('hrSalaahCountdown');
-    if(!nextEl || !cdEl) return;
+ /* =================================
+    TIME FORMATTING
+ ================================= */
 
-    var parts = new Intl.DateTimeFormat('en-GB',{
-      timeZone:'Africa/Addis_Ababa',
-      hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false
-    }).formatToParts(now);
+ function formatPrayerTime(minutes){
 
-    var curH = 0, curM = 0, curS = 0;
-    parts.forEach(function(p){
-      if(p.type === 'hour') curH = parseInt(p.value,10) || 0;
-      if(p.type === 'minute') curM = parseInt(p.value,10) || 0;
-      if(p.type === 'second') curS = parseInt(p.value,10) || 0;
-    });
+  var total=Math.round(minutes)%1440;
 
-    var nowSec = curH * 3600 + curM * 60 + curS;
-    var chosen = prayers[0];
-    var diffSec = 0;
-    var found = false;
+  var h=Math.floor(total/60);
+  var m=total%60;
 
-    for(var i = 0; i < prayers.length; i++){
-      var targetSec = prayers[i].h * 3600 + prayers[i].m * 60;
-      if(targetSec > nowSec){
-        chosen = prayers[i];
-        diffSec = targetSec - nowSec;
-        found = true;
-        break;
+  var suffix=h>=12?'PM':'AM';
+
+  var hour=h%12;
+  if(hour===0) hour=12;
+
+  return pad(hour)+':'+pad(m)+' '+suffix;
+ }
+
+ function formatClockTime(date){
+
+  return new Intl.DateTimeFormat('en-US',{
+   timeZone:TIME_ZONE,
+   hour:'2-digit',
+   minute:'2-digit',
+   second:'2-digit',
+   hour12:true
+  }).format(date);
+ }
+
+ /* =================================
+    PRAYER DISPLAY
+ ================================= */
+
+ function updatePrayerDisplay(){
+
+  var now=new Date();
+  var local=getLocalParts(now);
+
+  var key=dateKey(local);
+
+  if(key!==currentPrayerDate || prayerTimes.length!==5){
+
+   prayerTimes=calculatePrayerTimes(
+    LOCATION_LAT,
+    LOCATION_LON,
+    local
+   ) || [];
+
+   currentPrayerDate=key;
+  }
+
+  if(prayerTimes.length!==5) return;
+
+  prayerTimes.forEach(function(time,index){
+
+   var target=el('time'+index);
+
+   if(target){
+    target.textContent=formatPrayerTime(time);
+   }
+
+  });
+
+  var nowMinutes=
+   local.hour*60+
+   local.minute+
+   local.second/60;
+
+  var nextIndex=-1;
+
+  for(var i=0;i<prayerTimes.length;i++){
+
+   if(prayerTimes[i]>nowMinutes){
+    nextIndex=i;
+    break;
+   }
+
+  }
+
+  var remaining;
+  var nextDate=new Date(
+   Date.UTC(local.year,local.month-1,local.day)
+  );
+
+  if(nextIndex===-1){
+
+   nextIndex=0;
+
+   remaining=
+    (1440-nowMinutes)+prayerTimes[0];
+
+   nextDate.setUTCDate(
+    nextDate.getUTCDate()+1
+   );
+
+  }else{
+
+   remaining=prayerTimes[nextIndex]-nowMinutes;
+
+  }
+
+  var nextText=el('hrNextSalaahText');
+  var countdown=el('hrSalaahCountdown');
+
+  if(nextText){
+   nextText.textContent=
+    prayerNames[nextIndex]+' — '+
+    formatPrayerTime(prayerTimes[nextIndex]);
+  }
+
+  if(countdown){
+
+   var seconds=Math.max(
+    0,
+    Math.floor(remaining*60)
+   );
+
+   var hh=Math.floor(seconds/3600);
+   var mm=Math.floor((seconds%3600)/60);
+   var ss=seconds%60;
+
+   countdown.textContent=
+    'Yeroo hafte: '+
+    pad(hh)+':'+pad(mm)+':'+pad(ss);
+  }
+
+  for(var j=0;j<5;j++){
+
+   var item=el('prayer'+j);
+
+   if(item){
+    if(j===nextIndex){
+     item.classList.add('active');
+    }else{
+     item.classList.remove('active');
+    }
+   }
+
+  }
+
+ }
+
+ /* =================================
+    CLOCK
+ ================================= */
+
+ function updateClock(){
+
+  var now=new Date();
+
+  var clock=el('hrClockDigits');
+  var date=el('hrDateText');
+
+  if(clock){
+   clock.textContent=formatClockTime(now);
+  }
+
+  if(date){
+
+   date.textContent=
+    new Intl.DateTimeFormat('om-ET',{
+     timeZone:TIME_ZONE,
+     weekday:'short',
+     day:'2-digit',
+     month:'short',
+     year:'numeric'
+    }).format(now);
+
+  }
+
+  updatePrayerDisplay();
+ }
+
+ updateClock();
+
+ window.setInterval(updateClock,1000);
+
+ /* =================================
+    GPS LOCATION
+ ================================= */
+
+ window.updateUserLocation=function(label){
+
+  var location=el('hrLocationText');
+
+  if(location && label){
+
+   location.textContent=
+    '\uD83D\uDCCD '+String(label);
+
+  }
+
+ };
+
+ function applyLocation(lat,lon,label){
+
+  if(!isFinite(lat) ||
+     !isFinite(lon) ||
+     Math.abs(lat)>90 ||
+     Math.abs(lon)>180){
+   return;
+  }
+
+  LOCATION_LAT=lat;
+  LOCATION_LON=lon;
+
+  locationReady=true;
+
+  currentPrayerDate='';
+  prayerTimes=[];
+
+  window.updateUserLocation(label);
+
+  updatePrayerDisplay();
+ }
+
+ function startGPS(){
+
+  /* Android application bridge */
+
+  if(window.AndroidLocation &&
+     typeof window.AndroidLocation.getLocationLabel==='function'){
+
+   try{
+
+    var androidLabel=
+     window.AndroidLocation.getLocationLabel();
+
+    if(androidLabel){
+     window.updateUserLocation(androidLabel);
+    }
+
+   }catch(e){}
+
+  }
+
+  if(!navigator.geolocation){
+
+   applyLocation(
+    DEFAULT_LAT,
+    DEFAULT_LON,
+    'Adaamaa, Ethiopia'
+   );
+
+   return;
+  }
+
+  navigator.geolocation.getCurrentPosition(
+
+   function(position){
+
+    var lat=position.coords.latitude;
+    var lon=position.coords.longitude;
+
+    var label=
+     'GPS: '+lat.toFixed(3)+', '+lon.toFixed(3);
+
+    applyLocation(lat,lon,label);
+
+   },
+
+   function(){
+
+    applyLocation(
+     DEFAULT_LAT,
+     DEFAULT_LON,
+     'Adaamaa, Ethiopia (GPS hin argamne)'
+    );
+
+   },
+
+   {
+    enableHighAccuracy:true,
+    timeout:12000,
+    maximumAge:300000
+   }
+
+  );
+
+ }
+
+ startGPS();
+
+ /* =================================
+    RADIO PLAYER
+ ================================= */
+
+ var audio=el('hrRadioAudio');
+ var playBtn=el('hrPlayBtn');
+ var airStatus=el('hrAirStatus');
+
+ function setRadioState(playing){
+
+  if(playBtn){
+   playBtn.innerHTML=playing?
+    '&#10074;&#10074;':
+    '&#9654;';
+  }
+
+  if(airStatus){
+   airStatus.textContent=playing?
+    'PLAYING LIVE':
+    'ON AIR';
+  }
+
+ }
+
+ if(audio && playBtn){
+
+  playBtn.addEventListener('click',function(){
+
+   if(audio.paused){
+
+    setRadioState(false);
+
+    var result=audio.play();
+
+    if(result && typeof result.then==='function'){
+
+     result.then(function(){
+      setRadioState(true);
+     }).catch(function(){
+      setRadioState(false);
+      if(airStatus){
+       airStatus.textContent='RADIO CONNECTION ERROR';
       }
-    }
-    if(!found){
-      chosen = prayers[0];
-      diffSec = (24 * 3600 - nowSec) + (chosen.h * 3600 + chosen.m * 60);
+     });
+
     }
 
-    nextEl.textContent = chosen.name + ' \u2014 ' + chosen.label;
-    var hh = String(Math.floor(diffSec / 3600)).padStart(2,'0');
-    var mm = String(Math.floor((diffSec % 3600) / 60)).padStart(2,'0');
-    var ss = String(diffSec % 60).padStart(2,'0');
-    cdEl.textContent = 'Yeroo hafte: ' + hh + ':' + mm + ':' + ss;
+   }else{
+
+    audio.pause();
+    setRadioState(false);
+
+   }
+
+  });
+
+  audio.addEventListener('playing',function(){
+   setRadioState(true);
+  });
+
+  audio.addEventListener('pause',function(){
+   setRadioState(false);
+  });
+
+  audio.addEventListener('ended',function(){
+   setRadioState(false);
+  });
+
+  audio.addEventListener('error',function(){
+   setRadioState(false);
+   if(airStatus){
+    airStatus.textContent='RADIO UNAVAILABLE';
+   }
+  });
+
+ }
+
+ /* =================================
+    DRAWER MENU
+ ================================= */
+
+ var menuBtn=el('hrMenuBtn');
+ var closeBtn=el('hrDrawerClose');
+ var drawer=el('hrDrawer');
+ var backdrop=el('hrDrawerBackdrop');
+
+ function openDrawer(){
+
+  if(drawer) drawer.classList.add('open');
+  if(backdrop) backdrop.classList.add('open');
+
+  document.body.style.overflow='hidden';
+
+ }
+
+ function closeDrawer(){
+
+  if(drawer) drawer.classList.remove('open');
+  if(backdrop) backdrop.classList.remove('open');
+
+  document.body.style.overflow='';
+
+ }
+
+ if(menuBtn){
+  menuBtn.addEventListener('click',function(){
+   if(drawer && drawer.classList.contains('open')){
+    closeDrawer();
+   }else{
+    openDrawer();
+   }
+  });
+ }
+
+ if(closeBtn){
+  closeBtn.addEventListener('click',closeDrawer);
+ }
+
+ if(backdrop){
+  backdrop.addEventListener('click',closeDrawer);
+ }
+
+ document.addEventListener('keydown',function(event){
+
+  if(event.key==='Escape'){
+   closeDrawer();
   }
 
-  updateClock();
-  window.setInterval(updateClock, 1000);
+ });
 
-  var audio = document.getElementById('hrRadioAudio');
-  var playBtn = document.getElementById('hrPlayBtn');
-  var airStatus = document.getElementById('hrAirStatus');
-  if(audio && playBtn){
-    playBtn.addEventListener('click', function(){
-      if(audio.paused){
-        audio.play().then(function(){
-          playBtn.innerHTML = '&#10074;&#10074;';
-          if(airStatus) airStatus.textContent = 'PLAYING LIVE';
-        }).catch(function(){
-          playBtn.innerHTML = '&#10074;&#10074;';
-        });
-      } else {
-        audio.pause();
-        playBtn.innerHTML = '&#9654;';
-        if(airStatus) airStatus.textContent = 'ON AIR';
-      }
-    });
+ /* =================================
+    BOTTOM NAVIGATION
+ ================================= */
+
+ var dockHome=el('hrDockHome');
+ var dockProfile=el('hrDockProfile');
+
+ if(dockHome){
+
+  dockHome.addEventListener('click',function(){
+
+   closeDrawer();
+
+   window.scrollTo({
+    top:0,
+    behavior:'smooth'
+   });
+
+  });
+
+ }
+
+ if(dockProfile){
+
+  dockProfile.addEventListener('click',function(){
+
+   if(drawer && drawer.classList.contains('open')){
+    closeDrawer();
+   }else{
+    openDrawer();
+   }
+
+  });
+
+ }
+
+ /* =================================
+    BLOGGER FEED HELPERS
+ ================================= */
+
+ function stripHtml(html){
+
+  var tmp=document.createElement('div');
+
+  tmp.innerHTML=html||'';
+
+  return (
+   tmp.textContent||
+   tmp.innerText||
+   ''
+  ).replace(/\s+/g,' ').trim();
+
+ }
+
+ function shortText(text,max){
+
+  if(!text) return '';
+
+  if(text.length<=max) return text;
+
+  return text.slice(0,max).trim()+'...';
+
+ }
+
+ var fallbackImg=
+  'https://placehold.co/600x400/043822/ffe352?text=HALAAL+MEDIA';
+
+ function getPostLink(entry){
+
+  var link='#';
+
+  (entry.link||[]).forEach(function(item){
+
+   if(item.rel==='alternate'){
+    link=item.href;
+   }
+
+  });
+
+  return link;
+ }
+
+ function getPostImage(entry){
+
+  if(entry.media$thumbnail &&
+     entry.media$thumbnail.url){
+
+   return entry.media$thumbnail.url.replace(
+    /\/s\d+(-c)?\//,
+    '/w1200/'
+   );
+
   }
 
-  var menuBtn = document.getElementById('hrMenuBtn');
-  var closeBtn = document.getElementById('hrDrawerClose');
-  var drawer = document.getElementById('hrDrawer');
-  var backdrop = document.getElementById('hrDrawerBackdrop');
-  function openDrawer(){
-    if(drawer) drawer.classList.add('open');
-    if(backdrop) backdrop.classList.add('open');
-  }
-  function closeDrawer(){
-    if(drawer) drawer.classList.remove('open');
-    if(backdrop) backdrop.classList.remove('open');
-  }
-  if(menuBtn && drawer && backdrop){
-    menuBtn.addEventListener('click', function(){
-      if(drawer.classList.contains('open')) closeDrawer();
-      else openDrawer();
-    });
-    if(closeBtn) closeBtn.addEventListener('click', closeDrawer);
-    backdrop.addEventListener('click', closeDrawer);
-  }
+  var content=
+   (entry.content && entry.content.$t) ||
+   (entry.summary && entry.summary.$t) ||
+   '';
 
-  var dockHome = document.getElementById('hrDockHome');
-  var dockProfile = document.getElementById('hrDockProfile');
-  if(dockHome){
-    dockHome.addEventListener('click', function(){
-      closeDrawer();
-      window.scrollTo({top:0, behavior:'smooth'});
-    });
-  }
-  if(dockProfile){
-    dockProfile.addEventListener('click', function(){
-      if(drawer && backdrop){
-        if(drawer.classList.contains('open')) closeDrawer();
-        else openDrawer();
-      }
-    });
-  }
+  var match=content.match(
+   /<img[^>]+src=["']([^"']+)["']/i
+  );
 
-  function stripHtml(html){
-    var tmp = document.createElement('div');
-    tmp.innerHTML = html || '';
-    return (tmp.textContent || tmp.innerText || '').replace(/\s+/g, ' ').trim();
-  }
+  return match?match[1]:fallbackImg;
+ }
 
-  function shortText(str, maxLen){
-    if(!str) return '';
-    if(str.length <= maxLen) return str;
-    return str.slice(0, maxLen).trim() + '...';
+ function getPostBody(entry){
+
+  return (
+   (entry.content && entry.content.$t)||
+   (entry.summary && entry.summary.$t)||
+   ''
+  );
+
+ }
+
+ /* =================================
+    BLOGGER FEED CALLBACK
+ ================================= */
+
+ window.hrFeedLoaded=function(data){
+
+  var entries=
+   (data && data.feed && data.feed.entry)?
+   data.feed.entry:[];
+
+  if(!entries.length){
+
+   var container=el('hrDrawerPostsContainer');
+
+   if(container){
+    container.textContent='Ammaaf oduun hin argamne.';
+   }
+
+   return;
   }
 
-  var fallbackImg = 'https://blogger.googleusercontent.com/img/b/U2hvZWJveA/AVvXsEgfMvYAhAbdHksiBA24JKmb2Tav6K0GviwztID3Cq4VpV96HaJfy0viIu8z1SSw_G9n5FQHZWSRao61M3e58ImahqBtr7LiOUS6m_w59IvDYwjmMcbq3fKW4JSbacqkbxTo8B90dWp0Cese92xfLMPe_tg11g/w600/';
+  /* LEAD NEWS */
 
-  window.hrFeedLoaded = function(data){
-    var entries = (data && data.feed && data.feed.entry) ? data.feed.entry : [];
-    if(!entries.length) return;
+  var first=entries[0];
 
-    var first = entries[0];
-    var title = (first.title && first.title.$t) ? first.title.$t.trim() : '';
-    var shortTitle = shortText(title, 82);
-    var rawContent = (first.content && first.content.$t) ? first.content.$t : ((first.summary && first.summary.$t) ? first.summary.$t : '');
-    var shortSummary = shortText(stripHtml(rawContent), 125);
+  var title=
+   (first.title && first.title.$t)?
+   first.title.$t.trim():'';
 
-    var link = '#hrPostsSection';
-    (first.link || []).forEach(function(l){
-      if(l.rel === 'alternate') link = l.href;
-    });
+  var body=getPostBody(first);
 
-    var imgUrl = '';
-    if(first.media$thumbnail && first.media$thumbnail.url){
-      imgUrl = first.media$thumbnail.url.replace(/\/s\d+(-c)?\//, '/w1200/');
-    }
-    var pubDate = (first.published && first.published.$t) ? first.published.$t.slice(0,10) : '';
+  var summary=shortText(stripHtml(body),180);
 
-    var leadLink = document.getElementById('hrLeadLink');
-    var leadSummary = document.getElementById('hrLeadSummary');
-    var leadSub = document.getElementById('hrLeadSub');
-    var hatText = document.getElementById('hrHatattamaaText');
-    var hatBar = document.getElementById('hrHatattamaaBar');
-    var heroImg = document.getElementById('hrHeroImg');
-    var heroMarquee = document.getElementById('hrHeroMarquee');
+  var link=getPostLink(first);
 
-    if(shortTitle && leadLink){
-      leadLink.textContent = shortTitle;
-      leadLink.href = link;
-    }
-    if(shortSummary && leadSummary){
-      leadSummary.textContent = shortSummary;
-    }
-    if(pubDate && leadSub){
-      leadSub.textContent = 'Guutuu dubbisuuf as cuqaasaa \u2022 ' + pubDate;
-    }
-    if(shortTitle && hatText){
-      hatText.textContent = 'HATATTAMAA: ' + shortTitle;
-    }
-    if(hatBar && link){
-      hatBar.href = link;
-    }
-    if(imgUrl && heroImg){
-      heroImg.src = imgUrl;
-    }
+  var image=getPostImage(first);
 
-    // Marquee under hero image combining top breaking headlines
-    var marqueeItems = [];
-    entries.slice(0, 5).forEach(function(item){
-      var t = (item.title && item.title.$t) ? item.title.$t.trim() : '';
-      if(t) marqueeItems.push(shortText(t, 75));
-    });
-    if(marqueeItems.length && heroMarquee){
-      heroMarquee.textContent = 'HATATTAMAA | GLOBAL NEWS: ' + marqueeItems.join('   \u2022   ');
-    }
+  var published=
+   (first.published && first.published.$t)?
+   first.published.$t.slice(0,10):'';
 
-    var drawerContainer = document.getElementById('hrDrawerPostsContainer');
-    var existingXmlCards = drawerContainer ? drawerContainer.querySelectorAll('.hr-drawer-post-card') : [];
-    if(drawerContainer && existingXmlCards.length === 0){
-      var listWrap = document.createElement('div');
-      entries.forEach(function(entry){
-        var pTitle = (entry.title && entry.title.$t) ? entry.title.$t.trim() : 'Oduu';
-        var pBody = (entry.content && entry.content.$t) ? entry.content.$t : ((entry.summary && entry.summary.$t) ? entry.summary.$t : '');
-        var pSnippet = shortText(stripHtml(pBody), 95);
-        var pLink = '#';
-        (entry.link || []).forEach(function(l){
-          if(l.rel === 'alternate') pLink = l.href;
-        });
-        var pImg = fallbackImg;
-        if(entry.media$thumbnail && entry.media$thumbnail.url){
-          pImg = entry.media$thumbnail.url.replace(/\/s\d+(-c)?\//, '/w600/');
-        }
-        var pDate = (entry.published && entry.published.$t) ? entry.published.$t.slice(0,10) : '';
+  var lead=el('hrLeadLink');
+  var leadSummary=el('hrLeadSummary');
+  var leadSub=el('hrLeadSub');
+  var hatText=el('hrHatattamaaText');
+  var hatBar=el('hrHatattamaaBar');
+  var hero=el('hrHeroImg');
 
-        var card = document.createElement('article');
-        card.className = 'hr-drawer-post-card';
+  if(lead && title){
 
-        var aImg = document.createElement('a');
-        aImg.href = pLink;
-        var img = document.createElement('img');
-        img.className = 'hr-drawer-post-thumb';
-        img.src = pImg;
-        img.alt = pTitle;
-        aImg.appendChild(img);
+   lead.textContent=shortText(title,100);
+   lead.href=link;
 
-        var info = document.createElement('div');
-        var h4 = document.createElement('h4');
-        h4.className = 'hr-drawer-post-title';
-        var aTitle = document.createElement('a');
-        aTitle.href = pLink;
-        aTitle.textContent = shortText(pTitle, 78);
-        h4.appendChild(aTitle);
+  }
 
-        var exc = document.createElement('div');
-        exc.className = 'hr-drawer-post-excerpt';
-        exc.textContent = pSnippet;
+  if(leadSummary){
+   leadSummary.textContent=summary;
+  }
 
-        var meta = document.createElement('div');
-        meta.className = 'hr-drawer-post-meta';
-        meta.textContent = pDate;
+  if(leadSub){
 
-        info.appendChild(h4);
-        if(pSnippet) info.appendChild(exc);
-        info.appendChild(meta);
+   leadSub.textContent=
+    'Guutuu dubbisuuf as cuqaasaa • '+published;
 
-        card.appendChild(aImg);
-        card.appendChild(info);
-        listWrap.appendChild(card);
-      });
-      drawerContainer.innerHTML = '';
-      drawerContainer.appendChild(listWrap);
-    }
-  };
+  }
 
-  var feedScript = document.createElement('script');
-  feedScript.src = '/feeds/posts/default?alt=json-in-script&max-results=10&orderby=published&callback=hrFeedLoaded';
-  document.body.appendChild(feedScript);
+  if(hatText){
+   hatText.textContent='HATATTAMAA: '+title;
+  }
+
+  if(hatBar){
+   hatBar.href=link;
+  }
+
+  if(hero){
+   hero.src=image;
+  }
+
+  /* MARQUEE */
+
+  var marquee=el('hrHeroMarquee');
+  var headlines=[];
+
+  entries.slice(0,10).forEach(function(entry){
+
+   var t=
+    (entry.title && entry.title.$t)?
+    entry.title.$t.trim():'';
+
+   if(t){
+    headlines.push(shortText(t,80));
+   }
+
+  });
+
+  if(marquee && headlines.length){
+
+   marquee.textContent=
+    'HATATTAMAA | GLOBAL NEWS: '+
+    headlines.join(' • ');
+
+  }
+
+  /* DRAWER POSTS */
+
+  var drawerContainer=el('hrDrawerPostsContainer');
+
+  if(drawerContainer){
+
+   drawerContainer.innerHTML='';
+
+   entries.forEach(function(entry){
+
+    var pTitle=
+     (entry.title && entry.title.$t)?
+     entry.title.$t.trim():'Oduu';
+
+    var pBody=getPostBody(entry);
+
+    var snippet=shortText(stripHtml(pBody),110);
+
+    var pLink=getPostLink(entry);
+
+    var pImg=getPostImage(entry);
+
+    var pDate=
+     (entry.published && entry.published.$t)?
+     entry.published.$t.slice(0,10):'';
+
+    var card=document.createElement('article');
+
+    card.className='hr-drawer-post-card';
+
+    var aImg=document.createElement('a');
+
+    aImg.href=pLink;
+
+    var img=document.createElement('img');
+
+    img.className='hr-drawer-post-thumb';
+    img.src=pImg;
+    img.alt=pTitle;
+    img.loading='lazy';
+
+    img.onerror=function(){
+     this.onerror=null;
+     this.src=fallbackImg;
+    };
+
+    aImg.appendChild(img);
+
+    var info=document.createElement('div');
+
+    var heading=document.createElement('h4');
+
+    heading.className='hr-drawer-post-title';
+
+    var titleLink=document.createElement('a');
+
+    titleLink.href=pLink;
+    titleLink.textContent=shortText(pTitle,100);
+
+    heading.appendChild(titleLink);
+
+    var excerpt=document.createElement('div');
+
+    excerpt.className='hr-drawer-post-excerpt';
+    excerpt.textContent=snippet;
+
+    var meta=document.createElement('div');
+
+    meta.className='hr-drawer-post-meta';
+    meta.textContent=pDate;
+
+    info.appendChild(heading);
+    info.appendChild(excerpt);
+    info.appendChild(meta);
+
+    card.appendChild(aImg);
+    card.appendChild(info);
+
+    drawerContainer.appendChild(card);
+
+   });
+
+  }
+
+ };
+
+ /* =================================
+    LOAD BLOGGER JSONP
+ ================================= */
+
+ var feedScript=document.createElement('script');
+
+ feedScript.src=
+  '/feeds/posts/default?alt=json-in-script'+
+  '&max-results=50'+
+  '&orderby=published'+
+  '&callback=hrFeedLoaded';
+
+ feedScript.async=true;
+
+ feedScript.onerror=function(){
+
+  var container=el('hrDrawerPostsContainer');
+
+  if(container){
+   container.textContent=
+    'Oduu fe\'uun hin milkoofne. Fuula haaromsi.';
+  }
+
+ };
+
+ document.body.appendChild(feedScript);
+
 })();
+
 //]]>
 </script>
+
 </body>
 </html>
