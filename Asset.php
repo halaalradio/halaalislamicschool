@@ -1,17 +1,21 @@
+<?php
+
+namespace App\Http\Controllers\Api;
+
+use App\Http\Controllers\Controller;
+use App\Models\Category; // yookaan App\Category haala version Laravel keetii irratti
+use Illuminate\Http\Request;
+
+class CategoryController extends Controller
 {
-  "version": 1,
-  "header_title": "Halaal Radio FM",
-  "header_subtitle": "Sagalee Dhugaa — Adama",
-  "radio_title": "Halaal Radio FM - Live",
-  "radio_status": "ON AIR",
-  "show_mosque_banner": false,
-  "show_news_section": true,
-  "breaking_news": {
-    "enabled": false,
-    "title": "Oduu Ariifachiisaa",
-    "description": "Sagantaa addaa har'aa Halaal Radio FM irratti hordofaa.",
-    "image_url": ""
-  },
-  "footer_title": "Halaal Radio FM",
-  "footer_subtitle": "Osoo hin dhaabatin tamsaasa irra jira"
+    public function index(Request $request)
+    {
+        $query = Category::query();
+
+        if ($request->filled('type')) {
+            $query->where('type_id', $request->input('type'));
+        }
+
+        return response()->json($query->get());
+    }
 }
