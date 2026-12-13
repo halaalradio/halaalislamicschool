@@ -129,11 +129,11 @@ img{max-width:100%;height:auto;display:block}
   box-shadow:0 3px 10px rgba(0,0,0,.35);
 }
 
-/* DRAWER MENU */
+/* DRAWER MENU + FULL BLOGGER POSTS LIST WITH IMAGES */
 .hr-drawer-backdrop{
   position:fixed;
   inset:0;
-  background:rgba(0,0,0,.6);
+  background:rgba(0,0,0,.65);
   z-index:400;
   display:none;
 }
@@ -142,29 +142,104 @@ img{max-width:100%;height:auto;display:block}
   position:fixed;
   top:0;
   left:0;
+  right:0;
   bottom:0;
-  width:min(280px,82vw);
+  width:100%;
+  max-width:100%;
   background:#043320;
-  border-right:2px solid var(--gold);
   z-index:410;
-  padding:20px 16px;
+  padding:14px 14px 86px;
   transform:translateX(-100%);
   transition:transform .25s ease;
   overflow-y:auto;
 }
 .hr-drawer.open{transform:translateX(0)}
-.hr-drawer h3{margin:0 0 14px;color:var(--gold-bright);font-size:17px}
-.hr-drawer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.hr-drawer-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:12px;
+  padding-bottom:10px;
+  border-bottom:1px solid rgba(240,196,25,.35);
+}
+.hr-drawer h3{margin:0;color:var(--gold-bright);font-size:17px}
+.hr-drawer-close{
+  border:1px solid var(--gold);
+  background:rgba(240,196,25,.15);
+  color:var(--gold-bright);
+  border-radius:18px;
+  padding:5px 12px;
+  font-weight:800;
+  font-size:12px;
+  cursor:pointer;
+}
+.hr-drawer ul{
+  list-style:none;
+  margin:0 0 14px;
+  padding:0;
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+}
 .hr-drawer li a{
-  display:block;
-  padding:10px 14px;
-  border-radius:10px;
-  background:rgba(255,255,255,.07);
+  display:inline-block;
+  padding:7px 12px;
+  border-radius:18px;
+  background:rgba(255,255,255,.09);
+  border:1px solid rgba(240,196,25,.25);
   color:#fff;
   font-weight:700;
-  font-size:14px;
+  font-size:12px;
 }
 .hr-drawer li a:hover{background:var(--gold);color:#052819}
+
+.hr-drawer-news-section{
+  background:var(--paper);
+  color:var(--ink-dark);
+  border-radius:16px;
+  padding:12px;
+}
+.hr-drawer-news-heading{
+  margin:0 0 10px;
+  font-size:15px;
+  font-weight:800;
+  color:#063b26;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.hr-drawer-post-card{
+  display:grid;
+  grid-template-columns:96px minmax(0,1fr);
+  gap:10px;
+  align-items:center;
+  background:#fff;
+  border:1px solid var(--border-soft);
+  border-radius:12px;
+  padding:8px;
+  margin-bottom:10px;
+  box-shadow:0 3px 10px rgba(0,0,0,.06);
+}
+.hr-drawer-post-thumb{
+  width:96px;
+  height:72px;
+  object-fit:cover;
+  border-radius:8px;
+  background:#dce6df;
+}
+.hr-drawer-post-title{
+  margin:0;
+  font-size:13px;
+  font-weight:800;
+  line-height:1.35;
+  color:#0c2218;
+}
+.hr-drawer-post-meta{
+  font-size:10px;
+  color:#5d6d64;
+  margin-top:4px;
+}
 
 /* MAIN WRAPPER */
 .hr-shell{
@@ -524,10 +599,13 @@ img{max-width:100%;height:auto;display:block}
     <source src='https://stream.zeno.fm/rqx24qj7offvv' type='audio/mpeg'/>
   </audio>
 
-  <!-- SLIDE DRAWER NAVIGATION -->
+  <!-- SLIDE DRAWER NAVIGATION + FULL BLOGGER NEWS LIST -->
   <div class='hr-drawer-backdrop' id='hrDrawerBackdrop'/>
-  <aside aria-label='Baafata Sagantaa' class='hr-drawer' id='hrDrawer'>
-    <h3>Halaal Radio FM</h3>
+  <aside aria-label='Baafata Sagantaa fi Oduu' class='hr-drawer' id='hrDrawer'>
+    <div class='hr-drawer-header'>
+      <h3>Halaal Radio FM</h3>
+      <button class='hr-drawer-close' id='hrDrawerClose' type='button'>Cufi &#10005;</button>
+    </div>
     <b:section id='drawer_nav' name='Drawer Nav' showaddelement='false'>
       <b:widget id='LinkList1' locked='true' title='Sagantaalee' type='LinkList' version='2' visible='true'>
         <b:includable id='main'>
@@ -542,6 +620,37 @@ img{max-width:100%;height:auto;display:block}
         </b:includable>
       </b:widget>
     </b:section>
+
+    <div class='hr-drawer-news-section'>
+      <div class='hr-drawer-news-heading'>
+        <span>&#128240; Tarree Oduu Blogger Guutuu</span>
+      </div>
+      <div id='hrDrawerPostsContainer'>
+        <b:section id='drawer_blog_posts' name='Drawer Blog Posts' showaddelement='false'>
+          <b:widget id='Blog2' locked='true' title='Menu Blog Posts' type='Blog' version='2' visible='true'>
+            <b:includable id='main' var='this'>
+              <div class='hr-drawer-xml-posts'>
+                <b:loop values='data:posts' var='post'>
+                  <article class='hr-drawer-post-card'>
+                    <a expr:href='data:post.url'>
+                      <b:if cond='data:post.featuredImage'>
+                        <img class='hr-drawer-post-thumb' expr:alt='data:post.title' expr:src='data:post.featuredImage'/>
+                      <b:else/>
+                        <img class='hr-drawer-post-thumb' expr:alt='data:post.title' src='https://blogger.googleusercontent.com/img/b/U2hvZWJveA/AVvXsEgfMvYAhAbdHksiBA24JKmb2Tav6K0GviwztID3Cq4VpV96HaJfy0viIu8z1SSw_G9n5FQHZWSRao61M3e58ImahqBtr7LiOUS6m_w59IvDYwjmMcbq3fKW4JSbacqkbxTo8B90dWp0Cese92xfLMPe_tg11g/w600/'/>
+                      </b:if>
+                    </a>
+                    <div>
+                      <h4 class='hr-drawer-post-title'><a expr:href='data:post.url'><data:post.title/></a></h4>
+                      <div class='hr-drawer-post-meta'><data:post.date/></div>
+                    </div>
+                  </article>
+                </b:loop>
+              </div>
+            </b:includable>
+          </b:widget>
+        </b:section>
+      </div>
+    </div>
   </aside>
 
   <!-- TOP HEADER BAR -->
@@ -794,17 +903,23 @@ img{max-width:100%;height:auto;display:block}
   }
 
   var menuBtn = document.getElementById('hrMenuBtn');
+  var closeBtn = document.getElementById('hrDrawerClose');
   var drawer = document.getElementById('hrDrawer');
   var backdrop = document.getElementById('hrDrawerBackdrop');
+  function openDrawer(){
+    if(drawer) drawer.classList.add('open');
+    if(backdrop) backdrop.classList.add('open');
+  }
   function closeDrawer(){
     if(drawer) drawer.classList.remove('open');
     if(backdrop) backdrop.classList.remove('open');
   }
   if(menuBtn && drawer && backdrop){
     menuBtn.addEventListener('click', function(){
-      drawer.classList.toggle('open');
-      backdrop.classList.toggle('open');
+      if(drawer.classList.contains('open')) closeDrawer();
+      else openDrawer();
     });
+    if(closeBtn) closeBtn.addEventListener('click', closeDrawer);
     backdrop.addEventListener('click', closeDrawer);
   }
 
@@ -812,21 +927,25 @@ img{max-width:100%;height:auto;display:block}
   var dockProfile = document.getElementById('hrDockProfile');
   if(dockHome){
     dockHome.addEventListener('click', function(){
+      closeDrawer();
       window.scrollTo({top:0, behavior:'smooth'});
     });
   }
   if(dockProfile){
     dockProfile.addEventListener('click', function(){
       if(drawer && backdrop){
-        drawer.classList.toggle('open');
-        backdrop.classList.toggle('open');
+        if(drawer.classList.contains('open')) closeDrawer();
+        else openDrawer();
       }
     });
   }
 
+  var fallbackImg = 'https://blogger.googleusercontent.com/img/b/U2hvZWJveA/AVvXsEgfMvYAhAbdHksiBA24JKmb2Tav6K0GviwztID3Cq4VpV96HaJfy0viIu8z1SSw_G9n5FQHZWSRao61M3e58ImahqBtr7LiOUS6m_w59IvDYwjmMcbq3fKW4JSbacqkbxTo8B90dWp0Cese92xfLMPe_tg11g/w600/';
+
   window.hrFeedLoaded = function(data){
     var entries = (data && data.feed && data.feed.entry) ? data.feed.entry : [];
     if(!entries.length) return;
+
     var first = entries[0];
     var title = (first.title && first.title.$t) ? first.title.$t.trim() : '';
     var link = '#hrPostsSection';
@@ -861,10 +980,60 @@ img{max-width:100%;height:auto;display:block}
     if(imgUrl && heroImg){
       heroImg.src = imgUrl;
     }
+
+    var drawerContainer = document.getElementById('hrDrawerPostsContainer');
+    var existingXmlCards = drawerContainer ? drawerContainer.querySelectorAll('.hr-drawer-post-card') : [];
+    if(drawerContainer && existingXmlCards.length === 0){
+      var listWrap = document.createElement('div');
+      entries.forEach(function(entry){
+        var pTitle = (entry.title && entry.title.$t) ? entry.title.$t.trim() : 'Oduu';
+        var pLink = '#';
+        (entry.link || []).forEach(function(l){
+          if(l.rel === 'alternate') pLink = l.href;
+        });
+        var pImg = fallbackImg;
+        if(entry.media$thumbnail && entry.media$thumbnail.url){
+          pImg = entry.media$thumbnail.url.replace(/\/s\d+(-c)?\//, '/w600/');
+        }
+        var pDate = (entry.published && entry.published.$t) ? entry.published.$t.slice(0,10) : '';
+
+        var card = document.createElement('article');
+        card.className = 'hr-drawer-post-card';
+
+        var aImg = document.createElement('a');
+        aImg.href = pLink;
+        var img = document.createElement('img');
+        img.className = 'hr-drawer-post-thumb';
+        img.src = pImg;
+        img.alt = pTitle;
+        aImg.appendChild(img);
+
+        var info = document.createElement('div');
+        var h4 = document.createElement('h4');
+        h4.className = 'hr-drawer-post-title';
+        var aTitle = document.createElement('a');
+        aTitle.href = pLink;
+        aTitle.textContent = pTitle;
+        h4.appendChild(aTitle);
+
+        var meta = document.createElement('div');
+        meta.className = 'hr-drawer-post-meta';
+        meta.textContent = pDate;
+
+        info.appendChild(h4);
+        info.appendChild(meta);
+
+        card.appendChild(aImg);
+        card.appendChild(info);
+        listWrap.appendChild(card);
+      });
+      drawerContainer.innerHTML = '';
+      drawerContainer.appendChild(listWrap);
+    }
   };
 
   var feedScript = document.createElement('script');
-  feedScript.src = '/feeds/posts/default?alt=json-in-script&max-results=5&orderby=published&callback=hrFeedLoaded';
+  feedScript.src = '/feeds/posts/default?alt=json-in-script&max-results=10&orderby=published&callback=hrFeedLoaded';
   document.body.appendChild(feedScript);
 })();
 //]]>
