@@ -3,2091 +3,853 @@
 <html b:css='false' b:defaultwidgetversion='2' b:layoutsVersion='3' b:responsive='true' b:templateVersion='1.3.3' expr:dir='data:blog.languageDirection' expr:lang='data:blog.locale' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
 <head>
   <meta content='width=device-width, initial-scale=1' name='viewport'/>
-  <meta content='#063b28' name='theme-color'/>
-  <meta content='Halaal Radio FM — Oduu Afaan Oromoo, oduu ariifachiisaa, barruulee fi raadiyoo kallattii.' name='description'/>
+  <meta content='#043622' name='theme-color'/>
+  <meta content='Halaal Radio FM — Oduu Afaan Oromoo, oduu ariifachiisaa, yeroo salaataa fi raadiyoo kallattii.' name='description'/>
   <title><data:view.title.escaped/></title>
   <b:include data='blog' name='all-head-content'/>
   <link href='https://fonts.googleapis.com' rel='preconnect'/>
   <link crossorigin='anonymous' href='https://fonts.gstatic.com' rel='preconnect'/>
-  <link href='https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&amp;family=Noto+Sans+Ethiopic:wght@400;500;600;700&amp;display=swap' rel='stylesheet'/>
+  <link href='https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&amp;family=Noto+Sans+Ethiopic:wght@400;500;600;700;800&amp;display=swap' rel='stylesheet'/>
   <b:skin><![CDATA[
-:root{--green-dark:#06271c;--green:#06432e;--green-light:#087447;--gold:#d4af37;--gold-light:#ffe79a;--white:#fff;--text:#172a20;--muted:#65756b;--background:#f2f5f1;--card:#fff;--border:#dfe7e0}
-*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}body{margin:0;background:var(--background);color:var(--text);font-family:'Noto Sans Ethiopic',sans-serif;font-size:15px;line-height:1.8;overflow-wrap:break-word}a{color:var(--green-light);text-decoration:none}a:hover{color:var(--gold)}img{max-width:100%;height:auto}.hidden{display:none!important}.page{min-height:100vh}.page_body,.main-page-body-content{width:100%}.container,.centered-top,.centered-bottom{width:100%;max-width:1150px;margin:0 auto;padding-left:20px;padding-right:20px}
-.breaking-news-container{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:8px max(13px,calc((100% - 1110px)/2));background:#a90000;color:#fff;overflow:hidden;font-family:Montserrat,sans-serif;border-bottom:3px solid var(--gold)}.breaking-title{display:flex;flex-shrink:0;align-items:center;gap:7px;background:#750000;color:#fff;padding:5px 10px;border-radius:4px;font-size:11px;font-weight:800}.live-dot{display:inline-block;width:8px;height:8px;background:#ff3838;border-radius:50%;box-shadow:0 0 0 3px rgba(255,255,255,.15);animation:livePulse 1.2s infinite}@keyframes livePulse{0%,100%{opacity:1}50%{opacity:.35}}.breaking-content{flex:1;min-width:0;height:36px;overflow:hidden;white-space:nowrap;position:relative}.breaking-track{position:relative;display:block;width:100%;height:100%}.breaking-track a{position:absolute;top:50%;left:100%;transform:translateY(-50%);display:block;width:max-content;color:#fff;font-size:14px;font-weight:600;line-height:1.5;white-space:nowrap;will-change:left}
-.centered-top-container{background:linear-gradient(135deg,var(--green-dark),var(--green));border-bottom:4px solid var(--gold)}.centered-top{padding-top:25px;padding-bottom:20px}.blog-name{text-align:center}.header-widget h1{margin:0;font-size:clamp(25px,5vw,43px);line-height:1.4;font-weight:800;letter-spacing:.5px}.header-widget h1 a{color:var(--gold-light)}.header-widget p{margin:5px 0 18px;color:#e1eee5;font-size:13px}nav{margin-top:15px}nav .widget-content ul{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}nav .widget-content li a{display:block;padding:9px 17px;border:1px solid rgba(255,255,255,.18);border-radius:25px;color:#fff;font-size:13px;font-weight:600;transition:.2s}nav .widget-content li a:hover{background:var(--gold);color:var(--green-dark);border-color:var(--gold)}
-.centered-bottom{padding-top:30px;padding-bottom:40px;min-height:400px}.main-heading{margin:0 0 22px;padding-bottom:12px;color:var(--green);font-size:23px;font-weight:800;border-bottom:2px solid var(--gold)}.post{background:var(--card);padding:24px;margin-bottom:25px;border:1px solid var(--border);border-left:5px solid var(--gold);border-radius:12px;box-shadow:0 10px 25px rgba(0,0,0,.08),0 4px 10px rgba(6,59,40,.05);transition:box-shadow .3s ease}.post:hover{box-shadow:0 15px 35px rgba(0,0,0,.12)}.post-title,.post-title.entry-title{margin:0 0 10px;font-size:22px;line-height:1.5;font-weight:800}.post-title a{color:var(--green)}.post-meta-info{display:flex;flex-wrap:wrap;gap:10px 15px;font-size:12px;color:var(--muted);margin-bottom:15px;padding-bottom:10px;border-bottom:1px dashed var(--border)}.post-body{color:#35483c;font-size:15px;line-height:1.9}.post-body img{border-radius:8px}.post-preview{max-height:190px;overflow:hidden;position:relative}.post-preview:after{content:'';position:absolute;left:0;right:0;bottom:0;height:48px;background:linear-gradient(transparent,var(--card));pointer-events:none}.read-full{display:inline-flex;align-items:center;gap:7px;margin-top:12px;padding:8px 14px;border-radius:8px;background:var(--green);color:#fff;font-size:13px;font-weight:700}.read-full:hover{background:var(--gold);color:var(--green-dark)}.post-thumb{display:block;width:100%;height:auto;max-height:260px;object-fit:cover;border-radius:10px;margin:0 0 14px;background:#eef3ef}.post-preview img{max-width:100%}.post-preview{max-height:190px;overflow:hidden;position:relative}.post-footer-extended{margin-top:20px;padding-top:15px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:12px}.share-comment-box{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}.share-buttons{display:flex;gap:8px;flex-wrap:wrap}.share-btn{background:var(--green);color:#fff;padding:6px 12px;border-radius:6px;font-size:12px;font-weight:600}.share-btn:hover{background:var(--gold);color:var(--green-dark)}.comment-link-btn{background:var(--background);color:var(--green);border:1px solid var(--border);padding:6px 12px;border-radius:6px;font-size:12px;font-weight:600}.blog-pager{display:flex;justify-content:space-between;gap:12px;margin:20px 0}.blog-pager a{padding:9px 14px;background:var(--green);color:#fff;border-radius:8px;font-size:13px;font-weight:700}.blog-pager a:hover{background:var(--gold);color:var(--green-dark)}
-.sidebar-container{width:100%;max-width:1150px;margin:0 auto;padding:0 20px 30px;color:var(--text);font-size:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.sidebar-container .widget{background:#fff;border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:0;box-shadow:0 8px 20px rgba(0,0,0,.06)}.sidebar-container h3,.tool-card h3{color:var(--gold-light);margin:0 0 10px;font-size:18px}.tool-card{background:linear-gradient(135deg,#063b28,#0a7045);color:#fff;border-radius:14px;padding:20px;box-shadow:0 10px 25px rgba(6,59,40,.18);margin-bottom:20px}.tool-card p{margin:6px 0}.clock-display{font-size:28px;font-weight:800;color:var(--gold-light);font-family:Montserrat,sans-serif;margin:8px 0}.tool-note{font-size:12px;color:#e1eee5}.tool-button,.tool-select{display:inline-block;max-width:100%;padding:9px 12px;margin:5px 4px 5px 0;border:1px solid var(--gold);border-radius:8px;background:#fff;color:var(--green-dark);font:inherit;font-size:13px}.tool-button{font-weight:700;cursor:pointer}.tool-button.primary{background:var(--gold);color:var(--green-dark)}.tool-button:disabled{opacity:.55;cursor:not-allowed}.footer{padding:0;background:var(--green-dark);border-top:4px solid var(--gold)}.footer .widget-content{padding:24px 15px;text-align:center}.copyright{color:#e5eee8;font-size:12px}.copyright strong{color:var(--gold-light)}#comments{margin-top:25px;padding:20px;background:#fff;border-radius:10px}
-@media(max-width:700px){.container,.centered-top,.centered-bottom{padding-left:13px;padding-right:13px}.header-widget h1{font-size:27px}.post{padding:16px}.sidebar-container{grid-template-columns:1fr;padding-left:13px;padding-right:13px}.breaking-news-container{gap:7px;padding-left:8px;padding-right:8px}.breaking-title{font-size:10px;padding:5px 7px}.breaking-track a{font-size:12px}.compass{width:165px;height:165px}}
-  
-/* HALAAL RADIO FM NEWSROOM UPGRADE */
-body{background:#f2f5f1}
-.centered-top-container{background:radial-gradient(circle at 12% 10%,rgba(212,175,55,.13),transparent 28%),linear-gradient(115deg,#041d15,#075137 58%,#063421);border-bottom:5px solid #f2d329}
-.centered-top{max-width:1240px;padding-top:22px;padding-bottom:17px}
-.header-widget h1{font-family:Montserrat,'Noto Sans Ethiopic',sans-serif;font-size:clamp(28px,5vw,46px);letter-spacing:1px;text-transform:uppercase}
-.header-widget h1 a{color:#ffe36a;text-shadow:0 2px 12px rgba(0,0,0,.18)}
-.header-widget p{font-size:15px;font-weight:600;letter-spacing:.2px}
-nav .widget-content ul{gap:7px}
-nav .widget-content li a{border-radius:5px;padding:8px 15px;text-transform:uppercase;font-size:12px;letter-spacing:.25px}
-nav .widget-content li a:hover{background:#f4d52d;color:#08291d}
-.breaking-news-container{background:#c90019;border-bottom:4px solid #f2d329;min-height:52px}
-.breaking-title{background:#850012;border-radius:3px;font-size:12px;padding:7px 12px}
-.breaking-track a{font-size:14px}
-.newsroom-tools{max-width:1200px;margin:20px auto 0;padding:0 20px;display:grid;grid-template-columns:1.1fr .9fr;gap:12px}
-.radio-panel,.clock-panel{background:linear-gradient(115deg,#063b29,#08724a);color:#fff;border-radius:16px;padding:15px 18px;box-shadow:0 8px 22px rgba(3,49,31,.13);display:flex;align-items:center;justify-content:space-between;gap:15px;min-width:0}
-.radio-copy strong{display:block;color:#fff;font-family:Montserrat,sans-serif;font-size:16px;letter-spacing:.4px}
-.radio-copy span{display:block;color:#d9eee1;font-size:12px}
-.radio-panel audio{width:min(100%,260px);height:38px;accent-color:#e8c72c}
-.radio-live{display:inline-flex;align-items:center;gap:6px;color:#fff;background:#d40020;border-radius:30px;padding:4px 10px;font-size:11px;font-weight:800;white-space:nowrap}
-.clock-panel{justify-content:flex-start}
-.clock-icon{font-size:28px;color:#f5d631}
-.clock-time{font:800 27px Montserrat,sans-serif;color:#ffe34f;line-height:1.2}
-.clock-date{font-size:12px;color:#e3eee7}
-.news-layout-labels{max-width:1200px;margin:18px auto 0;padding:0 20px;display:flex;gap:8px;overflow-x:auto}
-.news-layout-labels a{white-space:nowrap;background:#fff;border:1px solid #dce6de;border-radius:30px;padding:7px 14px;color:#075137;font-size:12px;font-weight:700}
-.news-layout-labels a:hover{background:#f4d52d;border-color:#f4d52d;color:#06271c}
-.centered-bottom{max-width:1240px;padding-top:25px}
-.main-heading{font-family:Montserrat,'Noto Sans Ethiopic',sans-serif;font-size:24px;color:#073d2b;border-bottom:3px solid #d4af37;padding-bottom:12px}
-.post{border:1px solid #e3e9e3;border-left:0;border-top:4px solid #d4af37;border-radius:13px;padding:0 0 20px;overflow:hidden;box-shadow:0 7px 22px rgba(4,42,26,.07)}
-.post-title,.post-title.entry-title{padding:17px 20px 0;font-size:clamp(20px,3vw,27px);line-height:1.45}
-.post-meta-info{margin:0 20px 12px;padding-bottom:10px}
-.post-body{padding:0 20px;color:#26372e}
-.post-thumb{max-height:390px;border-radius:0;margin:0 0 14px;object-fit:cover;width:100%}
-.post-preview{max-height:185px}
-.post-footer-extended{margin:18px 20px 0;padding-top:13px}
-.read-full{margin-left:20px;background:#075137;border-radius:4px}
-.blog-pager a{border-radius:4px}
-.sidebar-container{max-width:1200px;grid-template-columns:repeat(2,minmax(0,1fr))}
-.sidebar-container .widget{border-top:3px solid #d4af37}
-.sidebar-container .tool-card{border-radius:14px}
-.sidebar-container .widget h3{color:#075137}
-.popular-news-list{list-style:none;margin:0;padding:0;counter-reset:popular}
-.popular-news-list li{counter-increment:popular;display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid #e6ece7}
-.popular-news-list li:before{content:counter(popular,decimal-leading-zero);flex:0 0 35px;height:35px;border-radius:50%;display:grid;place-items:center;background:#087447;color:#fff;font:800 13px Montserrat,sans-serif}
-.popular-news-list a{color:#173a29;font-weight:700;line-height:1.55}
-.popular-news-list a:hover{color:#b18a10}
-.published-relative{font-weight:700;color:#a90019}
-.footer{background:#041d15}
-@media(max-width:700px){.newsroom-tools{grid-template-columns:1fr;padding:0 13px;margin-top:13px;gap:9px}.radio-panel,.clock-panel{padding:12px 13px;border-radius:12px}.radio-panel{align-items:flex-start;flex-direction:column}.radio-panel audio{width:100%;max-width:none}.radio-copy strong{font-size:14px}.clock-time{font-size:24px}.news-layout-labels{padding:0 13px;margin-top:13px}.centered-bottom{padding-top:20px}.post-title,.post-title.entry-title{padding:14px 15px 0}.post-meta-info{margin-left:15px;margin-right:15px}.post-body{padding-left:15px;padding-right:15px}.post-footer-extended{margin-left:15px;margin-right:15px}.post-thumb{max-height:260px}.read-full{margin-left:15px}.sidebar-container{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){.live-dot{animation:none}.breaking-track a{will-change:auto}}
-
-
-/* HALAAL RADIO FM - FEATURED NEWS + FIXED TV BREAKING TICKER */
-body{padding-bottom:66px!important;background:#06271c!important}
-.breaking-news-container.breaking-bottom{
-  position:fixed!important;left:0;right:0;bottom:0;z-index:99999;
-  display:flex;align-items:center;gap:12px;min-height:58px;
-  padding:8px max(12px,calc((100% - 1200px)/2));
-  background:#c90019!important;border-top:3px solid #f4d52d;
-  border-bottom:0!important;box-shadow:0 -5px 18px rgba(0,0,0,.28);
-}
-.breaking-bottom .breaking-title{background:#76000d;color:#fff;white-space:nowrap}
-.breaking-bottom .breaking-content{height:38px}
-.breaking-bottom .breaking-track a{font-size:15px;font-weight:800;letter-spacing:.15px}
-.featured-story .post{
-  background:#ffe34f!important;color:#092c20!important;
-  border:2px solid #d4af37!important;border-top:5px solid #c90019!important;
-  border-radius:18px!important;overflow:hidden;
-  box-shadow:0 12px 30px rgba(0,0,0,.22)!important;
-}
-.featured-story .featured-label{
-  display:inline-flex;align-items:center;margin:16px 18px 5px;
-  padding:7px 13px;border-radius:4px;background:#c90019;color:#fff;
-  font:800 12px Montserrat,sans-serif;letter-spacing:.4px;
-}
-.featured-story .post-thumb{
-  display:block;width:100%;height:clamp(250px,52vw,510px)!important;
-  max-height:none!important;object-fit:cover;margin:0!important;
-  border-radius:0!important;
-}
-.featured-story .post-title,
-.featured-story .post-title.entry-title{
-  padding:17px 20px 5px!important;margin:0!important;
-  font-size:clamp(25px,4.5vw,38px)!important;line-height:1.28!important;
-  font-weight:800!important;
-}
-.featured-story .post-title a{color:#062b1e!important}
-.featured-story .post-meta-info{
-  margin:4px 20px 12px!important;color:#31513e!important;
-  display:flex;flex-wrap:wrap;gap:8px 15px;
-}
-.featured-story .post-body{
-  padding:0 20px 12px!important;color:#183b29!important;
-  font-size:clamp(16px,2.2vw,20px)!important;line-height:1.75!important;
-}
-.featured-story .read-full{
-  display:inline-block;margin:5px 20px 20px!important;
-  padding:11px 18px;background:#075137!important;color:#fff!important;
-  border-radius:30px;font-weight:800;text-decoration:none;
-}
-@media(max-width:700px){
-  body{padding-bottom:62px!important}
-  .breaking-news-container.breaking-bottom{
-    min-height:54px;padding:6px 8px;gap:7px;
-  }
-  .breaking-bottom .breaking-title{font-size:10px;padding:6px 8px}
-  .breaking-bottom .breaking-track a{font-size:12px}
-  .featured-story .post-thumb{height:clamp(230px,68vw,340px)!important}
-  .featured-story .featured-label{margin:12px 13px 4px}
-  .featured-story .post-title,.featured-story .post-title.entry-title{
-    padding:12px 14px 4px!important;font-size:25px!important;
-  }
-  .featured-story .post-meta-info{margin:4px 14px 10px!important}
-  .featured-story .post-body{padding:0 14px 10px!important;font-size:16px!important}
-  .featured-story .read-full{margin:5px 14px 16px!important}
-}
-
-
-/* HALAAL RADIO FM — INTERNATIONAL NEWSROOM LAYOUT */
 :root{
- --green-dark:#03271d;--green:#064b35;--green-light:#08744d;
- --gold:#f2d34f;--gold-light:#ffe77a;--red:#d0001b;
- --ink:#14251e;--muted:#66766e;--paper:#f4f6f3;--line:#dce5de;
+  --bg-forest:#043822;
+  --bg-forest-deep:#022416;
+  --bg-card:#084b30;
+  --gold:#f0c419;
+  --gold-bright:#ffe352;
+  --red:#d6001c;
+  --ink-light:#ffffff;
+  --ink-muted:#cde3d6;
+  --paper:#f3f5f2;
+  --ink-dark:#17261e;
+  --border-soft:#dce4de;
 }
-body{background:var(--paper)!important;color:var(--ink);padding-bottom:66px!important}
-.main-page-body-content{width:100%;max-width:none}
-.top-strip{
- min-height:34px;padding:5px max(18px,calc((100% - 1380px)/2));
- display:flex;align-items:center;justify-content:space-between;gap:12px;
- background:#02251b;color:#edf6ef;font:600 11px Montserrat,sans-serif;
- border-bottom:1px solid rgba(255,255,255,.12)
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  padding-bottom:76px;
+  background:var(--bg-forest);
+  color:var(--ink-light);
+  font-family:'Noto Sans Ethiopic',Montserrat,sans-serif;
+  font-size:15px;
+  line-height:1.6;
+  overflow-x:hidden;
 }
-.top-live{display:flex;align-items:center;gap:7px;white-space:nowrap}
-.top-date{margin-left:auto}
-.top-clock{font-weight:800;color:var(--gold-light);white-space:nowrap}
-.centered-top-container{
- background:
- radial-gradient(ellipse at 78% 20%,rgba(212,175,55,.12),transparent 30%),
- linear-gradient(110deg,#03271d 0%,#075039 58%,#03271d 100%)!important;
- border-bottom:4px solid var(--gold)!important
-}
-.centered-top{
- max-width:1380px;padding:15px 22px 12px;
- display:flex;align-items:center;justify-content:space-between;gap:22px
-}
-.blog-name{text-align:left;display:flex;align-items:center;gap:15px;min-width:0}
-.blog-name:before{
- content:"☪";width:74px;height:74px;flex:0 0 74px;border:3px solid var(--gold);
- border-radius:50%;display:grid;place-items:center;color:var(--gold-light);
- font-size:42px;line-height:1;box-shadow:inset 0 0 0 4px rgba(255,255,255,.08)
-}
-.header-widget h1{font:800 clamp(26px,4vw,43px)/1.2 Montserrat,'Noto Sans Ethiopic',sans-serif!important;letter-spacing:.6px}
-.header-widget h1 a{color:var(--gold-light)!important}
-.header-widget p{margin:5px 0 0!important;font-size:15px!important;color:#f1f7f2!important}
-nav{margin:0}
-nav .widget-content ul{justify-content:flex-end;gap:3px}
-nav .widget-content li a{
- border:0!important;border-radius:0!important;border-bottom:2px solid transparent;
- padding:13px 11px!important;font-size:12px!important;text-transform:none!important;
- white-space:nowrap
-}
-nav .widget-content li a:hover{background:rgba(255,255,255,.08)!important;color:var(--gold-light)!important;border-bottom-color:var(--gold)!important}
-.breaking-news-container.breaking-top{
- position:relative!important;left:auto!important;right:auto!important;bottom:auto!important;
- min-height:42px;padding:5px max(18px,calc((100% - 1380px)/2));
- border-top:0!important;border-bottom:3px solid var(--gold)!important;
- box-shadow:none!important;background:#bd0019!important;z-index:2
-}
-.breaking-top .breaking-title{font-size:12px;padding:6px 10px;background:#820012}
-.breaking-top .breaking-content{height:30px}
-.breaking-top .breaking-track a{font-size:13px}
-.featured-slot{max-width:1380px;margin:16px auto 0;padding:0 20px}
-.featured-slot .post-outer{margin:0}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;height:auto;display:block}
+.hidden{display:none!important}
 
-/* SIRREEFFAMA KUTAA ODUU GUDDAA FI FAKKII (FEATURED STORY) WALIIRRA BUU'INSA CIRREESSUUF */
-.featured-slot .post{
- position:relative;display:grid;grid-template-columns:1fr;grid-template-rows:410px;
- padding:0!important;overflow:hidden;border:0!important;border-radius:8px!important;
- background:#031e17!important;box-shadow:0 10px 25px rgba(0,0,0,.18)!important
+/* TOP LIVE RADIO BAR */
+.hr-top-bar{
+  position:sticky;
+  top:0;
+  z-index:200;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:8px 12px;
+  margin:8px 10px 0;
+  background:linear-gradient(90deg,#032a1a,#074e31);
+  border:1.5px solid var(--gold);
+  border-radius:36px;
+  box-shadow:0 6px 18px rgba(0,0,0,.35);
 }
-.featured-slot .featured-label{
- position:absolute!important;z-index:10!important;top:18px!important;left:18px!important;margin:0!important;
- padding:7px 12px!important;background:#d0001b!important;color:#fff!important;
- border-radius:4px;font:800 13px Montserrat,sans-serif!important
+.hr-top-left{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.hr-icon-btn{
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  border:1.5px solid rgba(255,255,255,.35);
+  background:linear-gradient(135deg,#7a1fa2,#c2185b);
+  color:#fff;
+  font-size:19px;
+  font-weight:800;
+  display:grid;
+  place-items:center;
+  cursor:pointer;
 }
-.featured-slot .post-thumb{
- grid-area:1/1;width:100%!important;height:410px!important;max-height:none!important;
- object-fit:cover!important;margin:0!important;border-radius:0!important;filter:saturate(.96)
+.hr-logo-badge{
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  border:2px solid var(--gold);
+  background:#0a3b26;
+  color:var(--gold-bright);
+  font:800 10px/1.1 Montserrat,sans-serif;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
 }
-.featured-slot .featured-overlay{
- position:absolute!important;bottom:0!important;left:0!important;right:0!important;
- grid-area:unset!important;z-index:5!important;display:flex;flex-direction:column;gap:5px;
- padding:75px 24px 20px!important;color:#fff;
- background:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.15) 20%,rgba(0,0,0,.88) 100%)
+.hr-logo-badge .live-pill{
+  background:var(--red);
+  color:#fff;
+  font-size:8px;
+  padding:1px 4px;
+  border-radius:3px;
+  margin-top:2px;
 }
-.featured-slot .post-title,.featured-slot .post-title.entry-title{
- padding:0!important;margin:0!important;font:800 clamp(25px,3.5vw,40px)/1.2 Montserrat,'Noto Sans Ethiopic',sans-serif!important
+.hr-top-center{text-align:center;min-width:0;flex:1}
+.hr-station-name{
+  font:800 16px/1.2 'Noto Sans Ethiopic',Montserrat,sans-serif;
+  color:#fff;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
 }
-.featured-slot .post-title a{color:#fff!important}
-.featured-slot .post-meta-info{
- margin:4px 0 0!important;padding:0!important;border:0!important;color:#f0f3ef!important;
- font-size:12px!important;gap:8px 15px
+.hr-on-air{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  font:800 10px/1.2 Montserrat,sans-serif;
+  color:#52f29c;
+  letter-spacing:.5px;
 }
-.featured-slot .post-body{
- padding:0!important;margin:0!important;max-width:850px;color:#f1f5f1!important;
- font-size:15px!important;line-height:1.55!important
+.hr-on-air:before{
+  content:"";
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:#36eb88;
 }
-.featured-slot .read-full{
- align-self:flex-start;margin:5px 0 0!important;padding:7px 13px!important;
- border-radius:4px!important;background:var(--red)!important;color:#fff!important
-}
-
-.radio-slot{max-width:1380px;margin:14px auto 0;padding:0 20px}
-.radio-slot .radio-panel{
- display:flex;align-items:center;gap:18px;min-height:72px;padding:12px 18px;
- border:1px solid rgba(242,211,79,.55);border-radius:7px;
- background:linear-gradient(100deg,#032b20,#07583c);box-shadow:0 5px 15px rgba(0,0,0,.10)
-}
-.radio-slot .radio-copy{display:flex;align-items:center;gap:12px;flex:1;min-width:0}
-.radio-slot .radio-copy strong{font-size:16px;color:var(--gold-light)}
-.radio-slot .radio-copy span:last-child{font-size:12px}
-.radio-slot .radio-live{padding:5px 9px;background:#d0001b;border-radius:4px}
-.radio-slot audio{width:min(48%,420px);height:38px;accent-color:var(--gold)}
-.news-content-grid{
- max-width:1380px;margin:14px auto 35px;padding:0 20px;
- display:grid;grid-template-columns:minmax(0,2fr) minmax(280px,.98fr);
- align-items:start;gap:18px
-}
-.centered-bottom{width:100%;max-width:none;margin:0;padding:0;min-height:0}
-.main-heading{
- margin:0 0 12px;padding:0 0 10px;border-bottom:2px solid var(--gold);
- color:#073c2b;font:800 22px Montserrat,'Noto Sans Ethiopic',sans-serif
-}
-.blog-posts{display:flex;flex-direction:column;gap:0}
-.post-outer{margin:0}
-.post{
- display:grid;grid-template-columns:145px minmax(0,1fr);grid-template-rows:auto auto auto auto;
- column-gap:15px;align-items:start;
- margin:0!important;padding:13px 0!important;background:transparent!important;
- border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;
- box-shadow:none!important
-}
-.post-title,.post-title.entry-title{
- grid-column:2;grid-row:1;padding:0!important;margin:0 0 5px!important;
- font-size:16px!important;line-height:1.35!important
-}
-.post-title a{color:#133b2b!important}
-.post-thumb{
- grid-column:1;grid-row:1/4;width:145px!important;height:100px!important;
- max-height:100px!important;object-fit:cover!important;border-radius:5px!important;margin:0!important
-}
-.post-meta-info{
- grid-column:2;grid-row:2;margin:0!important;padding:0!important;border:0!important;
- display:flex;gap:5px 10px;font-size:10px!important
-}
-.post-body{
- grid-column:2;grid-row:3;padding:0!important;margin:2px 0 0!important;
- color:#59675f!important;font-size:12px!important;line-height:1.5!important
-}
-.post-preview{max-height:54px!important}
-.read-full{
- grid-column:2;grid-row:4;justify-self:start;margin:5px 0 0!important;
- padding:3px 9px!important;background:transparent!important;color:#08744d!important;
- border:1px solid #b8c9bd;border-radius:3px!important;font-size:11px!important
-}
-.sidebar-container{
- display:block;width:100%;max-width:none;margin:0;padding:0;
- color:var(--ink);font-size:13px
-}
-.sidebar-container .widget{
- margin:0 0 15px;padding:15px;background:#fff;border:1px solid var(--line);
- border-top:3px solid var(--gold);border-radius:7px;box-shadow:0 4px 14px rgba(0,0,0,.05)
-}
-.sidebar-container h3,.sidebar-container .widget h3{
- color:#073c2b;margin:0 0 10px;font:800 15px Montserrat,'Noto Sans Ethiopic',sans-serif
-}
-.popular-news-list{counter-reset:popular;margin:0;padding:0;list-style:none}
-.popular-news-list li{
- counter-increment:popular;display:flex;align-items:center;gap:10px;
- padding:9px 0;border-bottom:1px solid #edf0ed
-}
-.popular-news-list li:before{
- content:counter(popular);flex:0 0 27px;height:27px;border-radius:50%;
- display:grid;place-items:center;background:#08744d;color:#fff;font:800 12px Montserrat,sans-serif
-}
-.popular-news-list a{font-size:12px;color:#183c2c!important;line-height:1.4}
-.footer{background:#03271d!important;border-top:3px solid var(--gold)!important}
-.footer .widget-content{padding:20px}
-.copyright{font-size:11px}
-.breaking-news-container.breaking-bottom{
- position:fixed!important;left:0;right:0;bottom:0;z-index:99999;
- min-height:54px;padding:6px max(12px,calc((100% - 1380px)/2));
- background:#bd0019!important;border-top:3px solid var(--gold)!important;
- box-shadow:0 -4px 14px rgba(0,0,0,.22)
-}
-.breaking-bottom .breaking-title{background:#820012;white-space:nowrap}
-.breaking-bottom .breaking-track a{font-size:13px;font-weight:800}
-@media(max-width:900px){
- .centered-top{display:block;text-align:center;padding:13px}
- .blog-name{justify-content:center;text-align:center}
- nav{margin-top:12px}
- nav .widget-content ul{justify-content:center}
- nav .widget-content li a{padding:9px 9px!important}
- .news-content-grid{grid-template-columns:minmax(0,1fr) 270px;gap:12px}
- .featured-slot .post{grid-template-rows:360px}
- .featured-slot .post-thumb{height:360px!important}
-}
-@media(max-width:680px){
- body{padding-bottom:58px!important}
- .top-strip{font-size:9px;padding:5px 10px;gap:7px}
- .centered-top{padding:13px 10px 10px}
- .blog-name:before{width:52px;height:52px;flex-basis:52px;font-size:30px;border-width:2px}
- .header-widget h1{font-size:24px!important}
- .header-widget p{font-size:11px!important}
- nav .widget-content ul{gap:0;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding-bottom:3px}
- nav .widget-content li a{font-size:10px!important;padding:8px 9px!important}
- .breaking-news-container.breaking-top{padding:5px 8px;min-height:38px;gap:7px}
- .breaking-top .breaking-title,.breaking-bottom .breaking-title{font-size:9px;padding:5px 7px}
- .breaking-top .breaking-track a,.breaking-bottom .breaking-track a{font-size:11px}
- .featured-slot{margin-top:10px;padding:0 10px}
- .featured-slot .post{grid-template-rows:300px;border-radius:6px!important}
- .featured-slot .post-thumb{height:300px!important}
- .featured-slot .featured-label{top:12px;left:12px;font-size:10px!important;padding:5px 8px!important}
- .featured-slot .featured-overlay{padding:65px 13px 13px!important;gap:4px}
- .featured-slot .post-title,.featured-slot .post-title.entry-title{font-size:23px!important}
- .featured-slot .post-meta-info{font-size:10px!important}
- .featured-slot .post-body{font-size:12px!important}
- .radio-slot{margin-top:10px;padding:0 10px}
- .radio-slot .radio-panel{align-items:center;gap:8px;padding:10px;border-radius:6px;flex-wrap:wrap}
- .radio-slot .radio-copy{gap:8px}
- .radio-slot .radio-copy strong{font-size:13px}
- .radio-slot .radio-copy span:last-child{font-size:10px}
- .radio-slot audio{width:100%;max-width:none;height:36px}
- .news-content-grid{display:block;margin:12px auto 25px;padding:0 12px}
- .main-heading{font-size:18px;margin-bottom:8px}
- .post{grid-template-columns:104px minmax(0,1fr);column-gap:10px;padding:11px 0!important}
- .post-thumb{width:104px!important;height:82px!important;max-height:82px!important}
- .post-title,.post-title.entry-title{font-size:13px!important;line-height:1.35!important}
- .post-meta-info{font-size:9px!important;gap:3px 7px}
- .post-body{font-size:10px!important;line-height:1.4!important}
- .post-preview{max-height:42px!important}
- .read-full{font-size:10px!important}
- .sidebar-container{margin-top:18px}
- .sidebar-container .widget{padding:12px}
- .breaking-news-container.breaking-bottom{min-height:50px;padding:5px 7px;gap:6px}
-}
-@media(prefers-reduced-motion:reduce){.live-dot{animation:none}}
-
-
-/* FINAL MOBILE HEADER + CONTINUOUS TOP/BOTTOM BREAKING NEWS */
-@media(max-width:900px){
- .centered-top-container{width:100%;overflow:hidden}
- .centered-top{
-   display:flex!important;flex-direction:column!important;align-items:center!important;
-   justify-content:center!important;gap:10px!important;
-   width:100%!important;max-width:100%!important;margin:0!important;
-   padding:16px 12px 13px!important;overflow:hidden
- }
- .blog-name{
-   display:block!important;position:relative!important;
-   width:100%!important;max-width:100%!important;min-width:0!important;
-   margin:0!important;padding:0!important;text-align:center!important
- }
- .blog-name:before{display:none!important;content:none!important}
- #header,#header .widget,#header .widget-content,.header-widget{
-   display:block!important;width:100%!important;max-width:100%!important;
-   min-width:0!important;margin:0!important;padding:0!important;text-align:center!important
- }
- .header-widget h1{
-   display:block!important;width:100%!important;max-width:100%!important;
-   margin:0!important;padding:0!important;text-align:center!important;
-   font-size:clamp(25px,7vw,36px)!important;line-height:1.18!important;
-   letter-spacing:.2px!important;overflow-wrap:normal!important;word-break:normal!important
- }
- .header-widget h1 a{display:inline-block!important;max-width:100%!important}
- .header-widget p{
-   display:block!important;width:100%!important;margin:7px 0 2px!important;
-   padding:0!important;text-align:center!important;font-size:12px!important;line-height:1.5!important
- }
- .centered-top nav{
-   display:block!important;width:100%!important;max-width:100%!important;
-   margin:5px 0 0!important;padding:0!important
- }
- .centered-top nav .widget-content ul{
-   display:flex!important;justify-content:center!important;align-items:center!important;
-   flex-wrap:wrap!important;gap:4px!important;width:100%!important;
-   margin:0!important;padding:0!important;overflow:visible!important
- }
- .centered-top nav .widget-content li{flex:0 0 auto!important}
- .centered-top nav .widget-content li a{
-   display:block!important;padding:7px 10px!important;font-size:11px!important;
-   line-height:1.3!important;border:1px solid rgba(255,255,255,.18)!important;
-   border-radius:5px!important
- }
-}
-@media(max-width:420px){
- .centered-top{padding:13px 8px 11px!important}
- .header-widget h1{font-size:25px!important}
- .header-widget p{font-size:11px!important}
- .centered-top nav .widget-content li a{font-size:10px!important;padding:6px 8px!important}
+.hr-play-btn{
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  border:none;
+  background:linear-gradient(145deg,#27ae60,#147a3e);
+  color:#fff;
+  font-size:16px;
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+  flex-shrink:0;
+  box-shadow:0 3px 10px rgba(0,0,0,.35);
 }
 
-/* Breaking ticker: one continuous horizontal belt of up to ten latest labeled posts. */
-.breaking-news-container{min-width:0}
-.breaking-content{flex:1 1 auto;min-width:0;overflow:hidden}
-.breaking-track{
- position:relative!important;width:100%!important;height:100%!important;
- overflow:hidden!important;white-space:nowrap!important
+/* DRAWER MENU */
+.hr-drawer-backdrop{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.6);
+  z-index:400;
+  display:none;
 }
-.breaking-track .ticker-loop{
- display:flex!important;align-items:center!important;width:max-content!important;
- min-width:max-content!important;height:100%!important;
- animation:halaalTickerMove 75s linear infinite!important;
- will-change:transform
+.hr-drawer-backdrop.open{display:block}
+.hr-drawer{
+  position:fixed;
+  top:0;
+  left:0;
+  bottom:0;
+  width:min(280px,82vw);
+  background:#043320;
+  border-right:2px solid var(--gold);
+  z-index:410;
+  padding:20px 16px;
+  transform:translateX(-100%);
+  transition:transform .25s ease;
+  overflow-y:auto;
 }
-.breaking-track .ticker-set{
- display:flex!important;align-items:center!important;flex:0 0 auto!important;
- width:max-content!important;height:100%!important
+.hr-drawer.open{transform:translateX(0)}
+.hr-drawer h3{margin:0 0 14px;color:var(--gold-bright);font-size:17px}
+.hr-drawer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.hr-drawer li a{
+  display:block;
+  padding:10px 14px;
+  border-radius:10px;
+  background:rgba(255,255,255,.07);
+  color:#fff;
+  font-weight:700;
+  font-size:14px;
 }
-.breaking-track .ticker-item{
- position:static!important;left:auto!important;top:auto!important;
- transform:none!important;display:inline-flex!important;align-items:center!important;
- flex:0 0 auto!important;width:auto!important;max-width:none!important;
- padding:0 23px!important;color:#fff!important;font-size:13px!important;
- font-weight:700!important;line-height:1.3!important;white-space:nowrap!important;
- text-decoration:none!important
-}
-.breaking-track .ticker-item:after{
- content:"◆";display:inline-block;margin-left:23px;color:#ffe36a;font-size:8px
-}
-.breaking-track .ticker-item:hover{color:#ffe36a!important}
-@keyframes halaalTickerMove{
- from{transform:translateX(0)}
- to{transform:translateX(-50%)}
-}
-.breaking-track:hover .ticker-loop{animation-play-state:paused!important}
-@media(max-width:680px){
- .breaking-news-container.breaking-top{
-   display:flex!important;gap:7px!important;min-height:43px!important;
-   padding:5px 7px!important
- }
- .breaking-top .breaking-title,.breaking-bottom .breaking-title{
-   flex:0 0 auto!important;font-size:9px!important;padding:6px 7px!important
- }
- .breaking-top .breaking-content,.breaking-bottom .breaking-content{
-   height:30px!important;min-width:0!important
- }
- .breaking-track .ticker-item{font-size:11px!important;padding:0 15px!important}
- .breaking-track .ticker-item:after{margin-left:15px}
- .breaking-news-container.breaking-bottom{
-   display:flex!important;gap:6px!important;min-height:48px!important;
-   padding:5px 6px!important
- }
-}
-@media(prefers-reduced-motion:reduce){
- .breaking-track .ticker-loop{animation-duration:180s!important}
+.hr-drawer li a:hover{background:var(--gold);color:#052819}
+
+/* MAIN WRAPPER */
+.hr-shell{
+  max-width:1180px;
+  margin:0 auto;
+  padding:12px 12px 20px;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
 }
 
-
-/* Compact one-row social sharing controls for mobile */
-.share-comment-box{display:flex;flex-direction:column;align-items:flex-start;gap:9px}
-.share-buttons{
- display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;
- align-items:center!important;gap:6px!important;width:100%!important;
- max-width:100%!important;overflow-x:auto!important;overflow-y:hidden!important;
- -webkit-overflow-scrolling:touch;scrollbar-width:none
+/* ROW 1: CLOCK RING + NEXT SALAAH CARD */
+.hr-top-grid{
+  display:grid;
+  grid-template-columns:162px minmax(0,1fr);
+  gap:12px;
+  align-items:stretch;
 }
-.share-buttons::-webkit-scrollbar{display:none}
-.share-btn{
- display:inline-flex!important;align-items:center!important;justify-content:center!important;
- flex:0 0 auto!important;white-space:nowrap!important;width:auto!important;
- min-width:0!important;padding:7px 9px!important;margin:0!important;
- border-radius:7px!important;font-size:10px!important;line-height:1.2!important;
+.hr-clock-ring{
+  background:radial-gradient(circle at top,#0a5c3a,#032c1b 82%);
+  border:2px solid var(--gold);
+  border-radius:24px;
+  padding:14px 10px;
+  text-align:center;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 8px 20px rgba(0,0,0,.28);
 }
-.comment-link-btn{display:inline-flex!important;align-items:center!important;
- width:auto!important;max-width:100%!important;padding:7px 10px!important;
- font-size:11px!important;white-space:nowrap!important}
-@media(max-width:380px){
- .share-buttons{gap:4px!important}
- .share-btn{padding:6px 7px!important;font-size:9px!important}
+.hr-clock-kicker{font:800 9px/1.2 Montserrat,sans-serif;color:var(--gold);letter-spacing:.6px}
+.hr-clock-digits{
+  font:800 18px/1.25 Montserrat,sans-serif;
+  color:#fff;
+  margin:4px 0 3px;
+  white-space:nowrap;
 }
-
-
-/* Comfortable breaking-news reading speed */
-.breaking-track .ticker-loop{animation-duration:48s!important}
-@media(max-width:680px){
- .breaking-track .ticker-loop{animation-duration:52s!important}
- .breaking-track .ticker-item{padding-left:14px!important;padding-right:14px!important}
-}
-
-
-/* Only the upper BREAKING NEWS ticker is displayed */
-body{padding-bottom:0!important}
-.breaking-news-container.breaking-bottom{display:none!important}
-
-
-/* FINAL HALAAL RADIO FM RESPONSIVE NEWSROOM REFINEMENTS */
-.breaking-track .ticker-loop{
-  animation-duration:var(--ticker-duration,52s)!important;
-}
-.breaking-track:hover .ticker-loop,
-.breaking-track:focus-within .ticker-loop{
-  animation-play-state:paused!important;
-}
-.featured-slot .post{
-  min-height:300px;
-}
-.featured-slot .featured-overlay{
-  overflow-wrap:anywhere;
-}
-.featured-slot .post-title a{
-  text-shadow:0 2px 8px rgba(0,0,0,.35);
-}
-.post-thumb{
-  background:#e7eee8;
-}
-.news-content-grid{
-  grid-template-columns:minmax(0,2fr) minmax(260px,.9fr);
-}
-.popular-news-list li{
-  min-width:0;
-}
-.popular-news-list a{
-  overflow-wrap:anywhere;
-}
-@media(max-width:680px){
-  body{overflow-x:hidden!important;padding-bottom:0!important}
-  .top-strip{
-    min-height:36px;
-    padding:6px 9px;
-    font-size:10px;
-  }
-  .top-live{font-size:10px}
-  .top-date{font-size:9px}
-  .top-clock{font-size:10px}
-  .centered-top-container{overflow:hidden}
-  .centered-top{
-    padding:15px 10px 12px!important;
-  }
-  .header-widget h1{
-    font-size:clamp(25px,7vw,32px)!important;
-    letter-spacing:.1px!important;
-  }
-  .header-widget p{
-    font-size:12px!important;
-  }
-  .centered-top nav .widget-content ul{
-    justify-content:center!important;
-    flex-wrap:wrap!important;
-    overflow:visible!important;
-    gap:5px!important;
-  }
-  .centered-top nav .widget-content li a{
-    padding:7px 10px!important;
-    font-size:11px!important;
-  }
-  .breaking-news-container.breaking-top{
-    min-height:46px!important;
-    padding:6px 8px!important;
-  }
-  .breaking-top .breaking-title{
-    font-size:10px!important;
-    padding:6px 8px!important;
-  }
-  .breaking-top .breaking-content{height:32px!important}
-  .breaking-track .ticker-item{
-    font-size:12px!important;
-    padding:0 15px!important;
-  }
-  .breaking-track .ticker-item:after{margin-left:15px}
-  .featured-slot{padding:0 10px!important;margin-top:12px!important}
-  .featured-slot .post{
-    grid-template-rows:clamp(285px,78vw,370px)!important;
-    min-height:0!important;
-    border-radius:10px!important;
-  }
-  .featured-slot .post-thumb{
-    height:clamp(285px,78vw,370px)!important;
-  }
-  .featured-slot .featured-overlay{
-    padding:70px 14px 15px!important;
-    gap:6px!important;
-  }
-  .featured-slot .featured-label{
-    top:12px!important;left:12px!important;
-    font-size:11px!important;
-  }
-  .featured-slot .post-title,
-  .featured-slot .post-title.entry-title{
-    font-size:clamp(22px,6vw,28px)!important;
-    line-height:1.25!important;
-  }
-  .featured-slot .post-meta-info{
-    font-size:10px!important;
-    gap:5px 10px!important;
-  }
-  .featured-slot .post-body{
-    font-size:13px!important;
-    line-height:1.5!important;
-  }
-  .featured-slot .read-full{
-    font-size:12px!important;
-    padding:8px 12px!important;
-  }
-  .radio-slot{padding:0 10px!important;margin-top:12px!important}
-  .radio-slot .radio-panel{
-    padding:12px!important;
-    border-radius:9px!important;
-  }
-  .radio-slot .radio-copy{
-    flex-wrap:wrap;
-    gap:7px!important;
-  }
-  .radio-slot .radio-copy strong{font-size:14px!important}
-  .radio-slot audio{height:40px!important}
-  .news-content-grid{
-    display:block!important;
-    margin:17px auto 25px!important;
-    padding:0 13px!important;
-  }
-  .main-heading{
-    font-size:19px!important;
-    line-height:1.4!important;
-    margin-bottom:8px!important;
-  }
-  .blog-posts .post{
-    grid-template-columns:112px minmax(0,1fr)!important;
-    column-gap:11px!important;
-    padding:13px 0!important;
-    min-width:0!important;
-  }
-  .blog-posts .post-title,
-  .blog-posts .post-title.entry-title{
-    font-size:14px!important;
-    line-height:1.4!important;
-    margin-bottom:5px!important;
-  }
-  .blog-posts .post-thumb{
-    width:112px!important;
-    height:88px!important;
-    max-height:88px!important;
-    object-fit:cover!important;
-  }
-  .blog-posts .post-meta-info{
-    font-size:10px!important;
-    line-height:1.4!important;
-    gap:3px 7px!important;
-  }
-  .blog-posts .post-body{
-    font-size:12px!important;
-    line-height:1.5!important;
-    margin-top:4px!important;
-  }
-  .blog-posts .post-preview{max-height:54px!important}
-  .blog-posts .read-full{
-    font-size:11px!important;
-    padding:5px 8px!important;
-  }
-  .post-footer-extended{
-    margin:12px 0 0!important;
-    padding-top:10px!important;
-  }
-  .share-comment-box{
-    align-items:flex-start!important;
-    gap:8px!important;
-  }
-  .share-buttons{
-    gap:5px!important;
-    overflow-x:auto!important;
-    padding-bottom:3px;
-  }
-  .share-btn{
-    padding:7px 9px!important;
-    font-size:10px!important;
-  }
-  .comment-link-btn{
-    padding:7px 10px!important;
-    font-size:11px!important;
-  }
-  .sidebar-container{
-    margin-top:20px!important;
-  }
-  .sidebar-container .widget{
-    padding:14px!important;
-  }
-  .popular-news-list li{padding:10px 0!important}
-  .popular-news-list a{font-size:13px!important}
-}
-@media(max-width:380px){
-  .blog-name{min-width:0!important}
-  .centered-top nav .widget-content li a{
-    padding:6px 8px!important;
-    font-size:10px!important;
-  }
-  .blog-posts .post{
-    grid-template-columns:98px minmax(0,1fr)!important;
-    column-gap:9px!important;
-  }
-  .blog-posts .post-thumb{
-    width:98px!important;height:80px!important;max-height:80px!important;
-  }
-  .blog-posts .post-title,
-  .blog-posts .post-title.entry-title{font-size:13px!important}
-  .blog-posts .post-body{font-size:11px!important}
+.hr-clock-sub{font-size:10px;line-height:1.35;color:var(--ink-muted)}
+.hr-clock-loc{font-size:10px;line-height:1.35;color:var(--gold-bright);margin-top:2px;font-weight:700}
+.hr-mini-avatar{
+  width:28px;
+  height:28px;
+  border-radius:50%;
+  border:1.5px solid var(--gold);
+  background:#0d5b3b;
+  color:var(--gold-bright);
+  display:grid;
+  place-items:center;
+  font-size:13px;
+  margin-top:6px;
 }
 
+.hr-next-salaah{
+  position:relative;
+  border-radius:16px;
+  overflow:hidden;
+  border:1.5px solid rgba(240,196,25,.65);
+  background:linear-gradient(125deg,#074d31,#032919);
+  min-height:164px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:14px 16px;
+  box-shadow:0 8px 20px rgba(0,0,0,.28);
+}
+.hr-next-salaah:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:radial-gradient(circle at 75% 30%,rgba(240,196,25,.16),transparent 55%);
+  pointer-events:none;
+}
+.hr-salaah-tag{
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  background:rgba(2,28,18,.82);
+  border:1px solid rgba(240,196,25,.45);
+  color:#fff;
+  font-size:11px;
+  font-weight:700;
+  padding:3px 10px;
+  border-radius:20px;
+}
+.hr-salaah-name-time{
+  position:relative;
+  font:800 clamp(18px,3.6vw,26px)/1.3 'Noto Sans Ethiopic',Montserrat,sans-serif;
+  color:var(--gold-bright);
+  margin:8px 0 6px;
+  text-shadow:0 2px 10px rgba(0,0,0,.5);
+}
+.hr-salaah-countdown{
+  position:relative;
+  background:rgba(2,24,15,.85);
+  color:#e5f5ec;
+  font:700 12px/1.3 Montserrat,sans-serif;
+  padding:4px 12px;
+  border-radius:8px;
+}
+
+/* ROW 2: 5 DAILY PRAYER RINGS */
+.hr-salaah-strip{
+  background:linear-gradient(180deg,#06452c,#042e1d);
+  border:1.5px solid var(--gold);
+  border-radius:16px;
+  padding:12px 10px 14px;
+  box-shadow:0 8px 20px rgba(0,0,0,.25);
+}
+.hr-salaah-strip-title{
+  text-align:center;
+  font:800 12px/1.3 'Noto Sans Ethiopic',Montserrat,sans-serif;
+  color:var(--gold-bright);
+  margin-bottom:10px;
+  letter-spacing:.4px;
+}
+.hr-salaah-rings{
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:8px;
+}
+.hr-prayer-item{
+  aspect-ratio:1/1;
+  border-radius:50%;
+  border:2px solid var(--gold);
+  outline:2px solid rgba(214,0,28,.65);
+  background:radial-gradient(circle at center,#074f32,#032618);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:4px;
+  text-align:center;
+}
+.hr-prayer-name{font-size:11px;font-weight:800;color:#fff;line-height:1.2}
+.hr-prayer-time{font:800 10px/1.25 Montserrat,sans-serif;color:var(--gold-bright);margin-top:3px}
+
+/* ROW 3: HALAAL MEDIA NEWS CARD */
+.hr-news-box{
+  background:var(--paper);
+  color:var(--ink-dark);
+  border-radius:18px;
+  padding:14px 12px 16px;
+  box-shadow:0 10px 26px rgba(0,0,0,.35);
+}
+.hr-news-top-meta{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  margin-bottom:10px;
+}
+.hr-brand-pill{
+  background:var(--gold-bright);
+  color:#072b1c;
+  font:800 11px/1.2 Montserrat,sans-serif;
+  padding:5px 11px;
+  border-radius:20px;
+  letter-spacing:.4px;
+}
+.hr-world-live{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font:800 10px/1.2 Montserrat,sans-serif;
+  color:#3c4d44;
+}
+.hr-live-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  background:var(--red);
+  color:#fff;
+  padding:4px 9px;
+  border-radius:20px;
+  font-size:10px;
+}
+
+.hr-hero-card{
+  position:relative;
+  border-radius:12px;
+  overflow:hidden;
+  background:#0a261b;
+  margin-bottom:12px;
+}
+.hr-hero-card img{
+  width:100%;
+  height:205px;
+  object-fit:cover;
+}
+.hr-hero-tag{
+  position:absolute;
+  left:10px;
+  bottom:10px;
+  background:rgba(12,24,19,.82);
+  color:#fff;
+  font:800 10px/1.2 Montserrat,sans-serif;
+  padding:5px 9px;
+  border-radius:5px;
+  letter-spacing:.4px;
+}
+
+.hr-latest-kicker{
+  font:800 10px/1.2 Montserrat,sans-serif;
+  color:#c62828;
+  letter-spacing:.5px;
+  margin-bottom:4px;
+}
+.hr-headline{
+  margin:0 0 6px;
+  font:800 clamp(17px,4vw,22px)/1.35 'Noto Sans Ethiopic',sans-serif;
+  color:#0c1d15;
+}
+.hr-headline a{color:#0c1d15}
+.hr-sub-cta{
+  font-size:12px;
+  color:#6c7a72;
+  padding-bottom:10px;
+  border-bottom:1px solid var(--border-soft);
+  margin-bottom:10px;
+}
+.hr-newsroom-footer-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  font:800 10px/1.2 Montserrat,sans-serif;
+  color:#66756c;
+  margin-bottom:10px;
+}
+.hr-hatattamaa-bar{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  background:#fff;
+  border:1.5px solid var(--gold);
+  border-radius:28px;
+  padding:6px 12px 6px 7px;
+  box-shadow:0 3px 10px rgba(0,0,0,.06);
+}
+.hr-hatattamaa-pill{
+  background:var(--red);
+  color:#fff;
+  font:800 10px/1.2 Montserrat,sans-serif;
+  padding:5px 10px;
+  border-radius:20px;
+  white-space:nowrap;
+  flex-shrink:0;
+}
+.hr-hatattamaa-text{
+  font-size:12px;
+  font-weight:700;
+  color:#15251d;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+/* ADDITIONAL POSTS LIST & BLOGGER WIDGETS */
+.hr-more-posts{
+  margin-top:14px;
+  border-top:1px solid var(--border-soft);
+  padding-top:10px;
+}
+.hr-post-row{
+  display:grid;
+  grid-template-columns:86px minmax(0,1fr);
+  gap:10px;
+  padding:9px 0;
+  border-bottom:1px solid #e7ece8;
+  align-items:center;
+}
+.hr-post-row img{
+  width:86px;
+  height:62px;
+  object-fit:cover;
+  border-radius:6px;
+}
+.hr-post-row-title{
+  margin:0;
+  font-size:13px;
+  font-weight:800;
+  line-height:1.35;
+}
+.hr-post-row-title a{color:#0b2b1d}
+.hr-post-row-meta{font-size:10px;color:#6c7b73;margin-top:3px}
+
+/* FOOTER TAGLINE */
+.hr-footer-note{
+  text-align:center;
+  padding:6px 10px 4px;
+}
+.hr-footer-brand{font:800 15px/1.3 'Noto Sans Ethiopic',sans-serif;color:var(--gold-bright)}
+.hr-footer-sub{font-size:12px;color:#cde4d7;margin-top:2px}
+
+/* FIXED BOTTOM DOCK */
+.hr-bottom-dock{
+  position:fixed;
+  left:0;
+  right:0;
+  bottom:0;
+  z-index:300;
+  background:linear-gradient(180deg,#032416,#01140c);
+  border-top:1px solid rgba(240,196,25,.35);
+  padding:8px 14px 10px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+.hr-dock-btn{
+  height:44px;
+  border-radius:24px;
+  border:1px solid rgba(255,255,255,.16);
+  background:rgba(255,255,255,.06);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+}
+.hr-dock-btn.active{
+  background:rgba(240,196,25,.14);
+  border-color:rgba(240,196,25,.45);
+}
+.hr-home-icon{font-size:20px;color:var(--gold-bright)}
+.hr-dock-avatar{
+  width:28px;
+  height:28px;
+  border-radius:50%;
+  border:1.5px solid var(--gold);
+  background:#115e3f;
+  color:var(--gold-bright);
+  font-size:13px;
+  display:grid;
+  place-items:center;
+}
+
+@media(min-width:768px){
+  .hr-top-grid{grid-template-columns:210px minmax(0,1fr)}
+  .hr-hero-card img{height:320px}
+}
 ]]></b:skin>
 </head>
 <body>
-<div class='page'><div class='page_body'><div class='main-page-body-content'>
-  <div class='top-strip'>
-    <span class='top-live'><span class='live-dot'/> LIVE RADIO &#8226; ZENO FM</span>
-    <span class='top-date' id='halaalDate'>Guyyaa</span>
-    <span class='top-clock' id='halaalClock'>--:--</span>
-  </div>
-  <header class='centered-top-container' role='banner'><div class='centered-top'><div class='blog-name'>
-    <b:section id='header' name='Header' showaddelement='false'>
-      <b:widget id='Header1' locked='true' title='halaal radio live (Header)' type='Header' version='2' visible='true'>
-        <b:widget-settings>
-          <b:widget-setting name='displayUrl'/>
-          <b:widget-setting name='displayHeight'>0</b:widget-setting>
-          <b:widget-setting name='sectionWidth'>-1</b:widget-setting>
-          <b:widget-setting name='useImage'>false</b:widget-setting>
-          <b:widget-setting name='shrinkToFit'>false</b:widget-setting>
-          <b:widget-setting name='imagePlacement'>BEHIND</b:widget-setting>
-          <b:widget-setting name='displayWidth'>0</b:widget-setting>
-        </b:widget-settings>
-        <b:includable id='main'><div class='header-widget'><h1><a expr:href='data:blog.homepageUrl'>Halaal Radio FM</a></h1><p>Jireenya Islaamaaf, Hawaasaaf</p></div></b:includable>
-        <b:includable id='behindImageStyle'>
-    <b:if cond='data:sourceUrl'>
-      <b:include cond='data:this.image' data='{                    image: data:this.image,                    selector: &quot;.header-widget&quot;                  }' name='responsiveImageStyle'/>
-      <b:with value='data:shrinkToFit ? &quot;100%&quot; : &quot;cover&quot;' var='backgroundSize'>
-      <style type='text/css'>
-        .header-widget {
-          background-position: <data:blog.locale.languageAlignment/>;
-          background-repeat: no-repeat;
-          background-size: <data:backgroundSize/>;
-        }
-      </style>
-      </b:with>
-    </b:if>
-  </b:includable>
-        <b:includable id='description'>
-    <p>
-      <data:this.description/>
-    </p>
-  </b:includable>
-        <b:includable id='image'>
-    <a class='header-image-wrapper' expr:href='data:blog.homepageUrl'>
-      <b:with value='data:shrinkToFit ? &quot;header-widget-img-shrink-to-fit&quot;: &quot;&quot;' var='imageClass'>
-      <b:include data='{                                                 image: data:image,                                                 imageClass: data:imageClass,                                                 altText: data:blog.title.escaped,                                                 originalWidth: data:width,                                                 originalHeight: data:height                                               }' name='responsiveImage'/>
-      </b:with>
-    </a>
-  </b:includable>
-        <b:includable id='shrinkToFitStyle'>
-    <style type='text/css'>
-      .header-widget-img-shrink-to-fit {
-        max-width: 100%;
-        height: auto;
-        object-fit: scale-down;
-      }
-    </style>
-  </b:includable>
-        <b:includable id='title'>
-    <h1>
-      <b:tag cond='data:view.url != data:blog.homepageUrl' expr:href='data:blog.homepageUrl' name='a'>
-        <data:title/>
-      </b:tag>
-    </h1>
-  </b:includable>
+  <audio id='hrRadioAudio' preload='none'>
+    <source src='https://stream.zeno.fm/rqx24qj7offvv' type='audio/mpeg'/>
+  </audio>
+
+  <!-- SLIDE DRAWER NAVIGATION -->
+  <div class='hr-drawer-backdrop' id='hrDrawerBackdrop'/>
+  <aside aria-label='Baafata Sagantaa' class='hr-drawer' id='hrDrawer'>
+    <h3>Halaal Radio FM</h3>
+    <b:section id='drawer_nav' name='Drawer Nav' showaddelement='false'>
+      <b:widget id='LinkList1' locked='true' title='Sagantaalee' type='LinkList' version='2' visible='true'>
+        <b:includable id='main'>
+          <ul>
+            <li><a expr:href='data:blog.homepageUrl'>Jalqaba / Oduu</a></li>
+            <li><a expr:href='data:blog.homepageUrl + &quot;search/label/Addunyaa&quot;'>Addunyaa</a></li>
+            <li><a expr:href='data:blog.homepageUrl + &quot;search/label/Itoophiyaa&quot;'>Itoophiyaa</a></li>
+            <li><a expr:href='data:blog.homepageUrl + &quot;search/label/Islaamaa&quot;'>Islaamaa</a></li>
+            <li><a expr:href='data:blog.homepageUrl + &quot;search/label/Barnoota&quot;'>Barnoota</a></li>
+            <li><a expr:href='data:blog.homepageUrl + &quot;search/label/Raadiyoo&quot;'>Raadiyoo</a></li>
+          </ul>
+        </b:includable>
       </b:widget>
     </b:section>
-    <nav aria-label='Baafata guddaa' role='navigation'><b:section id='page_list_top' name='Baafata' showaddelement='false'>
-  <b:widget id='PageList1' locked='true' title='Baafata' type='PageList' version='2' visible='true'>
-    <b:widget-settings>
-      <b:widget-setting name='pageListJson'>{}</b:widget-setting>
-      <b:widget-setting name='homeTitle'>Home</b:widget-setting>
-    </b:widget-settings>
-    <b:includable id='main'><div class='widget-content'><ul><li><a expr:href='data:blog.homepageUrl'>Oduu</a></li><li><a expr:href='data:blog.homepageUrl + &quot;search/label/Addunyaa&quot;'>Addunyaa</a></li><li><a expr:href='data:blog.homepageUrl + &quot;search/label/Itoophiyaa&quot;'>Itoophiyaa</a></li><li><a expr:href='data:blog.homepageUrl + &quot;search/label/Islaamaa&quot;'>Islaamaa</a></li><li><a expr:href='data:blog.homepageUrl + &quot;search/label/Barnoota&quot;'>Barnoota</a></li><li><a expr:href='data:blog.homepageUrl + &quot;search/label/Media&quot;'>Media</a></li><li><a expr:href='data:blog.homepageUrl + &quot;search/label/Raadiyoo&quot;'>Raadiyoo</a></li></ul></div></b:includable>
-    <b:includable id='content'>
-  <div class='widget-content'>
-    <b:include name='pageList'/>
-  </div>
-</b:includable>
-    <b:includable id='overflowButton'>
-  <b:include name='verticalMoreIcon'/>
-</b:includable>
-    <b:includable id='overflowablePageList'>
-  <div class='overflowable-container'>
-    <div class='overflowable-contents'>
-      <div class='container'>
-        <b:with value='true' var='overflow'>
-        <b:with value='&quot;tabs&quot;' var='pageListClass'>
-          <b:include name='pageList'/>
-        </b:with>
-        </b:with>
-      </div>
-    </div>
-    <div class='overflow-button hidden'>
-      <b:include name='overflowButton'/>
-    </div>
-  </div>
-</b:includable>
-    <b:includable id='pageLink'>
-  <li>
-    <b:class cond='data:overflow' name='overflowable-item'/>
-    <b:class cond='data:link.isCurrentPage' name='selected'/>
+  </aside>
 
-    <a expr:href='data:link.href'><data:link.title/></a>
-  </li>
-</b:includable>
-    <b:includable id='pageList'>
-  <ul>
-    <b:class cond='data:pageListClass' expr:name='data:pageListClass'/>
-    <b:loop values='data:links' var='link'>
-      <b:include name='pageLink'/>
-    </b:loop>
-  </ul>
-</b:includable>
-  </b:widget>
-</b:section></nav>
-  </div></div></header>
-  <div aria-label='Breaking News' class='breaking-news-container breaking-top' role='region'>
-    <span class='breaking-title'><span class='live-dot'/> ODUU AMMEE</span>
-    <div class='breaking-content'><div class='breaking-track' id='breakingTrackTop'><a href='/search/label/ODUU%20AMMEE'>Oduu ariifachiisaa Halaal Radio FM</a></div></div>
-  </div>
-  <div class='featured-slot' id='featuredSlot'/>
-  <div class='radio-slot' id='radioSlot'>
-    <div class='radio-panel'>
-      <div class='radio-copy'><span class='radio-live'><span class='live-dot'/> LIVE</span><strong>HALAAL RADIO FM</strong><span>Zeno FM &#8226; Live Streaming</span></div>
-      <audio controls='controls' preload='none'><source src='https://stream.zeno.fm/rqx24qj7offvv' type='audio/mpeg'/>Browser kee audio hin deeggaru.</audio>
-    </div>
-  </div>
-  <div class='news-content-grid'>
-  <main class='centered-bottom' id='main' role='main' tabindex='-1'><h2 class='main-heading'>📰 Oduuwwan fi Barruulee Haaraa</h2>
-    <b:section ads='true' class='main' id='page_body' name='Barruulee' showaddelement='false'>
-      <b:widget id='Blog1' locked='true' title='Blog Posts' type='Blog' version='2' visible='true'>
-        <b:widget-settings>
-          <b:widget-setting name='showDateHeader'>false</b:widget-setting>
-          <b:widget-setting name='showShareButtons'>true</b:widget-setting>
-          <b:widget-setting name='showCommentLink'>true</b:widget-setting>
-          <b:widget-setting name='showAuthor'>true</b:widget-setting>
-          <b:widget-setting name='style.unittype'>TextAndImage</b:widget-setting>
-          <b:widget-setting name='timestampLabel'/>
-          <b:widget-setting name='reactionsLabel'/>
-          <b:widget-setting name='showAuthorProfile'>false</b:widget-setting>
-          <b:widget-setting name='style.layout'>1x1</b:widget-setting>
-          <b:widget-setting name='showLabels'>true</b:widget-setting>
-          <b:widget-setting name='showLocation'>true</b:widget-setting>
-          <b:widget-setting name='showTimestamp'>true</b:widget-setting>
-          <b:widget-setting name='postsPerAd'>1</b:widget-setting>
-          <b:widget-setting name='showBacklinks'>false</b:widget-setting>
-          <b:widget-setting name='showInlineAds'>false</b:widget-setting>
-          <b:widget-setting name='showReactions'>false</b:widget-setting>
-        </b:widget-settings>
-        <b:includable id='main' var='this'><div class='blog-posts hfeed'><b:loop values='data:posts' var='post'><article class='post-outer'><div class='post'><b:if cond='data:post.title'><h3 class='post-title entry-title'><a expr:href='data:post.url'><data:post.title/></a></h3></b:if><div class='post-meta-info'><span>Barreessaa: <strong><data:post.author/></strong></span><span>📅 Guyyaa: <data:post.date/></span><span class='published-relative' expr:data-published='data:post.timestampISO8601'>Yeroo maxxansaa</span><span class='reading-time' expr:data-post-url='data:post.url'>&#9201;&#65039; Yeroo dubbisaa herregaa jira...</span></div><div class='post-body entry-content'><data:post.body/></div><div class='post-footer-extended'><div class='share-comment-box'><div class='share-buttons'><a class='share-btn' expr:href='&quot;https://www.facebook.com/sharer/sharer.php?u=&quot; + data:post.url' rel='noopener noreferrer' target='_blank'>Facebook irratti Qoodi</a><a class='share-btn' expr:href='&quot;https://twitter.com/intent/tweet?url=&quot; + data:post.url + &quot;&amp;text=&quot; + data:post.title' rel='noopener noreferrer' target='_blank'>X irratti Qoodi</a><a class='share-btn' expr:href='&quot;https://t.me/share/url?url=&quot; + data:post.url + &quot;&amp;text=&quot; + data:post.title' rel='noopener noreferrer' target='_blank'>Telegram irratti Qoodi</a></div><b:if cond='data:post.allowComments'><a class='comment-link-btn' expr:href='data:post.url + &quot;#comments&quot;'>💬 Yaada Kenni (<data:post.numberOfComments/>)</a></b:if></div></div></div></article></b:loop></div><div class='blog-pager' id='blog-pager'><b:if cond='data:newerPageUrl'><a expr:href='data:newerPageUrl'>&#8592; Barruulee Haaraa</a></b:if><b:if cond='data:olderPageUrl'><a expr:href='data:olderPageUrl'>Barruulee Duraa &#8594;</a></b:if></div></b:includable>
-        <b:includable id='aboutPostAuthor'>
-  <div class='author-name'>
-    <a class='g-profile' expr:href='data:post.author.profileUrl' rel='author' title='author profile'>
-      <span>
-        <data:post.author.name/>
-      </span>
-    </a>
-  </div>
-  <div>
-    <span class='author-desc'>
-      <data:post.author.aboutMe/>
-    </span>
-  </div>
-</b:includable>
-        <b:includable id='addComments'>
-  <a expr:href='data:post.commentsUrl' expr:onclick='data:post.commentsUrlOnclick'>
-    <b:message name='messages.postAComment'/>
-  </a>
-</b:includable>
-        <b:includable id='blogThisShare'>
-  <b:with value='&quot;window.open(this.href, \&quot;_blank\&quot;, \&quot;height=270,width=475\&quot;); return false;&quot;' var='onclick'>
-    <b:include name='platformShare'/>
-  </b:with>
-</b:includable>
-        <b:includable id='bylineByName' var='byline'>
-  <b:switch var='data:byline.name'>
-  <b:case value='share'/>
-    <b:include cond='data:post.shareUrl' name='postShareButtons'/>
-  <b:case value='comments'/>
-    <b:include cond='data:post.allowComments' name='postCommentsLink'/>
-  <b:case value='location'/>
-    <b:include cond='data:post.location' name='postLocation'/>
-  <b:case value='timestamp'/>
-    <b:include cond='not data:view.isPage' name='postTimestamp'/>
-  <b:case value='author'/>
-    <b:include name='postAuthor'/>
-  <b:case value='labels'/>
-    <b:include cond='data:post.labels' name='postLabels'/>
-  <b:case value='icons'/>
-    <b:include cond='data:post.emailPostUrl' name='emailPostIcon'/>
-  </b:switch>
-</b:includable>
-        <b:includable id='bylineRegion' var='regionItems'>
-  <b:loop values='data:regionItems' var='byline'>
-    <b:include data='byline' name='bylineByName'/>
-  </b:loop>
-</b:includable>
-        <b:includable id='commentAuthorAvatar'>
-  <div class='avatar-image-container'>
-    <img class='author-avatar' expr:src='data:comment.authorAvatarSrc' height='35' width='35'/>
-  </div>
-</b:includable>
-        <b:includable id='commentDeleteIcon' var='comment'>
-  <span expr:class='&quot;item-control &quot; + data:comment.adminClass'>
-    <b:if cond='data:showCmtPopup'>
-      <div class='goog-toggle-button'>
-        <div class='goog-inline-block comment-action-icon'/>
-      </div>
-    <b:else/>
-      <a class='comment-delete' expr:href='data:comment.deleteUrl' expr:title='data:messages.deleteComment'>
-        <img src='https://resources.blogblog.com/img/icon_delete13.gif'/>
+  <!-- TOP HEADER BAR -->
+  <header class='hr-top-bar' id='hrTopBar'>
+    <div class='hr-top-left'>
+      <button aria-label='Baafata bani' class='hr-icon-btn' id='hrMenuBtn' type='button'>&#9776;</button>
+      <a class='hr-logo-badge' expr:href='data:blog.homepageUrl' title='Halaal Radio FM'>
+        <span>HR</span>
+        <span class='live-pill'>LIVE</span>
       </a>
-    </b:if>
-  </span>
-</b:includable>
-        <b:includable id='commentForm' var='post'>
-  <div class='comment-form'>
-    <a name='comment-form'/>
-    <h4 id='comment-post-message'><data:messages.postAComment/></h4>
-    <b:if cond='data:this.messages.blogComment != &quot;&quot;'>
-      <p><data:this.messages.blogComment/></p>
-    </b:if>
-    <b:include data='post' name='commentFormIframeSrc'/>
-    <iframe allowtransparency='allowtransparency' class='blogger-iframe-colorize blogger-comment-from-post' expr:height='data:cmtIframeInitialHeight ?: &quot;90px&quot;' frameborder='0' id='comment-editor' name='comment-editor' src='' width='100%'/>
-    <data:post.cmtfpIframe/>
-    <script type='text/javascript'>
-      BLOG_CMT_createIframe(&#39;<data:post.appRpcRelayPath/>&#39;);
-    </script>
-  </div>
-</b:includable>
-        <b:includable id='commentFormIframeSrc' var='post'>
-  <a expr:href='data:post.commentFormIframeSrc' id='comment-editor-src'/>
-</b:includable>
-        <b:includable id='commentItem' var='comment'>
-  <div class='comment' expr:id='&quot;c&quot; + data:comment.id'>
-    <b:include cond='data:blog.enabledCommentProfileImages' name='commentAuthorAvatar'/>
-
-    <div class='comment-block'>
-      <div class='comment-author'>
-        <b:if cond='data:comment.authorUrl'>
-          <b:message name='messages.authorSaidWithLink'>
-            <b:param expr:value='data:comment.author' name='authorName'/>
-            <b:param expr:value='data:comment.authorUrl' name='authorUrl'/>
-          </b:message>
-        <b:else/>
-          <b:message name='messages.authorSaid'>
-            <b:param expr:value='data:comment.author' name='authorName'/>
-          </b:message>
-        </b:if>
-      </div>
-      <div expr:class='&quot;comment-body&quot; + (data:comment.isDeleted ? &quot; deleted&quot; : &quot;&quot;)'>
-        <data:comment.body/>
-      </div>
-      <div class='comment-footer'>
-        <span class='comment-timestamp'>
-          <a expr:href='data:comment.url' title='comment permalink'>
-            <data:comment.timestamp/>
-          </a>
-          <b:include data='comment' name='commentDeleteIcon'/>
-        </span>
-      </div>
     </div>
-  </div>
-</b:includable>
-        <b:includable id='commentList' var='comments'>
-  <div id='comments-block'>
-    <b:loop values='data:comments' var='comment'>
-      <b:include data='comment' name='commentItem'/>
-    </b:loop>
-  </div>
-</b:includable>
-        <b:includable id='commentPicker' var='post'>
-  <b:if cond='data:post.showThreadedComments'>
-    <b:include data='post' name='threadedComments'/>
-  <b:else/>
-    <b:include data='post' name='comments'/>
-  </b:if>
-</b:includable>
-        <b:includable id='comments' var='post'>
-  <section expr:class='&quot;comments&quot; + (data:post.embedCommentForm ? &quot; embed&quot; : &quot;&quot;)' expr:data-num-comments='data:post.numberOfComments' id='comments'>
-    <a name='comments'/>
-    <b:if cond='data:post.allowComments'>
+    <div class='hr-top-center'>
+      <div class='hr-station-name'>Halaal Radio FM</div>
+      <div class='hr-on-air' id='hrAirStatus'>ON AIR</div>
+    </div>
+    <button aria-label='Raadiyoo taphachiisi' class='hr-play-btn' id='hrPlayBtn' type='button'>&#9654;</button>
+  </header>
 
-      <b:include name='commentsTitle'/>
-
-      <div expr:id='data:widget.instanceId + &quot;_comments-block-wrapper&quot;'>
-        <b:include cond='data:post.comments' data='post.comments' name='commentList'/>
+  <div class='hr-shell'>
+    <!-- CLOCK RING + NEXT SALAAH -->
+    <section aria-label='Yeroo fi Salaata Itti Aanu' class='hr-top-grid'>
+      <div class='hr-clock-ring'>
+        <div class='hr-clock-kicker'>YEROO AMMAA</div>
+        <div class='hr-clock-digits' id='hrClockDigits'>03:03:33 AM</div>
+        <div class='hr-clock-sub' id='hrDateText'>Dil, 13 Mud 2026</div>
+        <div class='hr-clock-loc'>&#128205; Adaamaa, Ethiopia</div>
+        <div class='hr-mini-avatar' aria-hidden='true'>&#9770;</div>
       </div>
 
-      <b:if cond='data:post.commentPagingRequired'>
-        <div class='paging-control-container'>
-          <b:if cond='data:post.hasOlderLinks'>
-            <a expr:class='data:post.oldLinkClass' expr:href='data:post.oldestLinkUrl'>
-              <data:messages.oldest/>
-            </a>
-            <a expr:class='data:post.oldLinkClass' expr:href='data:post.olderLinkUrl'>
-              <data:messages.older/>
-            </a>
-          </b:if>
+      <div class='hr-next-salaah' id='hrNextSalaahCard'>
+        <div class='hr-salaah-tag'>&#128332; SALAATA ITTI AANU</div>
+        <div class='hr-salaah-name-time' id='hrNextSalaahText'>Subhii &#8212; 05:13 AM</div>
+        <div class='hr-salaah-countdown' id='hrSalaahCountdown'>Yeroo hafte: --:--:--</div>
+      </div>
+    </section>
 
-          <span class='comment-range-text'>
-            <data:post.commentRangeText/>
-          </span>
-
-          <b:if cond='data:post.hasNewerLinks'>
-            <a expr:class='data:post.newLinkClass' expr:href='data:post.newerLinkUrl'>
-              <data:messages.newer/>
-            </a>
-            <a expr:class='data:post.newLinkClass' expr:href='data:post.newestLinkUrl'>
-              <data:messages.newest/>
-            </a>
-          </b:if>
+    <!-- 5 DAILY PRAYER RINGS -->
+    <section aria-label='Yeroowwan Salaataa' class='hr-salaah-strip'>
+      <div class='hr-salaah-strip-title'>&#128332; YEROOWWAN SALAATAA</div>
+      <div class='hr-salaah-rings'>
+        <div class='hr-prayer-item'>
+          <span class='hr-prayer-name'>Subhii</span>
+          <span class='hr-prayer-time'>05:13 AM</span>
         </div>
-      </b:if>
-
-      <div class='footer'>
-        <b:if cond='data:post.embedCommentForm'>
-          <b:if cond='data:post.allowNewComments'>
-            <b:include data='post' name='commentForm'/>
-          <b:else/>
-            <data:post.noNewCommentsText/>
-          </b:if>
-        <b:else/>
-          <b:if cond='data:post.allowComments'>
-            <b:include data='post' name='addComments'/>
-          </b:if>
-        </b:if>
-      </div>
-    </b:if>
-    <b:if cond='data:showCmtPopup'>
-      <div id='comment-popup'>
-        <iframe allowtransparency='allowtransparency' frameborder='0' id='comment-actions' name='comment-actions' scrolling='no'>
-        </iframe>
-      </div>
-    </b:if>
-  </section>
-</b:includable>
-        <b:includable id='commentsLink'>
-  <a class='comment-link' expr:href='data:post.commentsUrl' expr:onclick='data:post.commentsUrlOnclick'>
-    <b:if cond='data:post.numberOfComments &gt; 0'>
-      <b:message name='messages.numberOfComments'>
-        <b:param expr:value='data:post.numberOfComments' name='numComments'/>
-      </b:message>
-    <b:else/>
-      <data:messages.postAComment/>
-    </b:if>
-  </a>
-</b:includable>
-        <b:includable id='commentsLinkIframe'>
-  <!-- G+ comments, no longer available. The includable is retained for backwards-compatibility. -->
-</b:includable>
-        <b:includable id='commentsTitle'>
-  <h3 class='title'><data:messages.comments/></h3>
-</b:includable>
-        <b:includable id='defaultAdUnit'>
-  <ins class='adsbygoogle' data-ad-format='auto' expr:data-ad-client='data:adClientId ?: data:blog.adsenseClientId' expr:data-ad-host='data:blog.adsenseHostId' expr:style='data:style ?: &quot;display: block;&quot;'>
-    <b:attr cond='not data:blog.analytics4' expr:value='data:blog.analyticsAccountNumber' name='data-analytics-uacct'/>
-  </ins>
-  <script>
-   (adsbygoogle = window.adsbygoogle || []).push({});
-  </script>
-</b:includable>
-        <b:includable id='emailPostIcon'>
-  <span class='byline post-icons'>
-    <!-- email post links -->
-    <span class='item-action'>
-      <a expr:href='data:post.emailPostUrl' expr:title='data:messages.emailPost'>
-        <b:include data='{ iconClass: &quot;touch-icon sharing-icon&quot; }' name='emailIcon'/>
-      </a>
-    </span>
-  </span>
-</b:includable>
-        <b:includable id='facebookShare'>
-  <b:with value='&quot;window.open(this.href, \&quot;_blank\&quot;, \&quot;height=430,width=640\&quot;); return false;&quot;' var='onclick'>
-    <b:include name='platformShare'/>
-  </b:with>
-</b:includable>
-        <b:includable id='feedLinks'>
-  <b:if cond='!data:view.isPost'> <!-- Blog feed links -->
-    <b:if cond='data:feedLinks'>
-      <div class='blog-feeds'>
-        <b:include data='feedLinks' name='feedLinksBody'/>
-      </div>
-    </b:if>
-  <b:else/> <!--Post feed links -->
-    <div class='post-feeds'>
-      <b:loop values='data:posts' var='post'>
-        <b:if cond='data:post.allowComments and data:post.feedLinks'>
-          <b:include data='post.feedLinks' name='feedLinksBody'/>
-        </b:if>
-      </b:loop>
-    </div>
-  </b:if>
-</b:includable>
-        <b:includable id='feedLinksBody' var='links'>
-  <div class='feed-links'>
-  <data:messages.subscribeTo/>
-  <b:loop values='data:links' var='f'>
-     <a class='feed-link' expr:href='data:f.url' expr:type='data:f.mimeType' target='_blank'><data:f.name/> (<data:f.feedType/>)</a>
-  </b:loop>
-  </div>
-</b:includable>
-        <b:includable id='footerBylines'>
-  <b:if cond='data:widgets.Blog.first.footerBylines'>
-    <b:loop index='i' values='data:widgets.Blog.first.footerBylines' var='region'>
-      <b:if cond='not data:region.items.empty'>
-        <div expr:class='&quot;post-footer-line post-footer-line-&quot; + (data:i + 1)'>
-          <b:with value='&quot;footer-&quot; + (data:i + 1)' var='regionName'>
-            <b:include data='region.items' name='bylineRegion'/>
-          </b:with>
+        <div class='hr-prayer-item'>
+          <span class='hr-prayer-name'>Zuhrii</span>
+          <span class='hr-prayer-time'>12:18 PM</span>
         </div>
-      </b:if>
-    </b:loop>
-  </b:if>
-</b:includable>
-        <b:includable id='googlePlusShare'>
-</b:includable>
-        <b:includable id='headerByline'>
-  <b:if cond='data:widgets.Blog.first.headerByline'>
-    <div class='post-header'>
-      <div class='post-header-line-1'>
-        <b:with value='&quot;header-1&quot;' var='regionName'>
-          <b:include data='data:widgets.Blog.first.headerByline.items' name='bylineRegion'/>
-        </b:with>
-      </div>
-    </div>
-  </b:if>
-</b:includable>
-        <b:includable id='homePageLink'>
-  <a class='home-link' expr:href='data:blog.homepageUrl'>
-    <data:messages.home/>
-  </a>
-</b:includable>
-        <b:includable id='iframeComments' var='post'>
-  <!-- G+ comments, no longer available. The includable is retained for backwards-compatibility. -->
-</b:includable>
-        <b:includable id='inlineAd' var='post'>
-  <b:if cond='!data:view.isPreview'>
-    <b:if cond='data:this.adCode or data:this.adClientId or data:blog.adsenseClientId'>
-      <!-- Ad -->
-      <div class='inline-ad'>
-        <b:if cond='data:this.adCode != &quot;&quot;'>
-          <data:this.adCode/>
-        <b:else/>
-          <b:include cond='data:this.adClientId or data:blog.adsenseClientId' name='defaultAdUnit'/>
-        </b:if>
-      </div>
-    </b:if>
-  <b:else/>
-    <div class='inline-ad'>
-      <div class='inline-ad-placeholder'>
-        <span><b:message name='messages.adsGoHere'/></span>
-      </div>
-    </div>
-  </b:if>
-</b:includable>
-        <b:includable id='linkShare'>
-  <b:with value='&quot;window.prompt(\&quot;Copy to clipboard: Ctrl+C, Enter\&quot;, \&quot;&quot; + data:originalUrl + &quot;\&quot;); return false;&quot;' var='onclick'>
-    <b:include name='platformShare'/>
-  </b:with>
-</b:includable>
-        <b:includable id='nextPageLink'>
-  <a class='blog-pager-older-link' expr:href='data:olderPageUrl' expr:id='data:widget.instanceId + &quot;_blog-pager-older-link&quot;' expr:title='data:messages.olderPosts'>
-    <data:messages.olderPosts/>
-  </a>
-</b:includable>
-        <b:includable id='otherSharingButton'>
-  <span class='sharing-platform-button sharing-element-other' expr:aria-label='data:messages.shareToOtherApps.escaped' expr:data-url='data:originalUrl' expr:title='data:messages.shareToOtherApps.escaped' role='menuitem' tabindex='-1'>
-    <b:with value='{key: &quot;sharingOther&quot;}' var='platform'>
-      <b:include name='sharingPlatformIcon'/>
-    </b:with>
-    <span class='platform-sharing-text'><data:messages.shareOtherApps.escaped/></span>
-  </span>
-</b:includable>
-        <b:includable id='platformShare'>
-  <a expr:class='&quot;goog-inline-block sharing-&quot; + data:platform.key' expr:data-url='data:originalUrl' expr:href='data:shareUrl + &quot;&amp;target=&quot; + data:platform.target' expr:onclick='data:onclick ? data:onclick : &quot;&quot;' expr:title='data:platform.shareMessage' target='_blank'>
-    <span class='share-button-link-text'>
-      <data:platform.shareMessage/>
-    </span>
-  </a>
-</b:includable>
-        <b:includable id='post' var='post'>
-  <div class='post'>
-    <b:include data='post' name='postMeta'/>
-    <b:include data='post' name='postTitle'/>
-    <b:include name='headerByline'/>
-    <b:if cond='data:view.isSingleItem'>
-      <b:include data='post' name='postBody'/>
-    <b:else/>
-      <b:include data='post' name='postBodySnippet'/>
-      <b:include data='post' name='postJumpLink'/>
-    </b:if>
-    <b:include data='post' name='postFooter'/>
-  </div>
-</b:includable>
-        <b:includable id='postAuthor'>
-  <span class='byline post-author vcard'>
-    <span class='post-author-label'>
-      <data:byline.label/>
-    </span>
-    <span class='fn'>
-      <b:if cond='data:post.author.profileUrl'>
-        <meta expr:content='data:post.author.profileUrl'/>
-        <a class='g-profile' expr:href='data:post.author.profileUrl' rel='author' title='author profile'>
-          <span><data:post.author.name/></span>
-        </a>
-      <b:else/>
-        <span><data:post.author.name/></span>
-      </b:if>
-    </span>
-  </span>
-</b:includable>
-        <b:includable id='postBody' var='post'>
-  <!-- If metaDescription is empty, use the post body as the schema.org description too, for G+/FB snippeting. -->
-  <div class='post-body entry-content float-container' expr:id='&quot;post-body-&quot; + data:post.id'>
-    <data:post.body/>
-  </div>
-</b:includable>
-        <b:includable id='postBodySnippet' var='post'>
-  <b:include data='post' name='postBody'/>
-</b:includable>
-        <b:includable id='postCommentsAndAd' var='post'>
-  <article class='post-outer-container'>
-    <!-- Post title and body -->
-    <div class='post-outer'>
-      <b:include data='post' name='post'/>
-    </div>
-
-    <!-- Comments -->
-    <b:include cond='data:view.isSingleItem' data='post' name='commentPicker'/>
-
-    <!-- Show ad inside post container, after comments, if single item. -->
-    <b:include cond='data:view.isSingleItem and data:post.includeAd' data='post' name='inlineAd'/>
-  </article>
-
-  <!-- Show ad outside post container (between posts) for feed pages. -->
-  <b:include cond='data:view.isMultipleItems and data:post.includeAd' data='post' name='inlineAd'/>
-</b:includable>
-        <b:includable id='postCommentsLink'>
-  <b:if cond='data:view.isMultipleItems'>
-    <span class='byline post-comment-link container'>
-      <b:include cond='data:post.commentSource != 1' name='commentsLink'/>
-    </span>
-  </b:if>
-</b:includable>
-        <b:includable id='postFooter' var='post'>
-  <div class='post-footer'>
-    <b:include name='footerBylines'/>
-    <b:include data='post' name='postFooterAuthorProfile'/>
-  </div>
-</b:includable>
-        <b:includable id='postFooterAuthorProfile' var='post'>
-  <b:if cond='data:post.author.aboutMe and data:view.isPost'>
-    <div class='author-profile'>
-      <b:if cond='data:post.author.authorPhoto.url'>
-        <img class='author-image' expr:src='data:post.author.authorPhoto.url' width='50px'/>
-        <div class='author-about'>
-          <b:include data='post' name='aboutPostAuthor'/>
+        <div class='hr-prayer-item'>
+          <span class='hr-prayer-name'>Asrii</span>
+          <span class='hr-prayer-time'>03:37 PM</span>
         </div>
-      <b:else/>
-        <b:include data='post' name='aboutPostAuthor'/>
-      </b:if>
+        <div class='hr-prayer-item'>
+          <span class='hr-prayer-name'>Maghrib</span>
+          <span class='hr-prayer-time'>06:06 PM</span>
+        </div>
+        <div class='hr-prayer-item'>
+          <span class='hr-prayer-name'>Ishaa</span>
+          <span class='hr-prayer-time'>07:21 PM</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- HALAAL MEDIA NEWS CARD -->
+    <main aria-label='Oduu Halaal Media' class='hr-news-box' id='main'>
+      <div class='hr-news-top-meta'>
+        <span class='hr-brand-pill'>HALAAL MEDIA</span>
+        <div class='hr-world-live'>
+          <span>WORLD NEWS</span>
+          <span class='hr-live-badge'>&#8226; LIVE</span>
+        </div>
+      </div>
+
+      <div class='hr-hero-card'>
+        <img alt='Hatattamaa Global News' id='hrHeroImg' src='https://blogger.googleusercontent.com/img/b/U2hvZWJveA/AVvXsEgfMvYAhAbdHksiBA24JKmb2Tav6K0GviwztID3Cq4VpV96HaJfy0viIu8z1SSw_G9n5FQHZWSRao61M3e58ImahqBtr7LiOUS6m_w59IvDYwjmMcbq3fKW4JSbacqkbxTo8B90dWp0Cese92xfLMPe_tg11g/w1200/'/>
+        <span class='hr-hero-tag'>HATATTAMAA | GLOBAL NEWS</span>
+      </div>
+
+      <div class='hr-latest-kicker'>LATEST NEWS &#8226; ODUU HAARAA</div>
+      <h1 class='hr-headline' id='hrLeadHeadline'>
+        <a href='#hrPostsSection' id='hrLeadLink'>Xiyyaarri waraanaa Ameerikaa ammayyaa tahee fi doolaara miliyoona 100 ol baasu Hulaa Hormuz keessatti kufe</a>
+      </h1>
+      <div class='hr-sub-cta' id='hrLeadSub'>Gadi fageenyaan dubbisuuf as cuqaasaa &#8226; 2026-12-05</div>
+
+      <div class='hr-newsroom-footer-row'>
+        <span>HALAAL RADIO FM</span>
+        <span>NEWSROOM</span>
+      </div>
+
+      <a class='hr-hatattamaa-bar' href='#hrPostsSection' id='hrHatattamaaBar'>
+        <span class='hr-hatattamaa-pill'>HATATTAMAA</span>
+        <span class='hr-hatattamaa-text' id='hrHatattamaaText'>HATATTAMAA: Xiyyaarri waraanaa Ameerikaa...</span>
+      </a>
+
+      <div class='hr-more-posts' id='hrPostsSection'>
+        <b:section class='main' id='page_body' name='Barruulee' showaddelement='false'>
+          <b:widget id='Blog1' locked='true' title='Blog Posts' type='Blog' version='2' visible='true'>
+            <b:includable id='main' var='this'>
+              <div class='blog-posts hfeed'>
+                <b:loop values='data:posts' var='post'>
+                  <article class='hr-post-row'>
+                    <b:if cond='data:post.featuredImage'>
+                      <a expr:href='data:post.url'>
+                        <img expr:alt='data:post.title' expr:src='data:post.featuredImage'/>
+                      </a>
+                    </b:if>
+                    <div>
+                      <h2 class='hr-post-row-title'><a expr:href='data:post.url'><data:post.title/></a></h2>
+                      <div class='hr-post-row-meta'><data:post.date/></div>
+                    </div>
+                  </article>
+                </b:loop>
+              </div>
+              <div class='blog-pager' id='blog-pager'>
+                <b:if cond='data:newerPageUrl'><a expr:href='data:newerPageUrl'>&#8592; Haaraa</a></b:if>
+                <b:if cond='data:olderPageUrl'><a expr:href='data:olderPageUrl'>Duraa &#8594;</a></b:if>
+              </div>
+            </b:includable>
+          </b:widget>
+        </b:section>
+      </div>
+    </main>
+
+    <!-- FOOTER BRANDING -->
+    <div class='hr-footer-note'>
+      <div class='hr-footer-brand'>Halaal Radio FM</div>
+      <div class='hr-footer-sub'>Osooo hin dhaabatin tamsaasa irra jira</div>
     </div>
-  </b:if>
-</b:includable>
-        <b:includable id='postHeader' var='post'>
-  <b:include name='headerByline'/>
-</b:includable>
-        <b:includable id='postJumpLink' var='post'>
-  <div class='jump-link flat-button'>
-    <a expr:href='data:post.url fragment &quot;more&quot;' expr:title='data:post.title'>
-      <b:eval expr='data:blog.jumpLinkMessage'/>
-    </a>
   </div>
-</b:includable>
-        <b:includable id='postLabels'>
-  <span class='byline post-labels'>
-    <span class='byline-label'><data:byline.label/></span>
-    <b:loop index='i' values='data:post.labels' var='label'>
-      <a expr:href='data:label.url' rel='tag'>
-        <data:label.name/>
-      </a>
-    </b:loop>
-  </span>
-</b:includable>
-        <b:includable id='postLocation'>
-  <span class='byline post-location'>
-    <data:byline.label/>
-    <a expr:href='data:post.location.mapsUrl' target='_blank'><data:post.location.name/></a>
-  </span>
-</b:includable>
-        <b:includable id='postMeta' var='post'>
-  <b:include data='post' name='postMetadataJSON'/>
-</b:includable>
-        <b:includable id='postMetadataJSONImage'>
-  &quot;image&quot;: {
-    &quot;@type&quot;: &quot;ImageObject&quot;,
-    <b:if cond='data:post.featuredImage.isResizable'>
-    &quot;url&quot;: &quot;<b:eval expr='resizeImage(data:post.featuredImage, 1200, &quot;1200:630&quot;)'/>&quot;,
-    &quot;height&quot;: 630,
-    &quot;width&quot;: 1200
-    <b:else/>
-    &quot;url&quot;: &quot;https://blogger.googleusercontent.com/img/b/U2hvZWJveA/AVvXsEgfMvYAhAbdHksiBA24JKmb2Tav6K0GviwztID3Cq4VpV96HaJfy0viIu8z1SSw_G9n5FQHZWSRao61M3e58ImahqBtr7LiOUS6m_w59IvDYwjmMcbq3fKW4JSbacqkbxTo8B90dWp0Cese92xfLMPe_tg11g/w1200/&quot;,
-    &quot;height&quot;: 348,
-    &quot;width&quot;: 1200
-    </b:if>
-  },
-</b:includable>
-        <b:includable id='postMetadataJSONPublisher'>
- &quot;publisher&quot;: {
-    &quot;@type&quot;: &quot;Organization&quot;,
-    &quot;name&quot;: &quot;Blogger&quot;,
-    &quot;logo&quot;: {
-      &quot;@type&quot;: &quot;ImageObject&quot;,
-      &quot;url&quot;: &quot;https://blogger.googleusercontent.com/img/b/U2hvZWJveA/AVvXsEgfMvYAhAbdHksiBA24JKmb2Tav6K0GviwztID3Cq4VpV96HaJfy0viIu8z1SSw_G9n5FQHZWSRao61M3e58ImahqBtr7LiOUS6m_w59IvDYwjmMcbq3fKW4JSbacqkbxTo8B90dWp0Cese92xfLMPe_tg11g/h60/&quot;,
-      &quot;width&quot;: 206,
-      &quot;height&quot;: 60
-    }
-  },
-</b:includable>
-        <b:includable id='postPagination'>
-  <div class='blog-pager container' id='blog-pager'>
-    <b:include cond='data:newerPageUrl' name='previousPageLink'/>
-    <b:include cond='data:olderPageUrl' name='nextPageLink'/>
-    <b:include cond='data:view.url != data:blog.homepageUrl' name='homePageLink'/>
-  </div>
-</b:includable>
-        <b:includable id='postReactions'>
-  <!-- Reaction feature no longer available. The includable is retained for backwards-compatibility. -->
-</b:includable>
-        <b:includable id='postShareButtons'>
-  <div class='byline post-share-buttons goog-inline-block'>
-    <b:with value='data:sharingId ?: ((data:widget.instanceId ?: &quot;sharing&quot;) + &quot;-&quot; + (data:regionName ?: &quot;byline&quot;) + &quot;-&quot; + data:post.id)' var='sharingId'>
-      <!-- Note: 'sharingButtons' includable is from the default Sharing widget markup. -->
-      <b:include data='{                                                sharingId: data:sharingId,                                                originalUrl: data:post.url,                                                platforms: data:this.sharing.platforms,                                                shareUrl: data:post.shareUrl,                                                shareTitle: data:post.title,                                              }' name='sharingButtons'/>
-    </b:with>
-  </div>
-</b:includable>
-        <b:includable id='postTimestamp'>
-  <span class='byline post-timestamp'>
-    <data:byline.label/>
-    <b:if cond='data:post.url'>
-      <meta expr:content='data:post.url.canonical'/>
-      <a class='timestamp-link' expr:href='data:post.url' rel='bookmark' title='permanent link'>
-        <time class='published' expr:datetime='data:post.date.iso8601' expr:title='data:post.date.iso8601'>
-          <data:post.date/>
-        </time>
-      </a>
-    </b:if>
-  </span>
-</b:includable>
-        <b:includable id='postTitle' var='post'>
-  <a expr:name='data:post.id'/>
-  <b:if cond='data:post.title != &quot;&quot;'>
-    <h3 class='post-title entry-title'>
-      <b:if cond='data:post.link or (data:post.url and data:view.url != data:post.url)'>
-        <a expr:href='data:post.link ?: data:post.url'><data:post.title/></a>
-      <b:else/>
-        <data:post.title/>
-      </b:if>
-    </h3>
-  </b:if>
-</b:includable>
-        <b:includable id='previousPageLink'>
-  <a class='blog-pager-newer-link' expr:href='data:newerPageUrl' expr:id='data:widget.instanceId + &quot;_blog-pager-newer-link&quot;' expr:title='data:messages.newerPosts'>
-    <data:messages.newerPosts/>
-  </a>
-</b:includable>
-        <b:includable id='sharingButton'>
-  <span expr:aria-label='data:platform.shareMessage' expr:class='&quot;sharing-platform-button sharing-element-&quot; + data:platform.key' expr:data-href='data:shareUrl + &quot;&amp;target=&quot; + data:platform.target' expr:data-url='data:originalUrl' expr:title='data:platform.shareMessage' role='menuitem' tabindex='-1'>
-    <b:include name='sharingPlatformIcon'/>
-    <span class='platform-sharing-text'><data:platform.name/></span>
-  </span>
-</b:includable>
-        <b:includable id='sharingButtonContent'>
-  <div class='flat-icon-button ripple'>
-    <b:include name='shareIcon'/>
-  </div>
-</b:includable>
-        <b:includable id='sharingButtons'>
-  <div class='sharing' expr:aria-owns='&quot;sharing-popup-&quot; + data:sharingId' expr:data-title='data:shareTitle'>
-    <button class='sharing-button touch-icon-button' expr:aria-controls='&quot;sharing-popup-&quot; + data:sharingId' expr:aria-label='data:messages.share.escaped' expr:id='&quot;sharing-button-&quot; + data:sharingId' role='button'>
-      <b:include name='sharingButtonContent'/>
+
+  <!-- BOTTOM FIXED DOCK -->
+  <nav aria-label='Baafata Gadii' class='hr-bottom-dock'>
+    <button aria-label='Fuula Jalqabaa' class='hr-dock-btn active' id='hrDockHome' type='button'>
+      <span class='hr-home-icon'>&#8962;</span>
     </button>
-    <b:include name='sharingButtonsMenu'/>
-  </div>
-</b:includable>
-        <b:includable id='sharingButtonsMenu'>
-  <div class='share-buttons-container'>
-    <ul aria-hidden='true' class='share-buttons hidden' expr:aria-label='data:messages.share.escaped' expr:id='&quot;sharing-popup-&quot; + data:sharingId' role='menu'>
-      <b:loop values='(data:platforms ?: data:blog.sharing.platforms) filter (p =&gt; p.key not in {&quot;blogThis&quot;})' var='platform'>
-        <li>
-          <b:include name='sharingButton'/>
-        </li>
-      </b:loop>
-      <li aria-hidden='true' class='hidden'>
-        <b:include name='otherSharingButton'/>
-      </li>
-    </ul>
-  </div>
-</b:includable>
-        <b:includable id='sharingPlatformIcon'>
-  <b:include data='{ iconClass: (&quot;touch-icon sharing-&quot; + data:platform.key) }' expr:name='data:platform.key + &quot;Icon&quot;'/>
-</b:includable>
-        <b:includable id='threadedCommentForm' var='post'>
-  <div class='comment-form'>
-    <a name='comment-form'/>
-    <h4 id='comment-post-message'><data:messages.postAComment/></h4>
-    <b:if cond='data:this.messages.blogComment != &quot;&quot;'>
-      <p><data:this.messages.blogComment/></p>
-    </b:if>
-    <b:include data='post' name='commentFormIframeSrc'/>
-    <iframe allowtransparency='allowtransparency' class='blogger-iframe-colorize blogger-comment-from-post' expr:height='data:cmtIframeInitialHeight ?: &quot;90px&quot;' frameborder='0' id='comment-editor' name='comment-editor' src='' width='100%'/>
-    <data:post.cmtfpIframe/>
-    <script type='text/javascript'>
-      BLOG_CMT_createIframe(&#39;<data:post.appRpcRelayPath/>&#39;);
-    </script>
-  </div>
-</b:includable>
-        <b:includable id='threadedCommentJs' var='post'>
-  <script async='async' expr:src='data:post.commentSrc' type='text/javascript'/>
-  <b:template-script inline='true' name='threaded_comments'/>
-  <script type='text/javascript'>
-    blogger.widgets.blog.initThreadedComments(
-        <data:post.commentJso/>,
-        <data:post.commentMsgs/>,
-        <data:post.commentConfig/>);
-  </script>
-</b:includable>
-        <b:includable id='threadedComments' var='post'>
-  <section class='comments threaded' expr:data-embed='data:post.embedCommentForm' expr:data-num-comments='data:post.numberOfComments' id='comments'>
-    <a name='comments'/>
-
-    <b:include name='commentsTitle'/>
-
-    <div class='comments-content'>
-      <b:if cond='data:post.embedCommentForm'>
-        <b:include data='post' name='threadedCommentJs'/>
-      </b:if>
-      <div id='comment-holder'>
-         <data:post.commentHtml/>
-      </div>
-    </div>
-
-    <p class='comment-footer'>
-      <b:if cond='data:post.allowNewComments'>
-        <b:include data='post' name='threadedCommentForm'/>
-      <b:else/>
-        <data:post.noNewCommentsText/>
-      </b:if>
-      <b:if cond='data:post.showManageComments'>
-        <b:include data='post' name='manageComments'/>
-      </b:if>
-    </p>
-
-    <b:if cond='data:showCmtPopup'>
-      <div id='comment-popup'>
-        <iframe allowtransparency='allowtransparency' frameborder='0' id='comment-actions' name='comment-actions' scrolling='no'>
-        </iframe>
-      </div>
-    </b:if>
-  </section>
-</b:includable>
-        <b:includable id='tooltipCss'>
-  <style>
-    .post-body a.b-tooltip-container {
-      position: relative;
-      display: inline-block;
-    }
-
-    .post-body a.b-tooltip-container .b-tooltip {
-      display: block !important;
-      position: absolute;
-      top: 100%;
-      left: 50%;
-      transform: translate(-20%, 1px);
-      visibility: hidden;
-      opacity: 0;
-      z-index: 1;
-      transition: opacity 0.2s ease-in-out;
-    }
-
-    .post-body a.b-tooltip-container .b-tooltip iframe {
-      width: 200px;
-      height: 198px;
-      max-width: none;
-      border: none;
-      border-radius: 20px;
-      box-shadow: 1px 1px 3px 1px rgba(0, 0, 0, 0.2);
-    }
-
-    @media (hover: hover) {
-      .post-body a.b-tooltip-container:hover .b-tooltip {
-        visibility: visible;
-        opacity: 1;
-      }
-    }
-  </style>
-</b:includable>
-      </b:widget>
-    </b:section>
-  </main>
-  <aside class='sidebar-container' role='complementary'>
-  <b:section id='sidebar' name='Sidebar' preferred='yes'>
-    <b:widget id='PopularPosts1' locked='false' title='Oduu Baay’ee Dubbifaman' type='PopularPosts' version='2' visible='true'>
-      <b:widget-settings>
-        <b:widget-setting name='numItemsToShow'>10</b:widget-setting>
-        <b:widget-setting name='showThumbnails'>true</b:widget-setting>
-        <b:widget-setting name='showSnippets'>false</b:widget-setting>
-        <b:widget-setting name='timeRange'>ALL_TIME</b:widget-setting>
-      </b:widget-settings>
-      <b:includable id='main'><div class='widget-content'><h3>🔥 Oduu Baay&#8217;ee Dubbifaman</h3><ol class='popular-news-list'><b:loop values='data:posts' var='post'><li><a expr:href='data:post.href'><data:post.title/></a></li></b:loop></ol><p class='tool-note'>Sadarkaan kun daawwannaa Blogger irratti hundaa&#8217;a.</p></div></b:includable>
-      <b:includable id='blogThisShare'>
-  <b:with value='&quot;window.open(this.href, \&quot;_blank\&quot;, \&quot;height=270,width=475\&quot;); return false;&quot;' var='onclick'>
-    <b:include name='platformShare'/>
-  </b:with>
-</b:includable>
-      <b:includable id='bylineByName' var='byline'>
-  <b:switch var='data:byline.name'>
-  <b:case value='share'/>
-    <b:include cond='data:post.shareUrl' name='postShareButtons'/>
-  <b:case value='comments'/>
-    <b:include cond='data:post.allowComments' name='postCommentsLink'/>
-  <b:case value='location'/>
-    <b:include cond='data:post.location' name='postLocation'/>
-  <b:case value='timestamp'/>
-    <b:include cond='not data:view.isPage' name='postTimestamp'/>
-  <b:case value='author'/>
-    <b:include name='postAuthor'/>
-  <b:case value='labels'/>
-    <b:include cond='data:post.labels' name='postLabels'/>
-  <b:case value='icons'/>
-    <b:include cond='data:post.emailPostUrl' name='emailPostIcon'/>
-  </b:switch>
-</b:includable>
-      <b:includable id='bylineRegion' var='regionItems'>
-  <b:loop values='data:regionItems' var='byline'>
-    <b:include data='byline' name='bylineByName'/>
-  </b:loop>
-</b:includable>
-      <b:includable id='commentsLink'>
-  <a class='comment-link' expr:href='data:post.commentsUrl' expr:onclick='data:post.commentsUrlOnclick'>
-    <b:if cond='data:post.numberOfComments &gt; 0'>
-      <b:message name='messages.numberOfComments'>
-        <b:param expr:value='data:post.numberOfComments' name='numComments'/>
-      </b:message>
-    <b:else/>
-      <data:messages.postAComment/>
-    </b:if>
-  </a>
-</b:includable>
-      <b:includable id='commentsLinkIframe'>
-  <!-- G+ comments, no longer available. The includable is retained for backwards-compatibility. -->
-</b:includable>
-      <b:includable id='emailPostIcon'>
-  <span class='byline post-icons'>
-    <!-- email post links -->
-    <span class='item-action'>
-      <a expr:href='data:post.emailPostUrl' expr:title='data:messages.emailPost'>
-        <b:include data='{ iconClass: &quot;touch-icon sharing-icon&quot; }' name='emailIcon'/>
-      </a>
-    </span>
-  </span>
-</b:includable>
-      <b:includable id='facebookShare'>
-  <b:with value='&quot;window.open(this.href, \&quot;_blank\&quot;, \&quot;height=430,width=640\&quot;); return false;&quot;' var='onclick'>
-    <b:include name='platformShare'/>
-  </b:with>
-</b:includable>
-      <b:includable id='footerBylines'>
-  <b:if cond='data:widgets.Blog.first.footerBylines'>
-    <b:loop index='i' values='data:widgets.Blog.first.footerBylines' var='region'>
-      <b:if cond='not data:region.items.empty'>
-        <div expr:class='&quot;post-footer-line post-footer-line-&quot; + (data:i + 1)'>
-          <b:with value='&quot;footer-&quot; + (data:i + 1)' var='regionName'>
-            <b:include data='region.items' name='bylineRegion'/>
-          </b:with>
-        </div>
-      </b:if>
-    </b:loop>
-  </b:if>
-</b:includable>
-      <b:includable id='googlePlusShare'>
-</b:includable>
-      <b:includable id='headerByline'>
-  <b:if cond='data:widgets.Blog.first.headerByline'>
-    <div class='post-header'>
-      <div class='post-header-line-1'>
-        <b:with value='&quot;header-1&quot;' var='regionName'>
-          <b:include data='data:widgets.Blog.first.headerByline.items' name='bylineRegion'/>
-        </b:with>
-      </div>
-    </div>
-  </b:if>
-</b:includable>
-      <b:includable id='linkShare'>
-  <b:with value='&quot;window.prompt(\&quot;Copy to clipboard: Ctrl+C, Enter\&quot;, \&quot;&quot; + data:originalUrl + &quot;\&quot;); return false;&quot;' var='onclick'>
-    <b:include name='platformShare'/>
-  </b:with>
-</b:includable>
-      <b:includable id='otherSharingButton'>
-  <span class='sharing-platform-button sharing-element-other' expr:aria-label='data:messages.shareToOtherApps.escaped' expr:data-url='data:originalUrl' expr:title='data:messages.shareToOtherApps.escaped' role='menuitem' tabindex='-1'>
-    <b:with value='{key: &quot;sharingOther&quot;}' var='platform'>
-      <b:include name='sharingPlatformIcon'/>
-    </b:with>
-    <span class='platform-sharing-text'><data:messages.shareOtherApps.escaped/></span>
-  </span>
-</b:includable>
-      <b:includable id='platformShare'>
-  <a expr:class='&quot;goog-inline-block sharing-&quot; + data:platform.key' expr:data-url='data:originalUrl' expr:href='data:shareUrl + &quot;&amp;target=&quot; + data:platform.target' expr:onclick='data:onclick ? data:onclick : &quot;&quot;' expr:title='data:platform.shareMessage' target='_blank'>
-    <span class='share-button-link-text'>
-      <data:platform.shareMessage/>
-    </span>
-  </a>
-</b:includable>
-      <b:includable id='postAuthor'>
-  <span class='byline post-author vcard'>
-    <span class='post-author-label'>
-      <data:byline.label/>
-    </span>
-    <span class='fn'>
-      <b:if cond='data:post.author.profileUrl'>
-        <meta expr:content='data:post.author.profileUrl'/>
-        <a class='g-profile' expr:href='data:post.author.profileUrl' rel='author' title='author profile'>
-          <span><data:post.author.name/></span>
-        </a>
-      <b:else/>
-        <span><data:post.author.name/></span>
-      </b:if>
-    </span>
-  </span>
-</b:includable>
-      <b:includable id='postCommentsLink'>
-  <span class='byline post-comment-link container'>
-    <b:include cond='data:post.commentSource != 1' name='commentsLink'/>
-  </span>
-</b:includable>
-      <b:includable id='postJumpLink' var='post'>
-  <div class='jump-link flat-button'>
-    <a expr:href='data:post.url fragment &quot;more&quot;' expr:title='data:post.title'>
-      <b:eval expr='data:blog.jumpLinkMessage'/>
-    </a>
-  </div>
-</b:includable>
-      <b:includable id='postLabels'>
-  <span class='byline post-labels'>
-    <span class='byline-label'><data:byline.label/></span>
-    <b:loop index='i' values='data:post.labels' var='label'>
-      <a expr:href='data:label.url' rel='tag'>
-        <data:label.name/>
-      </a>
-    </b:loop>
-  </span>
-</b:includable>
-      <b:includable id='postLocation'>
-  <span class='byline post-location'>
-    <data:byline.label/>
-    <a expr:href='data:post.location.mapsUrl' target='_blank'><data:post.location.name/></a>
-  </span>
-</b:includable>
-      <b:includable id='postReactions'>
-  <!-- Reaction feature no longer available. The includable is retained for backwards-compatibility. -->
-</b:includable>
-      <b:includable id='postShareButtons'>
-  <div class='byline post-share-buttons goog-inline-block'>
-    <b:with value='data:sharingId ?: ((data:widget.instanceId ?: &quot;sharing&quot;) + &quot;-&quot; + (data:regionName ?: &quot;byline&quot;) + &quot;-&quot; + data:post.id)' var='sharingId'>
-      <!-- Note: 'sharingButtons' includable is from the default Sharing widget markup. -->
-      <b:include data='{                                                sharingId: data:sharingId,                                                originalUrl: data:post.url,                                                platforms: data:this.sharing.platforms,                                                shareUrl: data:post.shareUrl,                                                shareTitle: data:post.title,                                              }' name='sharingButtons'/>
-    </b:with>
-  </div>
-</b:includable>
-      <b:includable id='postTimestamp'>
-  <span class='byline post-timestamp'>
-    <data:byline.label/>
-    <b:if cond='data:post.url'>
-      <meta expr:content='data:post.url.canonical'/>
-      <a class='timestamp-link' expr:href='data:post.url' rel='bookmark' title='permanent link'>
-        <time class='published' expr:datetime='data:post.date.iso8601' expr:title='data:post.date.iso8601'>
-          <data:post.date/>
-        </time>
-      </a>
-    </b:if>
-  </span>
-</b:includable>
-      <b:includable id='sharingButton'>
-  <span expr:aria-label='data:platform.shareMessage' expr:class='&quot;sharing-platform-button sharing-element-&quot; + data:platform.key' expr:data-href='data:shareUrl + &quot;&amp;target=&quot; + data:platform.target' expr:data-url='data:originalUrl' expr:title='data:platform.shareMessage' role='menuitem' tabindex='-1'>
-    <b:include name='sharingPlatformIcon'/>
-    <span class='platform-sharing-text'><data:platform.name/></span>
-  </span>
-</b:includable>
-      <b:includable id='sharingButtonContent'>
-  <div class='flat-icon-button ripple'>
-    <b:include name='shareIcon'/>
-  </div>
-</b:includable>
-      <b:includable id='sharingButtons'>
-  <div class='sharing' expr:aria-owns='&quot;sharing-popup-&quot; + data:sharingId' expr:data-title='data:shareTitle'>
-    <button class='sharing-button touch-icon-button' expr:aria-controls='&quot;sharing-popup-&quot; + data:sharingId' expr:aria-label='data:messages.share.escaped' expr:id='&quot;sharing-button-&quot; + data:sharingId' role='button'>
-      <b:include name='sharingButtonContent'/>
+    <button aria-label='Sagantaa fi Fuula' class='hr-dock-btn' id='hrDockProfile' type='button'>
+      <span class='hr-dock-avatar'>&#9770;</span>
     </button>
-    <b:include name='sharingButtonsMenu'/>
-  </div>
-</b:includable>
-      <b:includable id='sharingButtonsMenu'>
-  <div class='share-buttons-container'>
-    <ul aria-hidden='true' class='share-buttons hidden' expr:aria-label='data:messages.share.escaped' expr:id='&quot;sharing-popup-&quot; + data:sharingId' role='menu'>
-      <b:loop values='(data:platforms ?: data:blog.sharing.platforms) filter (p =&gt; p.key not in {&quot;blogThis&quot;})' var='platform'>
-        <li>
-          <b:include name='sharingButton'/>
-        </li>
-      </b:loop>
-      <li aria-hidden='true' class='hidden'>
-        <b:include name='otherSharingButton'/>
-      </li>
-    </ul>
-  </div>
-</b:includable>
-      <b:includable id='sharingPlatformIcon'>
-  <b:include data='{ iconClass: (&quot;touch-icon sharing-&quot; + data:platform.key) }' expr:name='data:platform.key + &quot;Icon&quot;'/>
-</b:includable>
-      <b:includable id='snippetedPostByline'>
-  <b:with value='(data:widgets first (w =&gt; w.type == &quot;Blog&quot;)).allBylineItems' var='blogBylines'>
-    <div class='item-byline'>
-      <b:with value='data:blogBylines first (i =&gt; i.name == &quot;author&quot;)' var='byline'>
-        <b:include cond='data:byline and data:this.postDisplay.showAuthor' data='post' name='postAuthor'/>
-      </b:with>
-      <b:with value='data:blogBylines first (i =&gt; i.name == &quot;timestamp&quot;)' var='byline'>
-        <b:include cond='data:byline and data:this.postDisplay.showDate' data='post' name='postTimestamp'/>
-      </b:with>
-    </div>
-  </b:with>
-</b:includable>
-      <b:includable id='snippetedPostContent'>
-  <div class='post-content'>
-    <b:include cond='data:this.postDisplay.showTitle' name='snippetedPostTitle'/>
-    <b:include cond='data:this.postDisplay.showDate or data:this.postDisplay.showAuthor' name='snippetedPostByline'/>
-    <b:include cond='data:this.postDisplay.showSnippet' data='post' name='postSnippet'/>
-    <b:include cond='data:this.postDisplay.showFeaturedImage and data:post.featuredImage' name='snippetedPostThumbnail'/>
-  </div>
-</b:includable>
-      <b:includable id='snippetedPostThumbnail'>
-  <div class='item-thumbnail'>
-    <a expr:href='data:post.url'>
-      <b:include data='{                         image: data:post.featuredImage,                         imageSizes: [72, 144],                         imageRatio: &quot;1:1&quot;,                         sourceSizes: &quot;72px&quot;                        }' name='responsiveImage'/>
-    </a>
-  </div>
-</b:includable>
-      <b:includable id='snippetedPostTitle'>
-  <b:if cond='data:post.title != &quot;&quot;'>
-    <h3 class='post-title'><a expr:href='data:post.url'><data:post.title/></a></h3>
-  </b:if>
-</b:includable>
-      <b:includable id='snippetedPosts'>
-  <div role='feed'>
-    <!-- Don't render the post that we're currently already looking at. -->
-    <b:loop values='data:posts filter (p =&gt; p.id != data:view.postId)' var='post'>
-      <article class='post' role='article'>
-        <b:include name='snippetedPostContent'/>
-      </article>
-    </b:loop>
-  </div>
-</b:includable>
-    </b:widget>
-    <b:widget id='Profile1' locked='false' title='Waa’ee Keenya' type='Profile' version='2' visible='true'>
-      <b:widget-settings>
-        <b:widget-setting name='showaboutme'>true</b:widget-setting>
-        <b:widget-setting name='showlocation'>true</b:widget-setting>
-      </b:widget-settings>
-      <b:includable id='main' var='this'><div class='widget-content'><h3>Waa&#8217;ee Halaal Radio FM</h3><p>Halaal Radio FM miidiyaa hawaasaa yoo ta&#8217;u, barnoota Islaamaa, odeeffannoo fi sagantaalee Afaan Oromoo dhiyeessuuf qophaa&#8217;e dha.</p></div></b:includable>
-      <b:includable id='authorProfileImage'>
-  <img class='profile-img' expr:alt='data:messages.myPhoto' expr:height='data:authorPhoto.height' expr:src='data:authorPhoto.image' expr:width='data:authorPhoto.width'/>
-</b:includable>
-      <b:includable id='content'>
-  <b:if cond='data:team'>
-    <div class='widget-content team'>
-      <b:include name='teamProfile'/>
-    </div>
-  <b:else/>
-    <div class='widget-content individual'>
-      <b:include name='userProfile'/>
-    </div>
-  </b:if>
-</b:includable>
-      <b:includable id='defaultProfileImage'>
-  <div class='default-avatar'/>
-</b:includable>
-      <b:includable id='profileImage'>
-  <b:if cond='data:authorPhoto.image'>
-    <b:include name='authorProfileImage'/>
-  <b:else/>
-    <b:include name='defaultProfileImage'/>
-  </b:if>
-</b:includable>
-      <b:includable id='teamProfile'>
-  <ul>
-    <b:loop values='data:authors' var='author'>
-      <li>
-        <div class='team-member'>
-          <b:include data='author' name='teamProfileLink'/>
-        </div>
-      </li>
-    </b:loop>
-  </ul>
-</b:includable>
-      <b:includable id='teamProfileLink'>
-  <a class='profile-link g-profile' expr:href='data:userUrl' rel='nofollow'>
-    <b:include name='profileImage'/>
-    <span class='profile-name'><data:display-name/></span>
-  </a>
-</b:includable>
-      <b:includable id='userLocation'>
-  <dd class='profile-data location'><data:location/></dd>
-</b:includable>
-      <b:includable id='userProfile'>
-  <b:include name='userProfileImage'/>
-  <b:include name='userProfileInfo'/>
-</b:includable>
-      <b:includable id='userProfileData'>
-  <dt class='profile-data'>
-    <a class='profile-link g-profile' expr:href='data:userUrl' rel='author nofollow'>
-      <data:displayname/>
-    </a>
-  </dt>
-</b:includable>
-      <b:includable id='userProfileImage'>
-  <a expr:href='data:userUrl' rel='nofollow'>
-    <b:include name='profileImage'/>
-  </a>
-</b:includable>
-      <b:includable id='userProfileInfo'>
-  <div class='profile-info'>
-    <dl class='profile-datablock'>
-      <b:class cond='data:showlocation and data:location != &quot;&quot;' name='has-location'/>
-
-      <b:include name='userProfileData'/>
-      <b:include cond='data:showlocation and data:location != &quot;&quot;' name='userLocation'/>
-      <b:include cond='data:aboutme != &quot;&quot;' name='userProfileText'/>
-    </dl>
-    <b:include name='viewProfileLink'/>
-  </div>
-</b:includable>
-      <b:includable id='userProfileText'>
-  <dd class='profile-textblock'>
-    <data:aboutme/>
-  </dd>
-</b:includable>
-      <b:includable id='viewProfileLink'>
-  <a class='profile-link' expr:href='data:userUrl' rel='author nofollow'>
-    <data:messages.viewMyCompleteProfile/>
-  </a>
-</b:includable>
-    </b:widget>
-    <b:widget id='Label1' locked='false' title='Ramaddii' type='Label' version='2' visible='true'>
-      <b:widget-settings>
-        <b:widget-setting name='sorting'>ALPHA</b:widget-setting>
-        <b:widget-setting name='display'>LIST</b:widget-setting>
-        <b:widget-setting name='selectedLabelsList'/>
-        <b:widget-setting name='showType'>ALL</b:widget-setting>
-        <b:widget-setting name='showFreqNumbers'>true</b:widget-setting>
-      </b:widget-settings>
-      <b:includable id='main'><div class='widget-content'><h3>Ramaddiiwwan</h3><ul><li><a href='/search/label/Oduu'>Oduu</a></li><li><a href='/search/label/Sagantaalee'>Sagantaalee</a></li><li><a href='/search/label/Barnoota'>Barnoota</a></li><li><a href='/search/label/Islaamaa'>Barnoota Islaamaa</a></li></ul></div></b:includable>
-      <b:includable id='cloud'>
-  <b:loop values='data:labels' var='label'>
-    <span class='label-size'>
-      <b:class expr:name='&quot;label-size-&quot; + data:label.cssSize'/>
-      <a class='label-name' expr:href='data:label.url'>
-        <data:label.name/>
-        <b:if cond='data:this.showFreqNumbers'>
-          <span class='label-count'><data:label.count/></span>
-        </b:if>
-      </a>
-    </span>
-  </b:loop>
-</b:includable>
-      <b:includable id='content'>
-  <div class='widget-content'>
-    <b:class expr:name='data:this.display + &quot;-label-widget-content&quot;'/>
-    <b:include cond='data:this.display == &quot;list&quot;' name='list'/>
-    <b:include cond='data:this.display == &quot;cloud&quot;' name='cloud'/>
-  </div>
-</b:includable>
-      <b:includable id='list'>
-  <ul>
-    <b:loop values='data:labels' var='label'>
-      <li>
-        <a class='label-name' expr:href='data:label.url'>
-          <data:label.name/>
-          <b:if cond='data:this.showFreqNumbers'>
-            <span class='label-count'><data:label.count/></span>
-          </b:if>
-        </a>
-      </li>
-    </b:loop>
-  </ul>
-</b:includable>
-    </b:widget>
-  </b:section>
-</aside>
-  </div>
-  <b:section class='footer' id='footer' name='Footer' showaddelement='false' tag='footer'>
-    <b:widget id='Attribution1' locked='true' title='' type='Attribution' version='2' visible='true'>
-      <b:widget-settings>
-        <b:widget-setting name='copyright'/>
-      </b:widget-settings>
-      <b:includable id='main' var='this'><div class='widget-content'><div class='copyright'>&#169; <span id='copyrightYear'>2026</span> <strong>Miidiyaa Hawaasa muslimaa</strong> &#8212; Mirgi Hunduu Kan Seeraan Eegamedha.<br/>Halaal Radio Fm &#8226; Sagalee Ummataa</div></div></b:includable>
-    </b:widget>
-  </b:section>
-</div></div>
-</div>
+  </nav>
 
 <script type='text/javascript'>
 //<![CDATA[
 (function(){
   'use strict';
-  function byId(id){return document.getElementById(id);}
-  function setText(id,text){var el=byId(id);if(el)el.textContent=text;}
-  function pad(n){return String(n).padStart(2,'0');}
-  function updateCopyrightYear(){setText('copyrightYear',new Date().getFullYear());}
-  updateCopyrightYear();
-  function updateNewsClock(){var now=new Date();var time=byId('halaalClock');var date=byId('halaalDate');if(time)time.textContent=new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Addis_Ababa',hour:'2-digit',minute:'2-digit',hour12:true}).format(now);if(date)date.textContent=new Intl.DateTimeFormat('om-ET',{timeZone:'Africa/Addis_Ababa',weekday:'short',day:'2-digit',month:'short',year:'numeric'}).format(now);}
-  updateNewsClock();window.setInterval(updateNewsClock,1000);
-  function updateRelativeDates(){document.querySelectorAll('.published-relative[data-published]').forEach(function(el){var raw=el.getAttribute('data-published');var date=new Date(raw);if(!raw||isNaN(date.getTime()))return;var mins=Math.max(0,Math.floor((Date.now()-date.getTime())/60000));var label;if(mins<1)label='Ammauma';else if(mins<60)label='Daqiiqaa '+mins+' dura';else if(mins<1440)label='Sa’aatii '+Math.floor(mins/60)+' dura';else if(mins<2880)label='Kaleessa';else label=Math.floor(mins/1440)+' guyyoota dura';el.textContent='🕒 '+label;});}
-  updateRelativeDates();
-  function cleanText(el){var clone=el.cloneNode(true);clone.querySelectorAll('script,style').forEach(function(n){n.remove();});return (clone.innerText||clone.textContent||'').replace(/\s+/g,' ').trim();}
-  // Homepage/list pages: show a thumbnail and a true 45-word text excerpt.
-  // Single-post pages are deliberately left untouched so the complete article remains visible.
-  var postCards=document.querySelectorAll('.post');
-  var isSinglePost=/\/\d{4}\/\d{2}\//.test(window.location.pathname) || /\?m=1.*\/\d{4}\//.test(window.location.href);
-  postCards.forEach(function(post,postIndex){
-    if(!isSinglePost && postIndex===0){
-      post.classList.add('featured-story');
-      var featureTag=document.createElement('span');
-      featureTag.className='featured-label';
-      featureTag.textContent='TAMSAASA KALLATTII';
-      var titleNode=post.querySelector('.post-title');
-      if(titleNode)post.insertBefore(featureTag,titleNode);
+
+  // 1. CLOCK & ADAMA DATE
+  function updateClock(){
+    var now = new Date();
+    var clockEl = document.getElementById('hrClockDigits');
+    var dateEl = document.getElementById('hrDateText');
+    if(clockEl){
+      clockEl.textContent = new Intl.DateTimeFormat('en-US',{
+        timeZone:'Africa/Addis_Ababa',
+        hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true
+      }).format(now);
     }
-    var el=post.querySelector('.reading-time');
-    var body=post.querySelector('.post-body');
-    var title=post.querySelector('.post-title a');
-    if(!body)return;
-    var fullText=cleanText(body);
-    var allWords=fullText.split(/\s+/).filter(Boolean);
-    if(el){
-      var mins=Math.max(1,Math.ceil(allWords.length/200));
-      el.textContent='⏱️ Dubbisuuf tilmaamaan daqiiqaa '+mins+' fudhata';
+    if(dateEl){
+      dateEl.textContent = new Intl.DateTimeFormat('om-ET',{
+        timeZone:'Africa/Addis_Ababa',
+        weekday:'short',day:'2-digit',month:'short',year:'numeric'
+      }).format(now);
     }
-    if(!title||isSinglePost)return;
-    var img=body.querySelector('img');
-    if(img){
-      img.classList.add('post-thumb');
-      if(post.classList.contains('featured-story')){
-        img.setAttribute('fetchpriority','high');
-      }else{
-        img.setAttribute('loading','lazy');
+    updateSalaahCountdown(now);
+  }
+
+  // 2. NEXT SALAAH COUNTDOWN (Adama daily times)
+  var prayers = [
+    {name:'Subhii', h:5, m:13, label:'05:13 AM'},
+    {name:'Zuhrii', h:12, m:18, label:'12:18 PM'},
+    {name:'Asrii',  h:15, m:37, label:'03:37 PM'},
+    {name:'Maghrib',h:18, m:6,  label:'06:06 PM'},
+    {name:'Ishaa',  h:19, m:21, label:'07:21 PM'}
+  ];
+
+  function updateSalaahCountdown(now){
+    var nextEl = document.getElementById('hrNextSalaahText');
+    var cdEl = document.getElementById('hrSalaahCountdown');
+    if(!nextEl || !cdEl) return;
+
+    // Get current time in Africa/Addis_Ababa
+    var parts = new Intl.DateTimeFormat('en-GB',{
+      timeZone:'Africa/Addis_Ababa',
+      hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false
+    }).formatToParts(now);
+
+    var curH = 0, curM = 0, curS = 0;
+    parts.forEach(function(p){
+      if(p.type === 'hour') curH = parseInt(p.value,10) || 0;
+      if(p.type === 'minute') curM = parseInt(p.value,10) || 0;
+      if(p.type === 'second') curS = parseInt(p.value,10) || 0;
+    });
+
+    var nowSec = curH * 3600 + curM * 60 + curS;
+    var chosen = prayers[0];
+    var diffSec = 0;
+    var found = false;
+
+    for(var i = 0; i < prayers.length; i++){
+      var targetSec = prayers[i].h * 3600 + prayers[i].m * 60;
+      if(targetSec > nowSec){
+        chosen = prayers[i];
+        diffSec = targetSec - nowSec;
+        found = true;
+        break;
       }
-      img.removeAttribute('width');
-      img.removeAttribute('height');
-      var meta=post.querySelector('.post-meta-info');
-      if(post.classList.contains('featured-story')){
-        var leadTitle=post.querySelector('.post-title');
-        if(leadTitle)post.insertBefore(img,leadTitle);
-        else if(meta)post.insertBefore(img,meta);
-      }else if(meta){post.insertBefore(img,meta);}
     }
-    var excerpt=allWords.slice(0,45).join(' ');
-    if(allWords.length>45)excerpt+='…';
-    body.textContent=excerpt;
-    body.classList.add('post-preview');
-    var link=post.querySelector('.read-full');
-    if(!link){
-      link=document.createElement('a');
-      link.className='read-full';
-      link.href=title.href;
-      link.textContent='Guutuu Dubbisi →';
-      link.setAttribute('aria-label','Barruu guutuu dubbisi: '+title.textContent);
-      body.parentNode.insertBefore(link,body.nextSibling);
+    if(!found){
+      chosen = prayers[0];
+      diffSec = (24 * 3600 - nowSec) + (chosen.h * 3600 + chosen.m * 60);
     }
-  });
-  // BREAKING NEWS: automatically display the latest published blog headlines (up to ten).
-  (function(){
-    var tracks=[byId('breakingTrackTop')].filter(Boolean);
-    if(!tracks.length)return;
 
-    function render(track,items){
-      track.textContent='';
-      var loop=document.createElement('div');loop.className='ticker-loop';
-      var first=document.createElement('div');first.className='ticker-set';
-      var second=document.createElement('div');second.className='ticker-set';
-      second.setAttribute('aria-hidden','true');
+    nextEl.textContent = chosen.name + ' \u2014 ' + chosen.label;
+    var hh = String(Math.floor(diffSec / 3600)).padStart(2,'0');
+    var mm = String(Math.floor((diffSec % 3600) / 60)).padStart(2,'0');
+    var ss = String(diffSec % 60).padStart(2,'0');
+    cdEl.textContent = 'Yeroo hafte: ' + hh + ':' + mm + ':' + ss;
+  }
 
-      if(!items.length){
-        items=[{title:'Oduu haaraan yeroo maxxanfamu asitti ofumaan ni mul’ata.',link:'/'}];
+  updateClock();
+  window.setInterval(updateClock, 1000);
+
+  // 3. RADIO PLAY / PAUSE BUTTON
+  var audio = document.getElementById('hrRadioAudio');
+  var playBtn = document.getElementById('hrPlayBtn');
+  var airStatus = document.getElementById('hrAirStatus');
+  if(audio && playBtn){
+    playBtn.addEventListener('click', function(){
+      if(audio.paused){
+        audio.play().then(function(){
+          playBtn.innerHTML = '&#10074;&#10074;';
+          if(airStatus) airStatus.textContent = 'PLAYING LIVE';
+        }).catch(function(){
+          playBtn.innerHTML = '&#10074;&#10074;';
+        });
+      } else {
+        audio.pause();
+        playBtn.innerHTML = '&#9654;';
+        if(airStatus) airStatus.textContent = 'ON AIR';
       }
+    });
+  }
 
-      items.slice(0,10).forEach(function(item){
-        [first,second].forEach(function(set){
-          var a=document.createElement('a');
-          a.className='ticker-item';
-          a.href=item.link;
-          a.textContent=item.title;
-          set.appendChild(a);
-        });
-      });
+  // 4. DRAWER MENU TOGGLE
+  var menuBtn = document.getElementById('hrMenuBtn');
+  var drawer = document.getElementById('hrDrawer');
+  var backdrop = document.getElementById('hrDrawerBackdrop');
+  function closeDrawer(){
+    if(drawer) drawer.classList.remove('open');
+    if(backdrop) backdrop.classList.remove('open');
+  }
+  if(menuBtn && drawer && backdrop){
+    menuBtn.addEventListener('click', function(){
+      drawer.classList.toggle('open');
+      backdrop.classList.toggle('open');
+    });
+    backdrop.addEventListener('click', closeDrawer);
+  }
 
-      loop.appendChild(first);
-      loop.appendChild(second);
-      track.appendChild(loop);
+  // 5. BOTTOM DOCK ACTIONS
+  var dockHome = document.getElementById('hrDockHome');
+  var dockProfile = document.getElementById('hrDockProfile');
+  if(dockHome){
+    dockHome.addEventListener('click', function(){
+      window.scrollTo({top:0, behavior:'smooth'});
+    });
+  }
+  if(dockProfile){
+    dockProfile.addEventListener('click', function(){
+      if(drawer && backdrop){
+        drawer.classList.toggle('open');
+        backdrop.classList.toggle('open');
+      }
+    });
+  }
 
-      // Smooth, readable movement; longer headline belts move more slowly.
-      var beltWidth=first.scrollWidth;
-      var mobile=window.matchMedia && window.matchMedia('(max-width:680px)').matches;
-      var minSeconds=mobile?52:48;
-      var seconds=Math.max(minSeconds,Math.min(105,beltWidth/42));
-      loop.style.setProperty('--ticker-duration',seconds+'s');
+  // 6. SYNC LATEST BLOGGER POST INTO HERO & HATATTAMAA TICKER IF AVAILABLE
+  window.hrFeedLoaded = function(data){
+    var entries = (data && data.feed && data.feed.entry) ? data.feed.entry : [];
+    if(!entries.length) return;
+    var first = entries[0];
+    var title = (first.title && first.title.$t) ? first.title.$t.trim() : '';
+    var link = '#hrPostsSection';
+    (first.link || []).forEach(function(l){
+      if(l.rel === 'alternate') link = l.href;
+    });
+    var imgUrl = '';
+    if(first.media$thumbnail && first.media$thumbnail.url){
+      imgUrl = first.media$thumbnail.url.replace(/\/s\d+(-c)?\//, '/w1200/');
     }
+    var pubDate = (first.published && first.published.$t) ? first.published.$t.slice(0,10) : '';
 
-    function load(data){
-      var entries=data.feed&&data.feed.entry?data.feed.entry:[];
-      var items=[];
-      entries.forEach(function(e){
-        var title=e.title&&e.title.$t?e.title.$t.trim():'';
-        if(title){
-          var decoder=document.createElement('textarea');
-          decoder.innerHTML=title;
-          title=(decoder.value||decoder.textContent||title).replace(/\\s+/g,' ').trim();
-        }
-        var link='/';
-        (e.link||[]).forEach(function(l){
-          if(l.rel==='alternate')link=l.href;
-        });
-        if(title)items.push({title:title,link:link});
-      });
-      items=items.slice(0,10);
-      tracks.forEach(function(track){render(track,items);});
-    }
+    var leadLink = document.getElementById('hrLeadLink');
+    var leadSub = document.getElementById('hrLeadSub');
+    var hatText = document.getElementById('hrHatattamaaText');
+    var hatBar = document.getElementById('hrHatattamaaBar');
+    var heroImg = document.getElementById('hrHeroImg');
 
-    window.halaalBreakingLoaded=load;
-    var script=document.createElement('script');
-    script.src='/feeds/posts/default?alt=json-in-script&max-results=10&orderby=published&callback=halaalBreakingLoaded';
-    script.onerror=function(){
-      tracks.forEach(function(track){render(track,[]);});
-    };
-    document.body.appendChild(script);
-  })();
-  // Lift the first post into the full-width hero area; place the live player immediately below it.
-  (function(){
-    if(/\/\d{4}\/\d{2}\//.test(window.location.pathname))return;
-    var first=document.querySelector('.blog-posts .post-outer');
-    var slot=byId('featuredSlot');
-    if(first&&slot)slot.appendChild(first);
-    var player=document.querySelector('.radio-slot .radio-panel');
-    var playerSlot=byId('radioSlot');
-    if(player&&playerSlot)playerSlot.appendChild(player);
-    var featured=slot&&slot.querySelector('.featured-story');
-    if(featured){
-      var overlay=document.createElement('div');overlay.className='featured-overlay';
-      ['.post-title','.post-meta-info','.post-body','.read-full'].forEach(function(sel){
-        var node=featured.querySelector(sel);if(node)overlay.appendChild(node);
-      });
-      featured.appendChild(overlay);
+    if(title && leadLink){
+      leadLink.textContent = title;
+      leadLink.href = link;
     }
-  })();
+    if(pubDate && leadSub){
+      leadSub.textContent = 'Gadi fageenyaan dubbisuuf as cuqaasaa \u2022 ' + pubDate;
+    }
+    if(title && hatText){
+      hatText.textContent = 'HATATTAMAA: ' + title;
+    }
+    if(hatBar && link){
+      hatBar.href = link;
+    }
+    if(imgUrl && heroImg){
+      heroImg.src = imgUrl;
+    }
+  };
+
+  var feedScript = document.createElement('script');
+  feedScript.src = '/feeds/posts/default?alt=json-in-script&max-results=5&orderby=published&callback=hrFeedLoaded';
+  document.body.appendChild(feedScript);
 })();
 //]]>
 </script>
