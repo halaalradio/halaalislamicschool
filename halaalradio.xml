@@ -3,7 +3,7 @@
 <html b:css='false' b:defaultwidgetversion='2' b:layoutsVersion='3' b:responsive='true' b:templateVersion='1.3.3' expr:dir='data:blog.languageDirection' expr:lang='data:blog.locale' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
 <head>
   <meta content='width=device-width, initial-scale=1' name='viewport'/>
-  <meta content='#043622' name='theme-color'/>
+  <meta content='#043822' name='theme-color'/>
   <meta content='Halaal Radio FM — Oduu Afaan Oromoo, oduu ariifachiisaa, yeroo salaataa fi raadiyoo kallattii.' name='description'/>
   <title><data:view.title.escaped/></title>
   <b:include data='blog' name='all-head-content'/>
@@ -13,27 +13,26 @@
   <b:skin><![CDATA[
 :root{
   --bg-forest:#043822;
-  --bg-forest-deep:#022416;
-  --bg-card:#084b30;
+  --bg-forest-deep:#022315;
   --gold:#f0c419;
   --gold-bright:#ffe352;
   --red:#d6001c;
   --ink-light:#ffffff;
-  --ink-muted:#cde3d6;
+  --ink-muted:#cde4d7;
   --paper:#f3f5f2;
-  --ink-dark:#17261e;
-  --border-soft:#dce4de;
+  --ink-dark:#14231b;
+  --border-soft:#dfe6e0;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{
   margin:0;
-  padding-bottom:76px;
+  padding-bottom:78px;
   background:var(--bg-forest);
   color:var(--ink-light);
   font-family:'Noto Sans Ethiopic',Montserrat,sans-serif;
   font-size:15px;
-  line-height:1.6;
+  line-height:1.55;
   overflow-x:hidden;
 }
 a{color:inherit;text-decoration:none}
@@ -77,7 +76,7 @@ img{max-width:100%;height:auto;display:block}
   border:2px solid var(--gold);
   background:#0a3b26;
   color:var(--gold-bright);
-  font:800 10px/1.1 Montserrat,sans-serif;
+  font:800 9px/1.1 Montserrat,sans-serif;
   display:flex;
   flex-direction:column;
   align-items:center;
@@ -87,7 +86,7 @@ img{max-width:100%;height:auto;display:block}
 .hr-logo-badge .live-pill{
   background:var(--red);
   color:#fff;
-  font-size:8px;
+  font-size:7px;
   padding:1px 4px;
   border-radius:3px;
   margin-top:2px;
@@ -171,10 +170,10 @@ img{max-width:100%;height:auto;display:block}
 .hr-shell{
   max-width:1180px;
   margin:0 auto;
-  padding:12px 12px 20px;
+  padding:12px 12px 18px;
   display:flex;
   flex-direction:column;
-  gap:14px;
+  gap:13px;
 }
 
 /* ROW 1: CLOCK RING + NEXT SALAAH CARD */
@@ -188,7 +187,7 @@ img{max-width:100%;height:auto;display:block}
   background:radial-gradient(circle at top,#0a5c3a,#032c1b 82%);
   border:2px solid var(--gold);
   border-radius:24px;
-  padding:14px 10px;
+  padding:12px 10px;
   text-align:center;
   display:flex;
   flex-direction:column;
@@ -245,7 +244,7 @@ img{max-width:100%;height:auto;display:block}
   display:inline-flex;
   align-items:center;
   gap:5px;
-  background:rgba(2,28,18,.82);
+  background:rgba(2,28,18,.85);
   border:1px solid rgba(240,196,25,.45);
   color:#fff;
   font-size:11px;
@@ -269,11 +268,11 @@ img{max-width:100%;height:auto;display:block}
   border-radius:8px;
 }
 
-/* ROW 2: 5 DAILY PRAYER RINGS */
+/* ROW 2: 5 DAILY PRAYER RINGS CARD */
 .hr-salaah-strip{
   background:linear-gradient(180deg,#06452c,#042e1d);
   border:1.5px solid var(--gold);
-  border-radius:16px;
+  border-radius:18px;
   padding:12px 10px 14px;
   box-shadow:0 8px 20px rgba(0,0,0,.25);
 }
@@ -305,7 +304,7 @@ img{max-width:100%;height:auto;display:block}
 .hr-prayer-name{font-size:11px;font-weight:800;color:#fff;line-height:1.2}
 .hr-prayer-time{font:800 10px/1.25 Montserrat,sans-serif;color:var(--gold-bright);margin-top:3px}
 
-/* ROW 3: HALAAL MEDIA NEWS CARD */
+/* ROW 3: HALAAL MEDIA NEWS CARD (EXACT POSITION IN IMAGE) */
 .hr-news-box{
   background:var(--paper);
   color:var(--ink-dark);
@@ -362,7 +361,7 @@ img{max-width:100%;height:auto;display:block}
   position:absolute;
   left:10px;
   bottom:10px;
-  background:rgba(12,24,19,.82);
+  background:rgba(12,24,19,.84);
   color:#fff;
   font:800 10px/1.2 Montserrat,sans-serif;
   padding:5px 9px;
@@ -425,7 +424,7 @@ img{max-width:100%;height:auto;display:block}
   text-overflow:ellipsis;
 }
 
-/* ADDITIONAL POSTS LIST & BLOGGER WIDGETS */
+/* ADDITIONAL POSTS INSIDE NEWS CARD WHEN OPENED OR BELOW */
 .hr-more-posts{
   margin-top:14px;
   border-top:1px solid var(--border-soft);
@@ -568,7 +567,7 @@ img{max-width:100%;height:auto;display:block}
       </div>
     </section>
 
-    <!-- 5 DAILY PRAYER RINGS -->
+    <!-- 5 DAILY PRAYER RINGS CARD -->
     <section aria-label='Yeroowwan Salaataa' class='hr-salaah-strip'>
       <div class='hr-salaah-strip-title'>&#128332; YEROOWWAN SALAATAA</div>
       <div class='hr-salaah-rings'>
@@ -595,7 +594,7 @@ img{max-width:100%;height:auto;display:block}
       </div>
     </section>
 
-    <!-- HALAAL MEDIA NEWS CARD -->
+    <!-- HALAAL MEDIA NEWS CARD (IN SAME SPOT AS IMAGE) -->
     <main aria-label='Oduu Halaal Media' class='hr-news-box' id='main'>
       <div class='hr-news-top-meta'>
         <span class='hr-brand-pill'>HALAAL MEDIA</span>
@@ -677,7 +676,6 @@ img{max-width:100%;height:auto;display:block}
 (function(){
   'use strict';
 
-  // 1. CLOCK & ADAMA DATE
   function updateClock(){
     var now = new Date();
     var clockEl = document.getElementById('hrClockDigits');
@@ -697,7 +695,6 @@ img{max-width:100%;height:auto;display:block}
     updateSalaahCountdown(now);
   }
 
-  // 2. NEXT SALAAH COUNTDOWN (Adama daily times)
   var prayers = [
     {name:'Subhii', h:5, m:13, label:'05:13 AM'},
     {name:'Zuhrii', h:12, m:18, label:'12:18 PM'},
@@ -711,7 +708,6 @@ img{max-width:100%;height:auto;display:block}
     var cdEl = document.getElementById('hrSalaahCountdown');
     if(!nextEl || !cdEl) return;
 
-    // Get current time in Africa/Addis_Ababa
     var parts = new Intl.DateTimeFormat('en-GB',{
       timeZone:'Africa/Addis_Ababa',
       hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false
@@ -753,7 +749,6 @@ img{max-width:100%;height:auto;display:block}
   updateClock();
   window.setInterval(updateClock, 1000);
 
-  // 3. RADIO PLAY / PAUSE BUTTON
   var audio = document.getElementById('hrRadioAudio');
   var playBtn = document.getElementById('hrPlayBtn');
   var airStatus = document.getElementById('hrAirStatus');
@@ -774,7 +769,6 @@ img{max-width:100%;height:auto;display:block}
     });
   }
 
-  // 4. DRAWER MENU TOGGLE
   var menuBtn = document.getElementById('hrMenuBtn');
   var drawer = document.getElementById('hrDrawer');
   var backdrop = document.getElementById('hrDrawerBackdrop');
@@ -790,7 +784,6 @@ img{max-width:100%;height:auto;display:block}
     backdrop.addEventListener('click', closeDrawer);
   }
 
-  // 5. BOTTOM DOCK ACTIONS
   var dockHome = document.getElementById('hrDockHome');
   var dockProfile = document.getElementById('hrDockProfile');
   if(dockHome){
@@ -807,7 +800,6 @@ img{max-width:100%;height:auto;display:block}
     });
   }
 
-  // 6. SYNC LATEST BLOGGER POST INTO HERO & HATATTAMAA TICKER IF AVAILABLE
   window.hrFeedLoaded = function(data){
     var entries = (data && data.feed && data.feed.entry) ? data.feed.entry : [];
     if(!entries.length) return;
