@@ -32,7 +32,7 @@ body{
   color:var(--ink-light);
   font-family:'Noto Sans Ethiopic',Montserrat,sans-serif;
   font-size:15px;
-  line-height:1.55;
+  line-height:1.5;
   overflow-x:hidden;
 }
 a{color:inherit;text-decoration:none}
@@ -232,13 +232,27 @@ img{max-width:100%;height:auto;display:block}
   margin:0;
   font-size:13px;
   font-weight:800;
-  line-height:1.35;
+  line-height:1.3;
   color:#0c2218;
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+}
+.hr-drawer-post-excerpt{
+  font-size:11px;
+  color:#42534a;
+  line-height:1.3;
+  margin-top:3px;
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
 }
 .hr-drawer-post-meta{
   font-size:10px;
-  color:#5d6d64;
-  margin-top:4px;
+  color:#6c7b73;
+  margin-top:3px;
 }
 
 /* MAIN WRAPPER */
@@ -444,16 +458,31 @@ img{max-width:100%;height:auto;display:block}
   height:205px;
   object-fit:cover;
 }
-.hr-hero-tag{
+
+/* MARQUEE RIGHT UNDER AIRPLANE IMAGE */
+.hr-hero-marquee-wrap{
   position:absolute;
-  left:10px;
-  bottom:10px;
-  background:rgba(12,24,19,.84);
-  color:#fff;
-  font:800 10px/1.2 Montserrat,sans-serif;
-  padding:5px 9px;
-  border-radius:5px;
-  letter-spacing:.4px;
+  left:8px;
+  right:8px;
+  bottom:8px;
+  background:rgba(10,22,17,.88);
+  border:1px solid rgba(240,196,25,.65);
+  border-radius:6px;
+  padding:4px 8px;
+  overflow:hidden;
+  white-space:nowrap;
+}
+.hr-hero-marquee-track{
+  display:inline-block;
+  font:800 11px/1.3 'Noto Sans Ethiopic',Montserrat,sans-serif;
+  color:var(--gold-bright);
+  padding-left:100%;
+  animation:hrMarqueeScroll 14s linear infinite;
+}
+.hr-hero-marquee-wrap:hover .hr-hero-marquee-track{animation-play-state:paused}
+@keyframes hrMarqueeScroll{
+  0%{transform:translateX(0)}
+  100%{transform:translateX(-100%)}
 }
 
 .hr-latest-kicker{
@@ -463,13 +492,27 @@ img{max-width:100%;height:auto;display:block}
   margin-bottom:4px;
 }
 .hr-headline{
-  margin:0 0 6px;
-  font:800 clamp(17px,4vw,22px)/1.35 'Noto Sans Ethiopic',sans-serif;
+  margin:0 0 5px;
+  font:800 clamp(16px,3.8vw,20px)/1.32 'Noto Sans Ethiopic',sans-serif;
   color:#0c1d15;
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
 }
 .hr-headline a{color:#0c1d15}
+.hr-short-summary{
+  font-size:12.5px;
+  color:#314239;
+  line-height:1.4;
+  margin-bottom:6px;
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+}
 .hr-sub-cta{
-  font-size:12px;
+  font-size:11.5px;
   color:#6c7a72;
   padding-bottom:10px;
   border-bottom:1px solid var(--border-soft);
@@ -534,9 +577,23 @@ img{max-width:100%;height:auto;display:block}
   margin:0;
   font-size:13px;
   font-weight:800;
-  line-height:1.35;
+  line-height:1.3;
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
 }
 .hr-post-row-title a{color:#0b2b1d}
+.hr-post-row-excerpt{
+  font-size:11.5px;
+  color:#43544b;
+  line-height:1.3;
+  margin-top:2px;
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+}
 .hr-post-row-meta{font-size:10px;color:#6c7b73;margin-top:3px}
 
 /* FOOTER TAGLINE */
@@ -641,6 +698,7 @@ img{max-width:100%;height:auto;display:block}
                     </a>
                     <div>
                       <h4 class='hr-drawer-post-title'><a expr:href='data:post.url'><data:post.title/></a></h4>
+                      <div class='hr-drawer-post-excerpt'><data:post.snippet/></div>
                       <div class='hr-drawer-post-meta'><data:post.date/></div>
                     </div>
                   </article>
@@ -726,14 +784,19 @@ img{max-width:100%;height:auto;display:block}
 
       <div class='hr-hero-card'>
         <img alt='Hatattamaa Global News' id='hrHeroImg' src='https://blogger.googleusercontent.com/img/b/U2hvZWJveA/AVvXsEgfMvYAhAbdHksiBA24JKmb2Tav6K0GviwztID3Cq4VpV96HaJfy0viIu8z1SSw_G9n5FQHZWSRao61M3e58ImahqBtr7LiOUS6m_w59IvDYwjmMcbq3fKW4JSbacqkbxTo8B90dWp0Cese92xfLMPe_tg11g/w1200/'/>
-        <span class='hr-hero-tag'>HATATTAMAA | GLOBAL NEWS</span>
+        <div class='hr-hero-marquee-wrap'>
+          <span class='hr-hero-marquee-track' id='hrHeroMarquee'>HATATTAMAA | GLOBAL NEWS: Xiyyaarri waraanaa Ameerikaa Hulaa Hormuz keessatti kufe &#8226; Tamsaasa kallattii Halaal Radio FM</span>
+        </div>
       </div>
 
       <div class='hr-latest-kicker'>LATEST NEWS &#8226; ODUU HAARAA</div>
       <h1 class='hr-headline' id='hrLeadHeadline'>
-        <a href='#hrPostsSection' id='hrLeadLink'>Xiyyaarri waraanaa Ameerikaa ammayyaa tahee fi doolaara miliyoona 100 ol baasu Hulaa Hormuz keessatti kufe</a>
+        <a href='#hrPostsSection' id='hrLeadLink'>Xiyyaarri waraanaa Ameerikaa Hulaa Hormuz keessatti kufe</a>
       </h1>
-      <div class='hr-sub-cta' id='hrLeadSub'>Gadi fageenyaan dubbisuuf as cuqaasaa &#8226; 2026-12-05</div>
+      <div class='hr-short-summary' id='hrLeadSummary'>
+        Gabaasni jalqabaa akka mul'isutti, xiyyaarri waraanaa gatii olaanaa qabu Hulaa Hormuz keessatti taatee uumameen miidhaan irra ga'eera.
+      </div>
+      <div class='hr-sub-cta' id='hrLeadSub'>Guutuu dubbisuuf as cuqaasaa &#8226; 2026-12-05</div>
 
       <div class='hr-newsroom-footer-row'>
         <span>HALAAL RADIO FM</span>
@@ -742,7 +805,7 @@ img{max-width:100%;height:auto;display:block}
 
       <a class='hr-hatattamaa-bar' href='#hrPostsSection' id='hrHatattamaaBar'>
         <span class='hr-hatattamaa-pill'>HATATTAMAA</span>
-        <span class='hr-hatattamaa-text' id='hrHatattamaaText'>HATATTAMAA: Xiyyaarri waraanaa Ameerikaa...</span>
+        <span class='hr-hatattamaa-text' id='hrHatattamaaText'>HATATTAMAA: Xiyyaarri waraanaa Ameerikaa Hulaa Hormuz keessatti kufe</span>
       </a>
 
       <div class='hr-more-posts' id='hrPostsSection'>
@@ -759,6 +822,7 @@ img{max-width:100%;height:auto;display:block}
                     </b:if>
                     <div>
                       <h2 class='hr-post-row-title'><a expr:href='data:post.url'><data:post.title/></a></h2>
+                      <div class='hr-post-row-excerpt'><data:post.snippet/></div>
                       <div class='hr-post-row-meta'><data:post.date/></div>
                     </div>
                   </article>
@@ -940,6 +1004,18 @@ img{max-width:100%;height:auto;display:block}
     });
   }
 
+  function stripHtml(html){
+    var tmp = document.createElement('div');
+    tmp.innerHTML = html || '';
+    return (tmp.textContent || tmp.innerText || '').replace(/\s+/g, ' ').trim();
+  }
+
+  function shortText(str, maxLen){
+    if(!str) return '';
+    if(str.length <= maxLen) return str;
+    return str.slice(0, maxLen).trim() + '...';
+  }
+
   var fallbackImg = 'https://blogger.googleusercontent.com/img/b/U2hvZWJveA/AVvXsEgfMvYAhAbdHksiBA24JKmb2Tav6K0GviwztID3Cq4VpV96HaJfy0viIu8z1SSw_G9n5FQHZWSRao61M3e58ImahqBtr7LiOUS6m_w59IvDYwjmMcbq3fKW4JSbacqkbxTo8B90dWp0Cese92xfLMPe_tg11g/w600/';
 
   window.hrFeedLoaded = function(data){
@@ -948,10 +1024,15 @@ img{max-width:100%;height:auto;display:block}
 
     var first = entries[0];
     var title = (first.title && first.title.$t) ? first.title.$t.trim() : '';
+    var shortTitle = shortText(title, 82);
+    var rawContent = (first.content && first.content.$t) ? first.content.$t : ((first.summary && first.summary.$t) ? first.summary.$t : '');
+    var shortSummary = shortText(stripHtml(rawContent), 125);
+
     var link = '#hrPostsSection';
     (first.link || []).forEach(function(l){
       if(l.rel === 'alternate') link = l.href;
     });
+
     var imgUrl = '';
     if(first.media$thumbnail && first.media$thumbnail.url){
       imgUrl = first.media$thumbnail.url.replace(/\/s\d+(-c)?\//, '/w1200/');
@@ -959,20 +1040,25 @@ img{max-width:100%;height:auto;display:block}
     var pubDate = (first.published && first.published.$t) ? first.published.$t.slice(0,10) : '';
 
     var leadLink = document.getElementById('hrLeadLink');
+    var leadSummary = document.getElementById('hrLeadSummary');
     var leadSub = document.getElementById('hrLeadSub');
     var hatText = document.getElementById('hrHatattamaaText');
     var hatBar = document.getElementById('hrHatattamaaBar');
     var heroImg = document.getElementById('hrHeroImg');
+    var heroMarquee = document.getElementById('hrHeroMarquee');
 
-    if(title && leadLink){
-      leadLink.textContent = title;
+    if(shortTitle && leadLink){
+      leadLink.textContent = shortTitle;
       leadLink.href = link;
     }
-    if(pubDate && leadSub){
-      leadSub.textContent = 'Gadi fageenyaan dubbisuuf as cuqaasaa \u2022 ' + pubDate;
+    if(shortSummary && leadSummary){
+      leadSummary.textContent = shortSummary;
     }
-    if(title && hatText){
-      hatText.textContent = 'HATATTAMAA: ' + title;
+    if(pubDate && leadSub){
+      leadSub.textContent = 'Guutuu dubbisuuf as cuqaasaa \u2022 ' + pubDate;
+    }
+    if(shortTitle && hatText){
+      hatText.textContent = 'HATATTAMAA: ' + shortTitle;
     }
     if(hatBar && link){
       hatBar.href = link;
@@ -981,12 +1067,24 @@ img{max-width:100%;height:auto;display:block}
       heroImg.src = imgUrl;
     }
 
+    // Marquee under hero image combining top breaking headlines
+    var marqueeItems = [];
+    entries.slice(0, 5).forEach(function(item){
+      var t = (item.title && item.title.$t) ? item.title.$t.trim() : '';
+      if(t) marqueeItems.push(shortText(t, 75));
+    });
+    if(marqueeItems.length && heroMarquee){
+      heroMarquee.textContent = 'HATATTAMAA | GLOBAL NEWS: ' + marqueeItems.join('   \u2022   ');
+    }
+
     var drawerContainer = document.getElementById('hrDrawerPostsContainer');
     var existingXmlCards = drawerContainer ? drawerContainer.querySelectorAll('.hr-drawer-post-card') : [];
     if(drawerContainer && existingXmlCards.length === 0){
       var listWrap = document.createElement('div');
       entries.forEach(function(entry){
         var pTitle = (entry.title && entry.title.$t) ? entry.title.$t.trim() : 'Oduu';
+        var pBody = (entry.content && entry.content.$t) ? entry.content.$t : ((entry.summary && entry.summary.$t) ? entry.summary.$t : '');
+        var pSnippet = shortText(stripHtml(pBody), 95);
         var pLink = '#';
         (entry.link || []).forEach(function(l){
           if(l.rel === 'alternate') pLink = l.href;
@@ -1013,14 +1111,19 @@ img{max-width:100%;height:auto;display:block}
         h4.className = 'hr-drawer-post-title';
         var aTitle = document.createElement('a');
         aTitle.href = pLink;
-        aTitle.textContent = pTitle;
+        aTitle.textContent = shortText(pTitle, 78);
         h4.appendChild(aTitle);
+
+        var exc = document.createElement('div');
+        exc.className = 'hr-drawer-post-excerpt';
+        exc.textContent = pSnippet;
 
         var meta = document.createElement('div');
         meta.className = 'hr-drawer-post-meta';
         meta.textContent = pDate;
 
         info.appendChild(h4);
+        if(pSnippet) info.appendChild(exc);
         info.appendChild(meta);
 
         card.appendChild(aImg);
