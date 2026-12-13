@@ -203,7 +203,19 @@ img{max-width:100%;height:auto;display:block}
   white-space:nowrap;
 }
 .hr-clock-sub{font-size:10px;line-height:1.35;color:var(--ink-muted)}
-.hr-clock-loc{font-size:10px;line-height:1.35;color:var(--gold-bright);margin-top:2px;font-weight:700}
+.hr-clock-loc{
+  font-size:10px;
+  line-height:1.3;
+  color:var(--gold-bright);
+  margin-top:2px;
+  font-weight:700;
+  max-width:100%;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+}
 .hr-mini-avatar{
   width:28px;
   height:28px;
@@ -304,7 +316,7 @@ img{max-width:100%;height:auto;display:block}
 .hr-prayer-name{font-size:11px;font-weight:800;color:#fff;line-height:1.2}
 .hr-prayer-time{font:800 10px/1.25 Montserrat,sans-serif;color:var(--gold-bright);margin-top:3px}
 
-/* ROW 3: HALAAL MEDIA NEWS CARD (EXACT POSITION IN IMAGE) */
+/* ROW 3: HALAAL MEDIA NEWS CARD */
 .hr-news-box{
   background:var(--paper);
   color:var(--ink-dark);
@@ -424,7 +436,6 @@ img{max-width:100%;height:auto;display:block}
   text-overflow:ellipsis;
 }
 
-/* ADDITIONAL POSTS INSIDE NEWS CARD WHEN OPENED OR BELOW */
 .hr-more-posts{
   margin-top:14px;
   border-top:1px solid var(--border-soft);
@@ -556,7 +567,7 @@ img{max-width:100%;height:auto;display:block}
         <div class='hr-clock-kicker'>YEROO AMMAA</div>
         <div class='hr-clock-digits' id='hrClockDigits'>03:03:33 AM</div>
         <div class='hr-clock-sub' id='hrDateText'>Dil, 13 Mud 2026</div>
-        <div class='hr-clock-loc'>&#128205; Adaamaa, Ethiopia</div>
+        <div class='hr-clock-loc' id='hrLocationText'>&#128205; Adaamaa, Ethiopia</div>
         <div class='hr-mini-avatar' aria-hidden='true'>&#9770;</div>
       </div>
 
@@ -594,7 +605,7 @@ img{max-width:100%;height:auto;display:block}
       </div>
     </section>
 
-    <!-- HALAAL MEDIA NEWS CARD (IN SAME SPOT AS IMAGE) -->
+    <!-- HALAAL MEDIA NEWS CARD -->
     <main aria-label='Oduu Halaal Media' class='hr-news-box' id='main'>
       <div class='hr-news-top-meta'>
         <span class='hr-brand-pill'>HALAAL MEDIA</span>
@@ -675,6 +686,19 @@ img{max-width:100%;height:auto;display:block}
 //<![CDATA[
 (function(){
   'use strict';
+
+  window.updateUserLocation = function(loc){
+    var el = document.getElementById('hrLocationText');
+    if(el && loc && String(loc).trim()){
+      el.textContent = '\uD83D\uDCCD ' + String(loc).trim();
+    }
+  };
+
+  if(window.AndroidLocation && typeof window.AndroidLocation.getLocationLabel === 'function'){
+    try{
+      window.updateUserLocation(window.AndroidLocation.getLocationLabel());
+    }catch(e){}
+  }
 
   function updateClock(){
     var now = new Date();
