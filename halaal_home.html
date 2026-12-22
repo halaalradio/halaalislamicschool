@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="om">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#0b3b28">
+<title>Halaal Radio FM — Kalaandara & Salaataa</title>
+<style>
+:root {
+  --bg-dark: #031c12;
+  --bg-green: #093b27;
+  --gold: #e2b842;
+  --gold-bright: #fff0a8;
+  --crimson: #ff3b5c;
+  --mint: #2ee584;
+  --text: #f6fff9;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  width: 100%;
+  min-height: 100dvh;
+  background: radial-gradient(circle at 50% 10%, #155c3f, var(--bg-green) 48%, var(--bg-dark) 100%);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  overflow-x: clip;
+}
+
+.phone-wrap {
+  width: 100%;
+  max-width: 540px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: 10px 10px 118px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.top-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 999px;
+  border: 2px solid var(--gold);
+  background: linear-gradient(135deg, #0d5236, #052618 60%, #0d5236);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55), inset 0 1px 3px rgba(255, 240, 168, 0.35);
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.menu-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid #f4c2ff;
+  background: linear-gradient(145deg, #c218d9, #6e088a);
+  color: #fff;
+  font-size: 18px;
+  font-weight: 900;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 0 12px rgba(194, 24, 217, 0.6);
+}
+
+.logo-badge {
+  position: relative;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 2px solid var(--gold-bright);
+  background: radial-gradient(circle at 35% 30%, #ffffff, #d9e6df 55%, #165e3a);
+  display: grid;
+  place-items: center;
+  font-weight: 950;
+  color: #0b3b24;
+  font-size: 11px;
+  box-shadow: 0 0 10px rgba(226, 184, 66, 0.45);
+}
+
+.logo-badge::after {
+  content: "LIVE";
+  position: absolute;
+  bottom: -4px;
+  padding: 1px 5px;
+  border-radius: 999px;
+  background: #d91e2a;
+  color: #fff;
+  font-size: 7px;
+  font-weight: 900;
+  letter-spacing: 0.4px;
+}
+
+.station-meta {
+  text-align: center;
+  line-height: 1.15;
+}
+
+.station-meta strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 900;
+  color: #fff;
+  letter-spacing: 0.2px;
+}
+
+.station-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 3px;
+  font-size: 10px;
+  font-weight: 800;
+  color: #9ff7c7;
+  letter-spacing: 0.8px;
+}
+
+.station-meta span.paused {
+  color: #ffd089;
+}
+
+.station-meta span::after {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--mint);
+  box-shadow: 0 0 6px var(--mint);
+}
+
+.station-meta span.paused::after {
+  background: #ffaa33;
+  box-shadow: 0 0 6px #ffaa33;
+}
+
+.play-circle {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid var(--gold-bright);
+  background: radial-gradient(circle at 30% 25%, #248a57, #0b4d2c);
+  color: var(--gold-bright);
+  font-size: 16px;
+  font-weight: 900;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 0 12px rgba(46, 229, 132, 0.35);
+}
+
+.view-panel {
+  display: none;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.view-panel.active {
+  display: flex;
+}
+
+.calendar-card {
+  padding: 14px 12px 16px;
+  border-radius: 26px;
+  border: 3px solid var(--gold);
+  background: linear-gradient(145deg, #fff3cc, #f3e4c3 45%, #d9c8f0 100%);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55), inset 0 2px 5px rgba(255, 255, 255, 0.8);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.calendar-title {
+  text-align: center;
+  color: #5c1818;
+  font-size: 15px;
+  font-weight: 950;
+  letter-spacing: 0.7px;
+  margin-bottom: 2px;
+}
+
+.cal-pill {
+  padding: 8px 12px;
+  border-radius: 14px;
+  border: 1.5px solid #29b36b;
+  background: linear-gradient(90deg, #073824, #0d5e3c 50%, #073824);
+  color: #7ef9b8;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 800;
+  font-style: italic;
+  box-shadow: inset 0 1px 3px rgba(255, 255, 255, 0.15);
+}
+
+.prayer-card {
+  padding: 16px 12px 12px;
+  border-radius: 26px;
+  border: 2.5px solid #c9f227;
+  background: linear-gradient(180deg, #1b0608 0%, #0d0506 55%, #160709 100%);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.7), inset 0 0 18px rgba(201, 242, 39, 0.14);
+}
+
+.prayer-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.prayer-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--gold-bright);
+  font-size: 16px;
+  font-weight: 950;
+  line-height: 1.05;
+  letter-spacing: 0.4px;
+}
+
+.live-clock {
+  padding: 7px 12px;
+  border-radius: 14px;
+  border: 2px solid var(--gold);
+  background: #140507;
+  color: #ff4d6d;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: 0.6px;
+  white-space: nowrap;
+  box-shadow: 0 0 12px rgba(255, 59, 92, 0.25);
+}
+
+.prayer-cols {
+  display: grid;
+  grid-template-columns: 1.15fr 0.9fr 1.15fr;
+  align-items: center;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.col-azaan { color: #ff5c77; }
+.col-name  { color: #f5e6b3; }
+.col-iqama { color: #36e88a; }
+
+.prayer-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.prayer-row {
+  display: grid;
+  grid-template-columns: 1.15fr 0.9fr 1.15fr;
+  align-items: center;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 18px;
+  border: 1.5px solid rgba(255, 237, 170, 0.42);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.prayer-row.is-next {
+  border-color: #c9f227;
+  box-shadow: 0 0 14px rgba(201, 242, 39, 0.25);
+}
+
+.time-box {
+  padding: 8px 6px;
+  border-radius: 13px;
+  text-align: center;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 15px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.time-box.azaan {
+  color: #ff4766;
+  border: 2px solid var(--gold);
+  background: #23060a;
+}
+
+.time-box.iqama {
+  color: #32f089;
+  border: 2px solid #22c55e;
+  background: #062414;
+}
+
+.prayer-name {
+  text-align: center;
+  color: #fff5d6;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.card-footer-note {
+  margin-top: 12px;
+  text-align: center;
+  color: #d6c58b;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.7px;
+}
+
+.quran-frame-wrap {
+  width: 100%;
+  min-height: 72dvh;
+  border-radius: 26px;
+  overflow: hidden;
+  border: 2.5px solid var(--gold);
+  background: #052618;
+}
+
+.quran-frame {
+  width: 100%;
+  height: 78dvh;
+  border: 0;
+  display: block;
+}
+
+.bottom-dock {
+  position: fixed;
+  left: 50%;
+  bottom: 10px;
+  transform: translateX(-50%);
+  width: calc(100% - 20px);
+  max-width: 520px;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.dock-bar {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-radius: 999px;
+  border: 2px solid var(--gold);
+  background: #141913;
+  overflow: hidden;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.75);
+}
+
+.dock-btn {
+  padding: 10px 14px;
+  border: 0;
+  background: #2b2c1d;
+  color: #fff;
+  font-size: 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.dock-btn.active {
+  background: #272e21;
+  box-shadow: inset 0 0 12px rgba(46, 229, 132, 0.25);
+}
+
+.dock-btn.right-tab {
+  background: #070a09;
+  border-left: 1.5px solid rgba(226, 184, 66, 0.45);
+}
+
+.dock-mini-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1.5px solid var(--gold-bright);
+  background: radial-gradient(circle, #38b764, #0b4d2c);
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+}
+
+.dock-caption {
+  color: #d9e8df;
+  font-size: 11px;
+  font-weight: 600;
+  text-shadow: 0 1px 4px #000;
+}
+
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  display: none;
+  z-index: 40;
+}
+
+.drawer-backdrop.open {
+  display: block;
+}
+
+.drawer {
+  position: fixed;
+  top: 0;
+  left: -290px;
+  width: 280px;
+  height: 100dvh;
+  background: #062518;
+  border-right: 2px solid var(--gold);
+  padding: 20px 16px;
+  z-index: 50;
+  transition: left 0.22s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+}
+
+.drawer.open {
+  left: 0;
+}
+
+.drawer h3 {
+  color: var(--gold-bright);
+  font-size: 17px;
+  margin-bottom: 4px;
+}
+
+.drawer button {
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 240, 168, 0.35);
+  background: #0c3d28;
+  color: #fff;
+  text-align: left;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.drawer button.active-nav {
+  background: var(--gold);
+  color: #071911;
+  font-weight: 900;
+}
+</style>
+</head>
+<body>
+
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+<aside class="drawer" id="drawer" aria-label="Menu">
+  <h3>Halaal Radio FM</h3>
+  <button type="button" id="navHomeBtn" class="active-nav">🕌 Kalaandara & Salaataa</button>
+  <button type="button" id="navQuranBtn">📖 Qur'aana Guutuu (Al-Budair)</button>
+  <button type="button" id="drawerRefreshLoc">📍 Bakka Haaromsi</button>
+  <button type="button" id="drawerToggleAudio">▶ / Ⅱ Raadiyoo Kallattii</button>
+  <button type="button" id="drawerToggleAutoNext">🔁 Walitti-aansee: Eeyyee</button>
+  <button type="button" id="drawerClearQuranCache">🗑 Cache Qur'aanaa Qulqulleessi</button>
+  <button type="button" id="drawerClose">Cufi</button>
+</aside>
+
+<main class="phone-wrap">
+  <header class="top-header">
+    <div class="header-left">
+      <button type="button" class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+      <div class="logo-badge" aria-hidden="true">FM</div>
+    </div>
+    <div class="station-meta">
+      <strong>Halaal Radio FM</strong>
+      <span id="airStatus" class="paused">READY</span>
+    </div>
+    <button type="button" class="play-circle" id="headerPlayBtn" aria-label="Play/Pause">▶</button>
+  </header>
+
+  <section class="view-panel active" id="homeView">
+    <section class="calendar-card" aria-label="Kalaandara Islaamaa">
+      <div class="calendar-title">KALAANDARA ISLAAMAA</div>
+      <div class="cal-pill" id="hijriDate">Guyyaa Hijraa fe'aa jira...</div>
+      <div class="cal-pill" id="ramadanCountdown">Ramadaanaaf herregaa jira...</div>
+      <div class="cal-pill" id="locationPill">Argama: Bakka fayyadamaa eegaa jira...</div>
+    </section>
+
+    <section class="prayer-card" aria-label="Yeroowwan Salaataa">
+      <div class="prayer-top">
+        <div class="prayer-heading">🕌 YEROOWWAN<br>SALAATAA</div>
+        <div class="live-clock" id="liveClock">12:00:00 AM</div>
+      </div>
+
+      <div class="prayer-cols">
+        <span class="col-azaan">Azaan</span>
+        <span class="col-name">Salaata</span>
+        <span class="col-iqama">Iqama</span>
+      </div>
+
+      <div class="prayer-rows" id="prayerRows"></div>
+
+      <div class="card-footer-note" id="prayerFooter">HALAAL RADIO FM | SALAATAA GUYYAA</div>
+    </section>
+  </section>
+
+  <section class="view-panel" id="quranView" aria-label="Qur'aana Guutuu">
+    <div class="quran-frame-wrap">
+      <iframe class="quran-frame" id="quranFrame" src="./quran.html" title="Qur'aana Guutuu"></iframe>
+    </div>
+  </section>
+</main>
+
+<nav class="bottom-dock" aria-label="Navigation">
+  <div class="dock-bar">
+    <button type="button" class="dock-btn active" id="homeTab" aria-label="Home">🏠</button>
+    <button type="button" class="dock-btn right-tab" id="mediaTab" aria-label="Media">
+      <span class="dock-mini-dot">🎧</span>
+    </button>
+  </div>
+  <div class="dock-caption">Osoo hin dhaabatin tamsaasa irra jira</div>
+</nav>
+
+<audio id="radioStream" preload="none"></audio>
+
+<script>
+"use strict";
+
+const CONFIG = {
+  streamUrl: "",
+  iqamaOffsetMinutes: 15,
+  method: 3,
+  fallback: { lat: 8.54, lon: 39.27, label: "Adaamaa, Ethiopia" },
+  quranCacheName: "halaal-salah-budair-v1"
+};
+
+const OROMO_DAYS = ["Dilbata", "Wiixata", "Kibxata", "Roobii", "Kamiisa", "Jimaata", "Sanbata"];
+const PRAYER_MAP = [
+  { key: "Fajr", name: "Subhii" },
+  { key: "Dhuhr", name: "Zuhrii" },
+  { key: "Asr", name: "Asrii" },
+  { key: "Maghrib", name: "Maghrib" },
+  { key: "Isha", name: "Ishaa" }
+];
+
+const prayerRowsEl = document.getElementById("prayerRows");
+const liveClockEl = document.getElementById("liveClock");
+const hijriDateEl = document.getElementById("hijriDate");
+const ramadanCountdownEl = document.getElementById("ramadanCountdown");
+const locationPillEl = document.getElementById("locationPill");
+const prayerFooterEl = document.getElementById("prayerFooter");
+const radioStream = document.getElementById("radioStream");
+const headerPlayBtn = document.getElementById("headerPlayBtn");
+const airStatus = document.getElementById("airStatus");
+
+const homeView = document.getElementById("homeView");
+const quranView = document.getElementById("quranView");
+const quranFrame = document.getElementById("quranFrame");
+const navHomeBtn = document.getElementById("navHomeBtn");
+const navQuranBtn = document.getElementById("navQuranBtn");
+const homeTab = document.getElementById("homeTab");
+const mediaTab = document.getElementById("mediaTab");
+
+let currentTimings = null;
+let autoNextSurah = true;
+
+function switchView(view) {
+  const isQuran = view === "quran";
+  homeView.classList.toggle("active", !isQuran);
+  quranView.classList.toggle("active", isQuran);
+  navHomeBtn.classList.toggle("active-nav", !isQuran);
+  navQuranBtn.classList.toggle("active-nav", isQuran);
+  homeTab.classList.toggle("active", !isQuran);
+  mediaTab.classList.toggle("active", isQuran);
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function cleanApiTime(raw) {
+  const m = String(raw || "").match(/(\d{1,2}):(\d{2})/);
+  if (!m) return "00:00 AM";
+  let h24 = parseInt(m[1], 10);
+  const min = parseInt(m[2], 10);
+  const mer = h24 >= 12 ? "PM" : "AM";
+  const h12 = h24 % 12 || 12;
+  return `${String(h12).padStart(2, "0")}:${String(min).padStart(2, "0")} ${mer}`;
+}
+
+function parseTime12(str) {
+  const m = str.trim().match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i);
+  if (!m) return 0;
+  let h = parseInt(m[1], 10);
+  const min = parseInt(m[2], 10);
+  const mer = m[3].toUpperCase();
+  if (mer === "PM" && h !== 12) h += 12;
+  if (mer === "AM" && h === 12) h = 0;
+  return h * 60 + min;
+}
+
+function formatMinutes12(totalMin) {
+  totalMin = ((totalMin % 1440) + 1440) % 1440;
+  const h24 = Math.floor(totalMin / 60);
+  const min = totalMin % 60;
+  const mer = h24 >= 12 ? "PM" : "AM";
+  const h12 = h24 % 12 || 12;
+  return `${String(h12).padStart(2, "0")}:${String(min).padStart(2, "0")} ${mer}`;
+}
+
+function renderPrayers(timings) {
+  if (!timings) return;
+  const now = new Date();
+  const nowMin = now.getHours() * 60 + now.getMinutes();
+
+  const rows = PRAYER_MAP.map(p => {
+    const azaan = cleanApiTime(timings[p.key]);
+    const azaanMin = parseTime12(azaan);
+    const iqama = formatMinutes12(azaanMin + CONFIG.iqamaOffsetMinutes);
+    return { name: p.name, azaan, azaanMin, iqama };
+  });
+
+  const nextIdx = rows.findIndex(r => r.azaanMin >= nowMin);
+  prayerRowsEl.innerHTML = rows.map((r, idx) => `
+    <div class="prayer-row ${idx === nextIdx ? "is-next" : ""}">
+      <div class="time-box azaan">${r.azaan}</div>
+      <div class="prayer-name">${r.name}</div>
+      <div class="time-box iqama">${r.iqama}</div>
+    </div>
+  `).join("");
+}
+
+function renderHijri(hijri) {
+  if (!hijri) return;
+  const now = new Date();
+  const dayName = OROMO_DAYS[now.getDay()];
+  const monthEn = hijri.month?.en || "";
+  const day = hijri.day || "";
+  const year = hijri.year || "";
+  hijriDateEl.textContent = `Arra ${dayName} - ${monthEn} ${day}, ${year}`;
+
+  const monthNum = Number(hijri.month?.number || 1);
+  const dayNum = Number(hijri.day || 1);
+  if (monthNum === 9) {
+    ramadanCountdownEl.textContent = `Ji'a Ramadaanaa keessa jirra (Guyyaa ${dayNum})`;
+  } else {
+    const monthsLeft = monthNum < 9 ? (9 - monthNum) : (21 - monthNum);
+    const approxDays = Math.max(1, monthsLeft * 30 - dayNum + 1);
+    ramadanCountdownEl.textContent = `Ramadaanaaf guyyaa ~${approxDays} hafe`;
+  }
+}
+
+async function fetchPlaceLabel(lat, lon) {
+  try {
+    const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lon}`);
+    if (!res.ok) return `${lat.toFixed(2)}, ${lon.toFixed(2)}`;
+    const data = await res.json();
+    const addr = data.address || {};
+    const city = addr.city || addr.town || addr.county || addr.state || "";
+    const country = addr.country || "";
+    return [city, country].filter(Boolean).join(", ") || `${lat.toFixed(2)}, ${lon.toFixed(2)}`;
+  } catch (_) {
+    return `${lat.toFixed(2)}, ${lon.toFixed(2)}`;
+  }
+}
+
+async function loadPrayerTimes(lat, lon, labelText) {
+  const d = new Date();
+  const cacheKey = `prayer_${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}_${lat.toFixed(2)}_${lon.toFixed(2)}`;
+  const cached = localStorage.getItem(cacheKey);
+  if (cached) {
+    try {
+      const parsed = JSON.parse(cached);
+      currentTimings = parsed.timings;
+      renderHijri(parsed.hijri);
+      renderPrayers(currentTimings);
+      const loc = labelText || parsed.label;
+      locationPillEl.textContent = `Argama: ${loc}`;
+      prayerFooterEl.textContent = `HALAAL RADIO FM | ${loc.toUpperCase()}`;
+      return;
+    } catch (_) {}
+  }
+
+  const dd = String(d.getDate()).padStart(2, "0");
+  const mm = String(d.getMonth() + 1).padStart(2, "0");
+  const yyyy = d.getFullYear();
+
+  const res = await fetch(`https://api.aladhan.com/v1/timings/${dd}-${mm}-${yyyy}?latitude=${lat}&longitude=${lon}&method=${CONFIG.method}`);
+  if (!res.ok) throw new Error("API error");
+  const data = (await res.json()).data;
+
+  const place = labelText || await fetchPlaceLabel(lat, lon);
+  currentTimings = data.timings;
+  renderHijri(data.date?.hijri);
+  renderPrayers(currentTimings);
+  locationPillEl.textContent = `Argama: ${place}`;
+  prayerFooterEl.textContent = `HALAAL RADIO FM | ${place.toUpperCase()}`;
+
+  try {
+    localStorage.setItem(cacheKey, JSON.stringify({ timings: data.timings, hijri: data.date?.hijri, label: place }));
+  } catch (_) {}
+}
+
+function requestLocationAndTimes() {
+  locationPillEl.textContent = "Argama: GPS barbaadaa jira...";
+  if (!navigator.geolocation) {
+    loadPrayerTimes(CONFIG.fallback.lat, CONFIG.fallback.lon, CONFIG.fallback.label).catch(() => {});
+    return;
+  }
+  navigator.geolocation.getCurrentPosition(
+    pos => loadPrayerTimes(pos.coords.latitude, pos.coords.longitude).catch(() =>
+      loadPrayerTimes(CONFIG.fallback.lat, CONFIG.fallback.lon, CONFIG.fallback.label).catch(() => {})
+    ),
+    () => loadPrayerTimes(CONFIG.fallback.lat, CONFIG.fallback.lon, CONFIG.fallback.label).catch(() => {}),
+    { enableHighAccuracy: true, timeout: 10000, maximumAge: 600000 }
+  );
+}
+
+function updateClock() {
+  const now = new Date();
+  const h24 = now.getHours();
+  const mer = h24 >= 12 ? "PM" : "AM";
+  const h12 = String(h24 % 12 || 12).padStart(2, "0");
+  const m = String(now.getMinutes()).padStart(2, "0");
+  const s = String(now.getSeconds()).padStart(2, "0");
+  liveClockEl.textContent = `${h12}:${m}:${s} ${mer}`;
+}
+
+function stopFrameQuran() {
+  try { quranFrame.contentWindow?.QuranModule?.stopQuran(true); } catch (_) {}
+}
+
+function toggleRadio() {
+  if (!CONFIG.streamUrl) {
+    airStatus.textContent = "NO URL";
+    airStatus.classList.add("paused");
+    return;
+  }
+  if (radioStream.paused) {
+    stopFrameQuran();
+    radioStream.src = CONFIG.streamUrl;
+    radioStream.play().catch(() => {});
+    headerPlayBtn.textContent = "Ⅱ";
+    airStatus.textContent = "ON AIR";
+    airStatus.classList.remove("paused");
+  } else {
+    radioStream.pause();
+    headerPlayBtn.textContent = "▶";
+    airStatus.textContent = "PAUSED";
+    airStatus.classList.add("paused");
+  }
+}
+
+const drawer = document.getElementById("drawer");
+const drawerBackdrop = document.getElementById("drawerBackdrop");
+const closeDrawer = () => { drawer.classList.remove("open"); drawerBackdrop.classList.remove("open"); };
+document.getElementById("menuBtn").onclick = () => { drawer.classList.add("open"); drawerBackdrop.classList.add("open"); };
+document.getElementById("drawerClose").onclick = drawerBackdrop.onclick = closeDrawer;
+
+navHomeBtn.onclick = () => { switchView("home"); closeDrawer(); };
+navQuranBtn.onclick = () => { switchView("quran"); closeDrawer(); };
+homeTab.onclick = () => switchView("home");
+mediaTab.onclick = () => switchView("quran");
+
+document.getElementById("drawerRefreshLoc").onclick = () => { requestLocationAndTimes(); closeDrawer(); };
+document.getElementById("drawerToggleAudio").onclick = () => { toggleRadio(); closeDrawer(); };
+document.getElementById("drawerToggleAutoNext").onclick = e => {
+  autoNextSurah = !autoNextSurah;
+  try { quranFrame.contentWindow?.QuranModule?.setAutoNext(autoNextSurah); } catch (_) {}
+  e.target.textContent = `🔁 Walitti-aansee: ${autoNextSurah ? "Eeyyee" : "Lakki"}`;
+};
+document.getElementById("drawerClearQuranCache").onclick = async () => {
+  closeDrawer();
+  try { await quranFrame.contentWindow?.QuranModule?.clearCache(); } catch (_) {}
+  if ("caches" in window) await caches.delete(CONFIG.quranCacheName);
+};
+
+headerPlayBtn.onclick = toggleRadio;
+
+updateClock();
+requestLocationAndTimes();
+setInterval(updateClock, 1000);
+setInterval(() => renderPrayers(currentTimings), 60000);
+</script>
+</body>
+</html>
