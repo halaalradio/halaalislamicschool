@@ -1,1 +1,1422 @@
 
+<!-- ==============================
+     TABSIIFTTUU MIIDIYAA HALAAL ADDUNYAA
+     Yaadannoo: Fuula HTML guutuu TV fi Raadiyoo kallattii (HLS / Audio)
+     Android WebView bridge (`AndroidTv` / `AndroidMedia`) waliin hojjetu.
+     ============================== -->
+<!DOCTYPE html>
+<html lang="om">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#8a5b08">
+<title>Miidiyaa Halaal Addunyaa</title>
+
+<!-- Laayibirarii HLS.js: Riippilikeeshinii .m3u8 biraawsaroota deeggaraniif -->
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.18/dist/hls.min.js"></script>
+
+<style>
+:root {
+    --bg:#a87512;
+    --panel:#090a0c;
+    --gold:#d4af37;
+    --gold2:#ffedaa;
+    --white:#fff;
+    --muted:#c7c7c7;
+    --border:rgba(255,215,100,.65);
+}
+
+* {
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+    -webkit-tap-highlight-color:transparent;
+}
+
+html,body {
+    width:100%;
+    min-height:100dvh;
+    background:radial-gradient(ellipse at 50% 30%,#ffe9a0 0%,#d7a52b 38%,#99620b 75%,#563400 100%);
+    color:var(--white);
+    font-family:system-ui,-apple-system,Arial,sans-serif;
+    overflow-x:clip;
+}
+
+button {
+    font:inherit;
+    cursor:pointer;
+}
+
+.app {
+    width:100%;
+    max-width:1100px;
+    min-height:100dvh;
+    margin:auto;
+    padding:12px;
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+}
+
+.header {
+    padding:17px 16px;
+    border:1px solid #fff1ae;
+    border-radius:27px;
+    background:
+      radial-gradient(circle at 85% 10%,rgba(255,255,255,.8),transparent 25%),
+      linear-gradient(125deg,#fff1a9,#e8bc46 30%,#c28b16 65%,#ffdf79);
+    box-shadow:0 5px 15px #56350088,0 0 18px #ffe88b88,inset 0 2px 5px #fff;
+}
+
+.brand {
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.brand-icon {
+    width:54px;
+    height:54px;
+    flex-shrink:0;
+    display:grid;
+    place-items:center;
+    border-radius:50%;
+    border:3px solid #fff1b0;
+    background:radial-gradient(circle at 30% 25%,#fff,#f9dc79 45%,#9a6509);
+    font-size:27px;
+    box-shadow:0 3px 12px #69440099,inset 0 2px 5px #fff;
+}
+
+.brand-name {
+    color:#17120a;
+    font-size:clamp(15px,4vw,22px);
+    font-weight:950;
+}
+
+.brand-sub {
+    color:#49320a;
+    font-size:12px;
+    margin-top:3px;
+    font-weight:650;
+}
+
+.player {
+    flex:0 0 auto;
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+    border:2px solid var(--gold);
+    border-radius:27px;
+    background:#070809;
+    box-shadow:0 8px 24px #44290099,0 0 17px #ffdc6488;
+}
+
+.player-screen {
+    position:relative;
+    flex:0 0 auto;
+    width:100%;
+    aspect-ratio:16 / 9;
+    min-height:0;
+    background:radial-gradient(circle at center,#252019,#050505 75%);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+}
+
+.live-badge-overlay {
+    position:absolute;
+    top:8px;
+    left:8px;
+    z-index:6;
+    display:none;
+    align-items:center;
+    gap:5px;
+    padding:4px 9px;
+    border-radius:999px;
+    border:1px solid #ff8a8a;
+    background:linear-gradient(135deg,#f02b2b,#920707);
+    color:#fff;
+    font-size:9px;
+    font-weight:900;
+    letter-spacing:0.6px;
+    line-height:1;
+    box-shadow:0 0 10px #ff202080;
+    pointer-events:none;
+}
+
+.player.is-live-tv .live-badge-overlay,
+.player.is-connecting .live-badge-overlay {
+    display:inline-flex;
+}
+
+.live-pulse-ring {
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    background:#ffaaa5;
+    box-shadow:0 0 8px #ff5149;
+    animation:livePulse 1.2s infinite;
+}
+
+@keyframes livePulse {
+    0%,100% {opacity:1;transform:scale(1)}
+    50% {opacity:.45;transform:scale(.8)}
+}
+
+.player-screen video {
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    background:#000;
+    display:none;
+}
+
+/* Seek bar / timeline (sarara yeroo) dhoksuuf */
+video::-webkit-media-controls-timeline,
+audio::-webkit-media-controls-timeline {
+    display:none !important;
+}
+
+video::-webkit-media-controls-current-time-display,
+video::-webkit-media-controls-time-remaining-display,
+audio::-webkit-media-controls-current-time-display,
+audio::-webkit-media-controls-time-remaining-display {
+    display:none !important;
+}
+
+.audio-screen {
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    min-height:0;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    gap:10px;
+    background:radial-gradient(circle at center,#3b2b0c,#090909 75%);
+}
+
+.radio-art {
+    width:75px;
+    height:75px;
+    display:grid;
+    place-items:center;
+    border-radius:50%;
+    border:3px solid var(--gold2);
+    background:radial-gradient(circle at 30% 25%,#fff2b9,#d4af37 55%,#60400a);
+    font-size:34px;
+    box-shadow:0 0 25px #d4af3780;
+}
+
+.audio-screen strong {
+    color:var(--gold2);
+    font-size:14px;
+    max-width:85%;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+}
+
+.audio-screen audio {
+    width:85%;
+    max-width:420px;
+    height:36px;
+}
+
+.empty-player {
+    text-align:center;
+    padding:16px;
+}
+
+.empty-player .big {
+    font-size:42px;
+}
+
+.empty-player strong {
+    display:block;
+    color:var(--gold2);
+    font-size:15px;
+    margin-top:8px;
+}
+
+.empty-player p {
+    color:var(--muted);
+    font-size:12px;
+    margin-top:5px;
+}
+
+.player-info {
+    padding:14px;
+    background:linear-gradient(135deg,#171717,#080808 65%,#211707);
+    border-top:2px solid var(--gold);
+}
+
+.player-info-top {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+}
+
+.playing-title {
+    min-width:0;
+    flex:1;
+}
+
+.playing-title strong {
+    display:block;
+    color:var(--gold2);
+    font-size:15px;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
+
+.playing-title small {
+    display:block;
+    color:#c6c6c6;
+    font-size:11px;
+    margin-top:4px;
+}
+
+.live-status {
+    flex:0 0 auto;
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    padding:6px 11px;
+    border-radius:999px;
+    background:#242424;
+    border:1px solid #a98939;
+    color:var(--gold2);
+    font-size:10px;
+    font-weight:950;
+}
+
+.live-status.is-live {
+    background:linear-gradient(135deg,#a90e0e,#5d0808);
+    border-color:#ff7770;
+    color:#fff;
+    box-shadow:0 0 12px #ff171755;
+}
+
+.filter-tabs {
+    display:flex;
+    gap:9px;
+    margin-top:14px;
+}
+
+.filter-tab {
+    flex:1;
+    min-width:0;
+    min-height:43px;
+    border-radius:999px;
+    border:1px solid #b18b35;
+    background:linear-gradient(145deg,#242424,#080808);
+    color:var(--gold2);
+    font-size:12px;
+    font-weight:900;
+    box-shadow:inset 0 1px 3px #ffffff18;
+    transition:all .2s ease;
+}
+
+.filter-tab:active {
+    transform:scale(.96);
+}
+
+.filter-tab.active {
+    background:linear-gradient(135deg,#fff2b5,#e6bd4e,#c28d17);
+    color:#151008;
+    border:1px solid #fff4bd;
+    box-shadow:0 0 15px #e9c35488,inset 0 2px 5px #fff;
+}
+
+.quick-channel-bar {
+    display:flex;
+    flex-direction:row;
+    flex-wrap:nowrap;
+    align-items:center;
+    gap:8px;
+    margin-top:12px;
+    padding:5px 2px 9px;
+    overflow-x:auto;
+    overflow-y:hidden;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+}
+
+.quick-channel-bar::-webkit-scrollbar {
+    display:none;
+}
+
+.quick-channel-chip {
+    flex:0 0 auto;
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    padding:10px 15px;
+    border-radius:999px;
+    border:1px solid #a98939;
+    background:linear-gradient(145deg,#252525,#080808);
+    color:#fff0bb;
+    font-size:12px;
+    font-weight:850;
+    white-space:nowrap;
+    box-shadow:0 3px 8px #0008;
+    transition:transform .15s ease,background .15s ease;
+}
+
+.quick-channel-chip:active {
+    transform:scale(.95);
+}
+
+.quick-channel-chip.active {
+    background:linear-gradient(135deg,#fff2b4,#e6bd4e,#bd8614);
+    color:#171008;
+    border-color:#fff5c6;
+    box-shadow:0 0 15px #ffd764b3,inset 0 2px 4px #fff;
+}
+
+.player-buttons {
+    display:flex;
+    gap:9px;
+    margin-top:12px;
+}
+
+.control-btn {
+    flex:1;
+    min-width:0;
+    min-height:48px;
+    border:1px solid #9d8037;
+    border-radius:17px;
+    background:linear-gradient(145deg,#252525,#080808);
+    color:var(--gold2);
+    font-size:12px;
+    font-weight:950;
+    box-shadow:0 4px 9px #0008,inset 0 1px 3px #ffffff20;
+    transition:transform .15s ease;
+}
+
+.control-btn:active {
+    transform:scale(.96);
+}
+
+.control-btn.stop {
+    background:linear-gradient(135deg,#d72b25,#8e0909);
+    border-color:#ff7770;
+    color:#fff;
+}
+
+.control-btn.gold {
+    background:linear-gradient(135deg,#fff3b8,#e9c44e,#c18a16);
+    color:#171008;
+    border:1px solid #fff1ad;
+    box-shadow:0 4px 12px #a5771680,inset 0 2px 5px #fff;
+}
+
+.status {
+    display:none;
+    padding:10px 13px;
+    font-size:11px;
+    font-weight:700;
+    text-align:center;
+}
+
+.status.show {
+    display:block;
+}
+
+.status.loading {
+    color:#ffe8a1;
+    background:#29200d;
+    border-top:1px solid #9e7924;
+}
+
+.status.error {
+    color:#ffc0b9;
+    background:#541e1e;
+}
+
+@media(max-width:380px) {
+    .app { padding:8px; gap:10px; }
+    .header { padding:13px; }
+    .brand-icon { width:45px; height:45px; font-size:23px; }
+    .player-info { padding:11px; }
+    .filter-tab { font-size:10px; min-height:39px; }
+    .quick-channel-chip { padding:8px 12px; font-size:11px; }
+    .control-btn { min-height:43px; font-size:10px; border-radius:13px; }
+    .live-badge-overlay { top:6px; left:6px; padding:3px 7px; font-size:8px; }
+}
+
+@media(min-width:700px) {
+    .app { padding:20px; }
+    .player-info { padding:20px; }
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+    <header class="header">
+        <div class="brand">
+            <div class="brand-icon">🌍</div>
+            <div>
+                <div class="brand-name"><marquee>Miidiyaalee islaamaa addunyaa teenyaa afaan barbaaddaniin as keessatti qindeessinee jirraa hordofaa irraa fayyadamaa namoota biraatiifiis qoodaa</marquee></div>
+                <div class="brand-sub">TV fi Raadiyoo addunyaa teenyaa</div>
+            </div>
+        </div>
+    </header>
+
+    <section class="player" id="playerBox">
+        <div class="player-screen">
+            <span class="live-badge-overlay" id="liveBadgeOverlay">
+                <span class="live-pulse-ring"></span>
+                <span id="liveBadgeText">KALLATTII</span>
+            </span>
+
+            <video id="tvVideo" controls controlsList="nodownload noplaybackrate noremoteplayback" disableRemotePlayback playsinline webkit-playsinline preload="none"></video>
+
+            <div class="audio-screen" id="audioScreen">
+                <div class="radio-art">📻</div>
+                <strong id="audioTitle">Raadiyoo Halaal</strong>
+                <audio id="radioAudio" controls controlsList="nodownload noplaybackrate noremoteplayback" preload="none"></audio>
+            </div>
+
+            <div class="empty-player" id="emptyPlayer">
+                <div class="big">📡</div>
+                <strong>TABSIIFTTUU MIIDIYAA HALAAL</strong>
+                <p>TV ykn Raadiyoo filadhu</p>
+            </div>
+        </div>
+
+        <div id="statusBox" class="status"></div>
+
+        <div class="player-info">
+            <div class="player-info-top">
+                <div class="playing-title">
+                    <strong id="nowPlaying">TV ykn Raadiyoo filadhu</strong>
+                    <small id="channelDetails">Miidiyaa Halaal Addunyaa</small>
+                </div>
+                <span class="live-status" id="liveStatus">QOPHII</span>
+            </div>
+
+            <div class="filter-tabs" id="filterTabs">
+                <button type="button" class="filter-tab active" data-filter="all">HUNDA</button>
+                <button type="button" class="filter-tab" data-filter="tv">📺 TV Hunda</button>
+                <button type="button" class="filter-tab" data-filter="radio">📻 Raadiyoo Hunda</button>
+            </div>
+
+            <div class="quick-channel-bar" id="quickChannelBar"></div>
+
+            <div class="player-buttons">
+                <button class="control-btn" id="playPauseBtn">▶ Bani</button>
+                <button class="control-btn stop" id="stopBtn">■ Cufi</button>
+                <button class="control-btn gold" id="fullscreenBtn">⛶ GUUTUU</button>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+<script>
+"use strict";
+
+const DEFAULT_CHANNELS = [
+  {
+    "name": "Al Quran Al Kareem TV (Mecca)",
+    "category": "Religious",
+    "url": "http://m.live.net.sa:1935/live/quran/playlist.m3u8"
+  },
+  {
+    "name": "Al Sunnah Al Nabawiyah TV",
+    "category": "Religious",
+    "url": "http://m.live.net.sa:1935/live/sunnah/gmswf.m3u8"
+  },
+  {
+    "name": "Al Istiqama TV",
+    "category": "Religious",
+    "url": "https://jmc-live.ercdn.net/alistiqama/alistiqama.m3u8"
+  },
+  {
+    "name": "Aliman TV",
+    "category": "Religious",
+    "url": "https://svs.itworkscdn.net/alimanlive/imantv.smil/playlist.m3u8"
+  },
+  {
+    "name": "Alquran",
+    "category": "Religious",
+    "url": "https://ktvlive.online/stream/hls/ch1.m3u8"
+  },
+  {
+    "name": "Huda TV",
+    "category": "Religious",
+    "url": "https://cdn.bestream.io:19360/elfaro1/elfaro1.m3u8"
+  },
+  {
+    "name": "Iqraa",
+    "category": "Religious",
+    "url": "https://jmc-live.ercdn.net/iqraa/iqraa.m3u8"
+  },
+  {
+    "name": "KTV Ethraa",
+    "category": "Religious",
+    "url": "https://kwtethta.cdn.mangomolo.com/eth/smil:eth.stream.smil/chunklist.m3u8"
+  },
+  {
+    "name": "MTA3 Al-Arabia",
+    "category": "Religious",
+    "url": "https://chlivemta1.akamaized.net/hls/live/2010556/mta3alarabia/playlist.m3u8"
+  },
+  {
+    "name": "Afghanistan International",
+    "category": "News",
+    "url": "https://hls.afintl.com/hls/stream.m3u8"
+  },
+  {
+    "name": "Al Arabiya العربية",
+    "category": "News",
+    "url": "https://live.alarabiya.net/alarabiapublish/alarabiya.smil/playlist.m3u8"
+  },
+  {
+    "name": "Al Hadath العربية",
+    "category": "News",
+    "url": "https://live.alarabiya.net/alarabiapublish/alhadath.smil/alarabiapublish/alhadath_1080p/chunks.m3u8"
+  },
+  {
+    "name": "Al Jazeera Arabic",
+    "category": "News",
+    "url": "https://live-hls-v3-aja.getaj.net/AJA-V3/index.m3u8"
+  },
+  {
+    "name": "Al Jazeera Documentary",
+    "category": "News",
+    "url": "https://live-hls-web-ajd.getaj.net/AJD/index.m3u8"
+  },
+  {
+    "name": "Al Jazeera Mubasher",
+    "category": "News",
+    "url": "https://live-hls-web-ajm.getaj.net/AJM/index.m3u8"
+  },
+  {
+    "name": "Al Jazeera العربية",
+    "category": "News",
+    "url": "https://live-hls-web-aja.getaj.net/AJA/index.m3u8"
+  },
+  {
+    "name": "Al Manar",
+    "category": "News",
+    "url": "https://edge.fastpublish.me/live/index.m3u8"
+  },
+  {
+    "name": "Al Mayadeen",
+    "category": "News",
+    "url": "https://mdnlv.cdn.octivid.com/almdn/smil:mpegts.stream.smil/playlist.m3u8"
+  },
+  {
+    "name": "Alhaqeqa Aldawlia",
+    "category": "News",
+    "url": "https://ghaasiflu.online/alhqeqa/index.m3u8"
+  },
+  {
+    "name": "ALWifak News TV",
+    "category": "News",
+    "url": "http://alwifaklive.info:1935/live/myStream/playlist.m3u8"
+  },
+  {
+    "name": "CGTN العربية",
+    "category": "News",
+    "url": "https://arabic-livews.cgtn.com/hls/LSveq57bErWLinBnxosqjisZ220802LSTefTAS9zc9mpU08y3np9TH220802cd/playlist.m3u8"
+  },
+  {
+    "name": "Channel 8 Kurdish",
+    "category": "News",
+    "url": "https://live.channel8.com/Channel8-Kurdish/index.fmp4.m3u8"
+  },
+  {
+    "name": "Dijlah TV",
+    "category": "News",
+    "url": "https://ghaasiflu.online/Dijlah/index.m3u8"
+  },
+  {
+    "name": "DW Arabic",
+    "category": "News",
+    "url": "https://dwamdstream103.akamaized.net/hls/live/2015526/dwstream103/index.m3u8"
+  },
+  {
+    "name": "DW العربية",
+    "category": "News",
+    "url": "https://dwamdstream103.akamaized.net/hls/live/2015526/dwstream103/index.m3u8"
+  },
+  {
+    "name": "France 24 Arabic",
+    "category": "News",
+    "url": "https://live.france24.com/hls/live/2037222/F24_AR_HI_HLS/master_5000.m3u8"
+  },
+  {
+    "name": "iNEWS TV",
+    "category": "News",
+    "url": "https://live.i-news.tv/hls/stream.m3u8"
+  },
+  {
+    "name": "Palestine Today",
+    "category": "News",
+    "url": "https://live.paltodaytv.com/paltv/live/playlist.m3u8"
+  },
+  {
+    "name": "RT العربية",
+    "category": "News",
+    "url": "https://rt-arb.rttv.com/dvr/rtarab/playlist.m3u8"
+  },
+  {
+    "name": "Sahara 24 صحراء",
+    "category": "News",
+    "url": "https://live.saharamedias.net:3317/live/shara24live.m3u8"
+  },
+  {
+    "name": "Sky News العربية",
+    "category": "News",
+    "url": "https://stream.skynewsarabia.com/hls/sna.m3u8"
+  },
+  {
+    "name": "9X Jalwa",
+    "category": "Other",
+    "url": "https://wiselp.wiseplayout.com/9X_Jalwa/master.m3u8"
+  },
+  {
+    "name": "9X Jhakaas",
+    "category": "Other",
+    "url": "https://wiselp.wiseplayout.com/9X_Jhakaas/master.m3u8"
+  },
+  {
+    "name": "9X Tashan",
+    "category": "Other",
+    "url": "https://wiselp.wiseplayout.com/9X_Tashan/master.m3u8"
+  },
+  {
+    "name": "Action Hollywood",
+    "category": "Other",
+    "url": "https://cdn-apse1-prod.tsv2.amagi.tv/linear/amg01076-lightningintern-actionhollywood-samsungnz/playlist.m3u8"
+  },
+  {
+    "name": "Al Araby TV",
+    "category": "Other",
+    "url": "https://live.kwikmotion.com/alaraby1live/alaraby_abr/playlist.m3u8"
+  },
+  {
+    "name": "Al Jazeera 2",
+    "category": "Other",
+    "url": "https://live-hls-web-aja2-gcp.thehlive.com/AJA2/index.m3u8"
+  },
+  {
+    "name": "Oman Mubashir",
+    "category": "Other",
+    "url": "https://partwota.cdn.mgmlcdn.com/omlive/smil:omlive.stream.smil/chunklist.m3u8"
+  },
+  {
+    "name": "Palestine Mubasher",
+    "category": "Other",
+    "url": "https://pbc.furrera.ps/palestinelivehd/index.m3u8"
+  },
+  {
+    "name": "Palestine Satellite Channel",
+    "category": "Other",
+    "url": "https://pbc.furrera.ps/palestinehd/index.m3u8"
+  },
+  {
+    "name": "Qatar Television",
+    "category": "Other",
+    "url": "https://qatartv.akamaized.net/hls/live/20000609/qtv1/master.m3u8"
+  },
+  {
+    "name": "Qatar Television 2",
+    "category": "Other",
+    "url": "https://qatartv.akamaized.net/hls/live/20000611/qtv2/master.m3u8"
+  },
+  {
+    "name": "Al Khalij",
+    "category": "Other",
+    "url": "https://mn-nl.mncdn.com/khalij/khalij/playlist.m3u8"
+  },
+  {
+    "name": "Al Rasheed",
+    "category": "Other",
+    "url": "https://media1.livaat.com/static/AL-RASHEED-HD/playlist.m3u8"
+  },
+  {
+    "name": "Al Rayyan Al Qadeem",
+    "category": "Other",
+    "url": "https://alrayyancdn.vidgyor.com/pub-nooldraybinbdh/liveabr/playlist_dvr.m3u8"
+  },
+  {
+    "name": "Al Shallal TV",
+    "category": "Other",
+    "url": "https://amg01480-alshallalfze-alshallal-ono-q0hfg.amagi.tv/playlist.m3u8"
+  },
+  {
+    "name": "Al Sharqiya Min Kabla",
+    "category": "Other",
+    "url": "https://svs.itworkscdn.net/kablatvlive/kabtv1.smil/playlist.m3u8"
+  },
+  {
+    "name": "Al Wousta TV",
+    "category": "Other",
+    "url": "https://svs.itworkscdn.net/alwoustalive/alwoustatv.smil/playlist.m3u8"
+  },
+  {
+    "name": "Albania Music",
+    "category": "Other",
+    "url": "https://albportal.net/albkanalemusic.m3u8"
+  },
+  {
+    "name": "Alhayat TV",
+    "category": "Other",
+    "url": "https://cdn3.wowza.com/5/OE5HREpIcEkySlNT/alhayat-live/ngrp:livestream_all/playlist.m3u8"
+  },
+  {
+    "name": "Alhiwar TV",
+    "category": "Other",
+    "url": "https://mn-nl.mncdn.com/alhiwar_live/smil:alhiwar.smil/playlist.m3u8"
+  },
+  {
+    "name": "Amman TV",
+    "category": "Other",
+    "url": "https://ammantv-live.ercdn.net/ammantvhd/ammantvhd.m3u8"
+  },
+  {
+    "name": "Amou Yazid TV",
+    "category": "Other",
+    "url": "http://numide.servemp3.com:8089/hls/ay1.m3u8"
+  },
+  {
+    "name": "Asharq Discovery",
+    "category": "Other",
+    "url": "https://svs.itworkscdn.net/asharqdiscoverylive/asharqd.smil/playlist_dvr.m3u8"
+  },
+  {
+    "name": "ATVSat",
+    "category": "Other",
+    "url": "https://stream.atvsat.com/atvsatlive/smil:atvsatlive.smil/playlist.m3u8"
+  },
+  {
+    "name": "Awdah TV",
+    "category": "Other",
+    "url": "http://htvpalsat.mada.ps:8888/audeh/index.m3u8"
+  },
+  {
+    "name": "BeIN Sports 4",
+    "category": "Other",
+    "url": "https://bein-esp-xumo.amagi.tv/playlistR1080p.m3u8"
+  },
+  {
+    "name": "BeIN Sports XTRA",
+    "category": "Other",
+    "url": "https://amg01334-amg01334c2-freelivesports-emea-6791.playouts.now.amagi.tv/playlist/amg01334-beinxtra-beinxtrausapp-freelivesportsemea/playlist.m3u8"
+  },
+  {
+    "name": "BeIN Sports Xtra",
+    "category": "Other",
+    "url": "https://bein-esp-xumo.amagi.tv/playlistR720P.m3u8"
+  },
+  {
+    "name": "Cricket Gold",
+    "category": "Other",
+    "url": "https://streams2.sofast.tv/ptnr-yupptv/title-cricketgold/v1/manifest/611d79b11b77e2f571934fd80ca1413453772ac7/b2048bb8-1686-4432-aa50-647245383e0c/bfc6a36e-c250-4afe-b6c9-2bc57855bb7d/4.m3u8"
+  },
+  {
+    "name": "El Radio 9090 FM",
+    "category": "Other",
+    "url": "https://9090video.mobtada.com/hls/stream.m3u8"
+  },
+  {
+    "name": "Falestinona Channel",
+    "category": "Other",
+    "url": "https://ffs3.gulfsat.com/Falestinona-TV/index.fmp4.m3u8"
+  },
+  {
+    "name": "FIFA Plus",
+    "category": "Other",
+    "url": "https://6c849fb3.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/TEctbXhfRklGQVBsdXNTcGFuaXNoLTFfSExT/playlist.m3u8"
+  },
+  {
+    "name": "FIFA Plus",
+    "category": "Other",
+    "url": "https://37b4c228.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWZyX0ZJRkFQbHVzRnJlbmNoX0hMUw/playlist.m3u8"
+  },
+  {
+    "name": "FIFA Plus",
+    "category": "Other",
+    "url": "https://4397879b.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWRlX0ZJRkFQbHVzR2VybWFuX0hMUw/playlist.m3u8"
+  },
+  {
+    "name": "FIFA Plus",
+    "category": "Other",
+    "url": "https://5d95f7d7.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWl0X0ZJRkFQbHVzSXRhbGlhbl9ITFM/playlist.m3u8"
+  },
+  {
+    "name": "FIFA Plus",
+    "category": "Other",
+    "url": "https://d2w9q46ikgrcwx.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-of5cbk3sav3w5/v1/sysdata_s_p_a_fifa_7/samsungheadend_us/latest/main/hls/playlist.m3u8"
+  },
+  {
+    "name": "FIFA+ Brazil",
+    "category": "Other",
+    "url": "https://e3be9ac5.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/TEctYnJfRklGQVBsdXNQb3J0dWd1ZXNlX0hMUw/playlist.m3u8"
+  },
+  {
+    "name": "FIFA+ English",
+    "category": "Other",
+    "url": "https://a62dad94.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWV1X0ZJRkFQbHVzRW5nbGlzaF9ITFM/playlist.m3u8"
+  },
+  {
+    "name": "FIFA+ Spain",
+    "category": "Other",
+    "url": "https://d63fabad.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWVzX0ZJRkFQbHVzU3BhbmlzaF9ITFM/playlist.m3u8"
+  },
+  {
+    "name": "Future TV",
+    "category": "Other",
+    "url": "https://live.kwikmotion.com/futurelive/ftv.smil/playlist.m3u8"
+  },
+  {
+    "name": "FX2 Farsi",
+    "category": "Other",
+    "url": "https://toonixhls.wns.live/hls/stream.m3u8"
+  },
+  {
+    "name": "Hala TV",
+    "category": "Other",
+    "url": "https://gstream4.panet.co.il/edge/halaTV/playlist.m3u8"
+  },
+  {
+    "name": "Hebron TV",
+    "category": "Other",
+    "url": "https://account20.livebox.co.in/charleshls/live.m3u8"
+  },
+  {
+    "name": "Jordan Satellite Channel",
+    "category": "Other",
+    "url": "https://jrtv-live.ercdn.net/jordanhd/jordanhd.m3u8"
+  },
+  {
+    "name": "Jordan Sport",
+    "category": "Other",
+    "url": "https://jrtv-live.ercdn.net/jordansporthd/jordansporthd.m3u8"
+  },
+  {
+    "name": "KTV 1",
+    "category": "Other",
+    "url": "https://kwtktv1ta.cdn.mangomolo.com/ktv1/smil:ktv1.stream.smil/chunklist.m3u8"
+  },
+  {
+    "name": "KTV Sport Plus",
+    "category": "Other",
+    "url": "https://kwtsplta.cdn.mangomolo.com/spl/smil:spl.stream.smil/chunklist.m3u8"
+  },
+  {
+    "name": "Mr Bean Animated",
+    "category": "Other",
+    "url": "https://amg00627-amg00627c29-rakuten-it-3989.playouts.now.amagi.tv/playlist/amg00627-banijayfast-mrbeanitcc-rakutenit/playlist.m3u8"
+  },
+  {
+    "name": "MusawaChannel",
+    "category": "Other",
+    "url": "https://pbc.furrera.ps/musawahd/index.m3u8"
+  },
+  {
+    "name": "Oman Althakafia",
+    "category": "Other",
+    "url": "https://partwota.cdn.mgmlcdn.com/omcultural/smil:omcultural.stream.smil/chunklist.m3u8"
+  },
+  {
+    "name": "Bloomberg TV EMEA Live Event",
+    "category": "Business",
+    "url": "https://bloomberg.com/media-manifest/streams/eu-event.m3u8"
+  },
+  {
+    "name": "Bloomberg TV Europe",
+    "category": "Business",
+    "url": "https://bloomberg.com/media-manifest/streams/eu.m3u8"
+  },
+  {
+    "name": "Dunya News UK",
+    "category": "News",
+    "url": "https://ukintl.dunyanews.tv/liveuk/ngrp:dunyalive_all/playlist.m3u8"
+  },
+  {
+    "name": "GB News",
+    "category": "News",
+    "url": "https://cdn-apse1-prod.tsv2.amagi.tv/linear/amg01076-lightningintern-gbnewsnz-samsungnz/playlist.m3u8"
+  },
+  {
+    "name": "Iran International",
+    "category": "News",
+    "url": "https://dev-live.livetvstream.co.uk/LS-63503-4/index.m3u8"
+  },
+  {
+    "name": "Kanal Jadid",
+    "category": "Other",
+    "url": "https://kjhls.wns.live/hls/stream.m3u8"
+  },
+  {
+    "name": "Moonbug Kids",
+    "category": "Kids",
+    "url": "https://moonbug-rokuus.amagi.tv/playlist.m3u8"
+  },
+  {
+    "name": "MTA6 Asia",
+    "category": "Religious",
+    "url": "https://livemtaasia.akamaized.net/hls/live/2039224/mta6asia/playlist.m3u8"
+  },
+  {
+    "name": "MTA9 Africa",
+    "category": "Religious",
+    "url": "https://chlivemta.akamaized.net/hls/live/2010555/mtaafrica2/playlist.m3u8"
+  },
+  {
+    "name": "Al aalam al youm",
+    "category": "News",
+    "url": "https://mn-nl.mncdn.com/mekameleen/smil:mekameleentv.smil/chunklist_b928000.m3u8"
+  },
+  {
+    "name": "Al khuzmaa radio",
+    "category": "Other",
+    "url": "https://live.kwikmotion.com/sbrksakhuzamaradiolive/srpkhuzama/playlist.m3u8"
+  }
+];
+
+const playerBox = document.getElementById("playerBox");
+const video = document.getElementById("tvVideo");
+const audio = document.getElementById("radioAudio");
+const audioScreen = document.getElementById("audioScreen");
+const emptyPlayer = document.getElementById("emptyPlayer");
+const nowPlaying = document.getElementById("nowPlaying");
+const channelDetails = document.getElementById("channelDetails");
+const audioTitle = document.getElementById("audioTitle");
+const liveStatus = document.getElementById("liveStatus");
+const liveBadgeText = document.getElementById("liveBadgeText");
+const statusBox = document.getElementById("statusBox");
+const filterTabs = document.getElementById("filterTabs");
+const quickChannelBar = document.getElementById("quickChannelBar");
+const playPauseBtn = document.getElementById("playPauseBtn");
+
+let channels = [];
+let currentChannel = null;
+let activeFilter = "all";
+let wasPlayingBeforeBackground = false;
+let hls = null;
+let lastVideoTime = 0;
+let lastAudioTime = 0;
+let isRestoringSeek = false;
+
+function lockSeek(media, getLast, setLast) {
+    media.addEventListener("timeupdate", () => {
+        if (!isRestoringSeek && !media.seeking) {
+            setLast(media.currentTime);
+        }
+    });
+    media.addEventListener("seeking", () => {
+        if (isRestoringSeek) return;
+        const prev = getLast();
+        if (Math.abs(media.currentTime - prev) > 0.5) {
+            isRestoringSeek = true;
+            media.currentTime = prev;
+            requestAnimationFrame(() => { isRestoringSeek = false; });
+        }
+    });
+}
+
+lockSeek(video, () => lastVideoTime, v => { lastVideoTime = v; });
+lockSeek(audio, () => lastAudioTime, v => { lastAudioTime = v; });
+
+function escapeHtml(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&",
+        "<": "<",
+        ">": ">",
+        '"': """,
+        "'": "'"
+    })[char]);
+}
+
+function showStatus(msg, type = "loading") {
+    statusBox.className = "status show " + type;
+    statusBox.textContent = msg;
+}
+
+function clearStatus() {
+    statusBox.className = "status";
+    statusBox.textContent = "";
+}
+
+function setLiveState(state, label) {
+    liveStatus.textContent = label;
+    playerBox.classList.remove("is-connecting");
+    liveStatus.classList.remove("is-live");
+
+    if (state === "connecting") {
+        playerBox.classList.add("is-connecting");
+        liveBadgeText.textContent = "WAL QUNNAMSAA JIRA";
+    } else if (state === "live") {
+        liveStatus.classList.add("is-live");
+        liveBadgeText.textContent = "KALLATTII";
+    }
+}
+
+function normalizeChannel(item, index) {
+    if (!item || typeof item !== "object") return null;
+
+    const name = String(item.name || item.title || "").trim();
+    const url = String(item.url || item.stream || item.streamUrl || item.stream_url || "").trim();
+
+    if (!name || !url) return null;
+
+    try {
+        const parsed = new URL(url);
+        if (!["http:", "https:"].includes(parsed.protocol)) return null;
+    } catch (_) {
+        return null;
+    }
+
+    const rawType = String(item.type || "").toLowerCase();
+    const isRadioNameOrUrl = /\b(radio|fm)\b/i.test(name) || /\.(mp3|aac|ogg|opus|wav|m4a)($|[?#])/i.test(url);
+    const type = rawType === "radio" || isRadioNameOrUrl ? "radio" : "tv";
+
+    const id = String(item.id ?? index + 1);
+
+    return {
+        id,
+        uid: type + ":" + id,
+        name,
+        category: String(item.category || "Other").trim(),
+        url,
+        type
+    };
+}
+
+function prioritizeHaramain(list) {
+    const priority = ch => {
+        const n = ch.name.toLowerCase();
+        if (n.includes("mecca") || n.includes("makkah") || n.includes("quran")) return 0;
+        if (n.includes("sunnah") || n.includes("madinah") || n.includes("medina")) return 1;
+        return 2;
+    };
+    return [...list].sort((a, b) => priority(a) - priority(b));
+}
+
+function getChannelsFromBridge() {
+    const bridge = window.AndroidTv || window.AndroidMedia;
+
+    if (bridge && typeof bridge.getChannelsJson === "function") {
+        const raw = bridge.getChannelsJson();
+
+        if (raw) {
+            const parsed = JSON.parse(raw);
+
+            if (Array.isArray(parsed) && parsed.length) return parsed;
+            if (parsed && Array.isArray(parsed.channels) && parsed.channels.length) return parsed.channels;
+        }
+    }
+
+    return DEFAULT_CHANNELS;
+}
+
+function getVisibleChannels() {
+    if (activeFilter === "tv") return channels.filter(c => c.type === "tv");
+    if (activeFilter === "radio") return channels.filter(c => c.type === "radio");
+    return channels;
+}
+
+function updateFilterTabs() {
+    filterTabs.querySelectorAll(".filter-tab").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.filter === activeFilter);
+    });
+}
+
+function renderQuickChannelBar() {
+    updateFilterTabs();
+
+    const visible = getVisibleChannels();
+
+    if (!visible.length) {
+        quickChannelBar.innerHTML = "";
+        return;
+    }
+
+    quickChannelBar.innerHTML = visible.map(ch => {
+        const active = currentChannel?.uid === ch.uid;
+        const icon = ch.type === "radio" ? "📻" : "📺";
+
+        return `
+            <button type="button"
+                class="quick-channel-chip ${active ? "active" : ""}"
+                data-uid="${escapeHtml(ch.uid)}">
+                <span>${icon}</span>
+                <span>${escapeHtml(ch.name)}</span>
+            </button>
+        `;
+    }).join("");
+
+    quickChannelBar.querySelectorAll("[data-uid]").forEach(btn => {
+        btn.addEventListener("click", () => {
+            const ch = channels.find(c => c.uid === btn.dataset.uid);
+            if (ch) playChannel(ch);
+        });
+    });
+
+    const activeBtn = quickChannelBar.querySelector(".quick-channel-chip.active");
+
+    if (activeBtn) {
+        activeBtn.scrollIntoView({
+            behavior: "smooth",
+            inline: "center",
+            block: "nearest"
+        });
+    }
+}
+
+function destroyPlayers() {
+    if (hls) {
+        hls.destroy();
+        hls = null;
+    }
+
+    video.pause();
+    audio.pause();
+
+    video.removeAttribute("src");
+    audio.removeAttribute("src");
+
+    video.load();
+    audio.load();
+    lastVideoTime = 0;
+    lastAudioTime = 0;
+}
+
+function playChannel(ch) {
+    destroyPlayers();
+
+    currentChannel = ch;
+
+    try {
+        window.AndroidTv?.onChannelSelected?.(
+            ch.id, ch.name, ch.url, ch.type
+        );
+    } catch (_) {}
+
+    emptyPlayer.style.display = "none";
+
+    const isRadio = ch.type === "radio";
+
+    playerBox.classList.toggle("is-live-tv", !isRadio);
+
+    video.style.display = isRadio ? "none" : "block";
+    audioScreen.style.display = isRadio ? "flex" : "none";
+
+    nowPlaying.textContent = (isRadio ? "📻 " : "📺 ") + ch.name;
+    channelDetails.textContent = (isRadio ? "RAADIYOO KALLATTII" : "TV KALLATTII") + " • " + ch.category;
+    audioTitle.textContent = ch.name;
+
+    setLiveState("connecting", "WAL QUNNAMSAA JIRA");
+    showStatus(ch.name + " wajjin wal qunnamaa jira...");
+    renderQuickChannelBar();
+
+    const player = isRadio ? audio : video;
+
+    if (/\.m3u8($|[?#])/i.test(ch.url) &&
+        window.Hls && Hls.isSupported()) {
+
+        hls = new Hls({
+            enableWorker: true,
+            lowLatencyMode: true
+        });
+
+        hls.loadSource(ch.url);
+        hls.attachMedia(player);
+
+        hls.on(Hls.Events.MANIFEST_PARSED, () => {
+            player.play().catch(() => {});
+        });
+
+        hls.on(Hls.Events.ERROR, (_event, data) => {
+            if (!data || !data.fatal || !hls) return;
+            if (data.type === Hls.ErrorTypes.NETWORK_ERROR) {
+                try { hls.startLoad(); } catch (_) {}
+            } else if (data.type === Hls.ErrorTypes.MEDIA_ERROR) {
+                try { hls.recoverMediaError(); } catch (_) {}
+            } else {
+                playChannel(ch);
+            }
+        });
+
+    } else {
+        player.src = ch.url;
+        player.load();
+        player.play().catch(() => {});
+    }
+}
+
+function autoPlayFirstChannel() {
+    const first = getVisibleChannels()[0];
+    if (first && !currentChannel) {
+        playChannel(first);
+    }
+}
+
+function stopMedia() {
+    destroyPlayers();
+
+    currentChannel = null;
+    wasPlayingBeforeBackground = false;
+
+    playerBox.classList.remove("is-live-tv", "is-connecting");
+    liveStatus.classList.remove("is-live");
+
+    video.style.display = "none";
+    audioScreen.style.display = "none";
+    emptyPlayer.style.display = "block";
+
+    nowPlaying.textContent = "TV ykn Raadiyoo filadhu";
+    channelDetails.textContent = "Miidiyaa Halaal Addunyaa";
+
+    liveStatus.textContent = "DHABATEERA";
+    playPauseBtn.textContent = "▶ Bani";
+
+    clearStatus();
+    renderQuickChannelBar();
+
+    try {
+        window.AndroidTv?.onMediaStopped?.();
+    } catch (_) {}
+}
+
+filterTabs.querySelectorAll(".filter-tab").forEach(btn => {
+    btn.addEventListener("click", () => {
+        activeFilter = btn.dataset.filter;
+        renderQuickChannelBar();
+
+        const visible = getVisibleChannels();
+        if (visible.length &&
+            (!currentChannel ||
+            !visible.some(c => c.uid === currentChannel.uid))) {
+            playChannel(visible[0]);
+        }
+    });
+});
+
+window.pauseForBackground = function () {
+    if (!currentChannel) return;
+
+    const player = currentChannel.type === "radio" ? audio : video;
+    wasPlayingBeforeBackground = !player.paused;
+
+    if (hls && currentChannel.type === "tv") {
+        try { hls.stopLoad(); } catch (_) {}
+    }
+    player.pause();
+};
+
+window.resumeAfterBackground = function () {
+    if (!currentChannel || !wasPlayingBeforeBackground) return;
+
+    const player = currentChannel.type === "radio" ? audio : video;
+
+    if (hls && currentChannel.type === "tv") {
+        try { hls.startLoad(-1); } catch (_) {}
+    }
+    player.play().catch(() => {});
+};
+
+window.stopMedia = stopMedia;
+
+playPauseBtn.addEventListener("click", () => {
+    if (!currentChannel) return;
+
+    const player = currentChannel.type === "radio" ? audio : video;
+
+    if (player.paused) {
+        player.play().catch(() => {});
+    } else {
+        player.pause();
+    }
+});
+
+document.getElementById("stopBtn").addEventListener("click", stopMedia);
+
+document.getElementById("fullscreenBtn").addEventListener("click", async () => {
+    if (!currentChannel) return;
+
+    const target = currentChannel.type === "radio" ? audioScreen : video;
+
+    try {
+        if (document.fullscreenElement) {
+            await document.exitFullscreen();
+        } else if (target.requestFullscreen) {
+            await target.requestFullscreen();
+        } else if (target.webkitRequestFullscreen) {
+            await target.webkitRequestFullscreen();
+        } else if (video.webkitEnterFullscreen) {
+            video.webkitEnterFullscreen();
+        }
+    } catch (_) {}
+});
+
+video.addEventListener("playing", () => {
+    setLiveState("live", "🔴 TV KALLATTII");
+    playPauseBtn.textContent = "Ⅱ DHAABI";
+    clearStatus();
+});
+
+audio.addEventListener("playing", () => {
+    setLiveState("live", "🔴 RAADIYOO KALLATTII");
+    playPauseBtn.textContent = "Ⅱ DHAABI";
+    clearStatus();
+});
+
+video.addEventListener("waiting", () => {
+    setLiveState("connecting", "FE'AA JIRA");
+});
+
+audio.addEventListener("waiting", () => {
+    setLiveState("connecting", "FE'AA JIRA");
+});
+
+video.addEventListener("pause", () => {
+    playerBox.classList.remove("is-connecting");
+    liveStatus.classList.remove("is-live");
+    playPauseBtn.textContent = "▶ Bani";
+});
+
+audio.addEventListener("pause", () => {
+    playerBox.classList.remove("is-connecting");
+    liveStatus.classList.remove("is-live");
+    playPauseBtn.textContent = "▶ Bani";
+});
+
+document.addEventListener("DOMContentLoaded", () => {
+    try {
+        const raw = getChannelsFromBridge();
+        const normalized = raw.map(normalizeChannel).filter(Boolean);
+        channels = prioritizeHaramain(normalized);
+
+        if (!channels.length) {
+            showStatus("Chaanaalonni hin argamne.", "error");
+            renderQuickChannelBar();
+            return;
+        }
+    } catch (e) {
+        channels = prioritizeHaramain(DEFAULT_CHANNELS.map(normalizeChannel).filter(Boolean));
+        showStatus("Bridge dogoggora kenne; tarree keessaa fe'ameera.", "loading");
+    }
+
+    renderQuickChannelBar();
+    autoPlayFirstChannel();
+});
+</script>
+</body>
+</html>
