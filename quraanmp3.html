@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="om">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#0b3b28">
+<title>Halaal Radio FM — Qur'aana Guutuu</title>
+<style>
+:root {
+  --bg-dark: #031c12;
+  --bg-green: #093b27;
+  --gold: #e2b842;
+  --gold-bright: #fff0a8;
+  --crimson: #ff3b5c;
+  --cream: #faf8f0;
+  --text: #f6fff9;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  width: 100%;
+  min-height: 100dvh;
+  background: radial-gradient(circle at 50% 10%, #155c3f, var(--bg-green) 48%, var(--bg-dark) 100%);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  overflow-x: clip;
+}
+
+.phone-wrap {
+  width: 100%;
+  max-width: 540px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: 10px 10px 118px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.quran-card {
+  padding: 14px 10px;
+  border-radius: 26px;
+  border: 2.5px solid var(--gold);
+  background: var(--cream);
+  color: var(--bg-green);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.65);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.quran-head {
+  text-align: center;
+}
+
+.quran-head h2 {
+  font-size: 16px;
+  font-weight: 950;
+  color: #073824;
+}
+
+.quran-head small {
+  font-size: 11px;
+  font-weight: 700;
+  color: #3b6351;
+}
+
+.search-input {
+  width: 100%;
+  border-radius: 14px;
+  border: 1.5px solid var(--gold);
+  background: #052618;
+  color: #fff;
+  padding: 10px 12px;
+  font-size: 13px;
+  outline: none;
+}
+
+.search-input::placeholder {
+  color: #a3c8b7;
+}
+
+.quran-status {
+  text-align: center;
+  font-size: 12px;
+  font-weight: 800;
+  color: #073824;
+  background: #fff4cc;
+  border: 1.5px solid var(--gold);
+  border-radius: 12px;
+  padding: 7px 10px;
+}
+
+.surah-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.surah-item {
+  border: 1.5px solid #d4b24c;
+  border-radius: 14px;
+  padding: 8px 9px;
+  background: #fff;
+  color: #073824;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.surah-item.playing {
+  background: linear-gradient(135deg, #0d5236, #042417);
+  color: var(--gold-bright);
+  border-color: var(--crimson);
+  box-shadow: 0 0 0 2px var(--crimson);
+}
+
+.surah-num {
+  min-width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid var(--gold);
+  background: #052618;
+  color: var(--gold-bright);
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 900;
+  flex-shrink: 0;
+}
+
+.surah-meta {
+  min-width: 0;
+  flex: 1;
+}
+
+.surah-meta strong {
+  display: block;
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.surah-meta small {
+  display: block;
+  font-size: 10px;
+  opacity: 0.78;
+}
+
+.quran-dock {
+  position: fixed;
+  left: 50%;
+  bottom: 10px;
+  transform: translateX(-50%);
+  width: calc(100% - 20px);
+  max-width: 520px;
+  z-index: 20;
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+  padding: 9px 12px;
+  border-radius: 18px;
+  border: 2px solid var(--gold);
+  background: linear-gradient(135deg, #073824, #031d12);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.75);
+}
+
+.quran-dock.active {
+  display: flex;
+}
+
+.quran-dock-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.quran-dock-title {
+  font-size: 12px;
+  font-weight: 900;
+  color: var(--gold-bright);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.quran-dock-btns {
+  display: flex;
+  gap: 5px;
+}
+
+.q-btn {
+  border: 1.5px solid var(--gold);
+  border-radius: 10px;
+  background: #062b1c;
+  color: var(--gold-bright);
+  padding: 5px 8px;
+  font-size: 11px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.q-btn.gold { background: var(--gold); color: #0b1912; }
+.q-btn.stop { background: var(--crimson); border-color: #ff9aa0; color: #fff; }
+
+.seek-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  color: #cfece0;
+  font-variant-numeric: tabular-nums;
+}
+
+.seek-row input[type="range"] {
+  flex: 1;
+  accent-color: var(--gold);
+}
+</style>
+</head>
+<body>
+
+<main class="phone-wrap">
+  <section class="quran-card" aria-label="Qur'aana Guutuu">
+    <div class="quran-head">
+      <h2>📖 QUR'AANA GUUTUU — SALAH AL-BUDAIR</h2>
+      <small>Halaalradio/salah_budair • salah-al-budair/</small>
+    </div>
+    <input type="search" class="search-input" id="quranSearch" placeholder="Suuraa barbaadi (fkn: 001, Baqarah, Ya-Sin)...">
+    <div class="quran-status" id="quranStatus">Suuraa tokko cuqaasii dubbisi</div>
+    <div class="surah-grid" id="surahGrid"></div>
+  </section>
+</main>
+
+<nav class="quran-dock" id="quranDock" aria-label="Quran Player">
+  <div class="quran-dock-top">
+    <div class="quran-dock-title" id="quranDockTitle">Hin jalqabamne</div>
+    <div class="quran-dock-btns">
+      <button type="button" class="q-btn" id="qPrevBtn">◀</button>
+      <button type="button" class="q-btn gold" id="qPlayPauseBtn">Ⅱ</button>
+      <button type="button" class="q-btn" id="qNextBtn">▶</button>
+      <button type="button" class="q-btn stop" id="qStopBtn">■</button>
+    </div>
+  </div>
+  <div class="seek-row">
+    <span id="qCurTime">00:00</span>
+    <input type="range" id="qSeekBar" min="0" max="100" value="0" step="0.1">
+    <span id="qDurTime">00:00</span>
+  </div>
+</nav>
+
+<audio id="quranAudio" preload="none"></audio>
+
+<script>
+"use strict";
+
+const QURAN_CONFIG = {
+  quranBaseUrl: "https://huggingface.co/datasets/Halaalradio/salah_budair/resolve/main/salah-al-budair/",
+  quranCacheName: "halaal-salah-budair-v1"
+};
+
+const SURAHS = [
+  "Al-Fatihah","Al-Baqarah","Ali 'Imran","An-Nisa","Al-Ma'idah","Al-An'am","Al-A'raf","Al-Anfal","At-Tawbah","Yunus",
+  "Hud","Yusuf","Ar-Ra'd","Ibrahim","Al-Hijr","An-Nahl","Al-Isra","Al-Kahf","Maryam","Ta-Ha",
+  "Al-Anbya","Al-Hajj","Al-Mu'minun","An-Nur","Al-Furqan","Ash-Shu'ara","An-Naml","Al-Qasas","Al-'Ankabut","Ar-Rum",
+  "Luqman","As-Sajdah","Al-Ahzab","Saba","Fatir","Ya-Sin","As-Saffat","Sad","Az-Zumar","Ghafir",
+  "Fussilat","Ash-Shura","Az-Zukhruf","Ad-Dukhan","Al-Jathiyah","Al-Ahqaf","Muhammad","Al-Fath","Al-Hujurat","Qaf",
+  "Adh-Dhariyat","At-Tur","An-Najm","Al-Qamar","Ar-Rahman","Al-Waqi'ah","Al-Hadid","Al-Mujadila","Al-Hashr","Al-Mumtahanah",
+  "As-Saff","Al-Jumu'ah","Al-Munafiqun","At-Taghabun","At-Talaq","At-Tahrim","Al-Mulk","Al-Qalam","Al-Haqqah","Al-Ma'arij",
+  "Nuh","Al-Jinn","Al-Muzzammil","Al-Muddaththir","Al-Qiyamah","Al-Insan","Al-Mursalat","An-Naba","An-Nazi'at","'Abasa",
+  "At-Takwir","Al-Infitar","Al-Mutaffifin","Al-Inshiqaq","Al-Buruj","At-Tariq","Al-A'la","Al-Ghashiyah","Al-Fajr","Al-Balad",
+  "Ash-Shams","Al-Layl","Ad-Duha","Ash-Sharh","At-Tin","Al-'Alaq","Al-Qadr","Al-Bayyinah","Az-Zalzalah","Al-'Adiyat",
+  "Al-Qari'ah","At-Takathur","Al-'Asr","Al-Humazah","Al-Fil","Quraysh","Al-Ma'un","Al-Kawthar","Al-Kafirun","An-Nasr",
+  "Al-Masad","Al-Ikhlas","Al-Falaq","An-Nas"
+];
+
+const quranAudio = document.getElementById("quranAudio");
+const surahGridEl = document.getElementById("surahGrid");
+const quranStatusEl = document.getElementById("quranStatus");
+const quranSearchEl = document.getElementById("quranSearch");
+const quranDockEl = document.getElementById("quranDock");
+const quranDockTitleEl = document.getElementById("quranDockTitle");
+const qPlayPauseBtn = document.getElementById("qPlayPauseBtn");
+const qSeekBar = document.getElementById("qSeekBar");
+const qCurTimeEl = document.getElementById("qCurTime");
+const qDurTimeEl = document.getElementById("qDurTime");
+
+let currentSurahIdx = -1;
+let autoNextSurah = true;
+let quranBlobUrl = null;
+let quranReqSeq = 0;
+
+function pad3(n) { return String(n).padStart(3, "0"); }
+function fmtTime(sec) {
+  if (!Number.isFinite(sec) || sec < 0) return "00:00";
+  return `${String(Math.floor(sec / 60)).padStart(2, "0")}:${String(Math.floor(sec % 60)).padStart(2, "0")}`;
+}
+
+function stopQuran(hideDock = true) {
+  quranReqSeq++;
+  quranAudio.pause();
+  quranAudio.removeAttribute("src");
+  quranAudio.load();
+  if (quranBlobUrl) { URL.revokeObjectURL(quranBlobUrl); quranBlobUrl = null; }
+  qPlayPauseBtn.textContent = "▶";
+  if (hideDock) quranDockEl.classList.remove("active");
+}
+
+function renderSurahs(filter = "") {
+  const q = filter.trim().toLowerCase();
+  const rows = SURAHS.map((name, idx) => ({ num: idx + 1, code: pad3(idx + 1), name }))
+    .filter(r => !q || r.code.includes(q) || String(r.num) === q || r.name.toLowerCase().includes(q));
+
+  surahGridEl.innerHTML = rows.map(r => `
+    <button type="button" class="surah-item ${r.num - 1 === currentSurahIdx ? "playing" : ""}" data-idx="${r.num - 1}">
+      <span class="surah-num">${r.code}</span>
+      <span class="surah-meta"><strong>${r.name}</strong><small>${r.code}.mp3</small></span>
+    </button>
+  `).join("");
+
+  surahGridEl.querySelectorAll(".surah-item").forEach(btn => {
+    btn.onclick = () => playSurah(Number(btn.dataset.idx));
+  });
+}
+
+function highlightSurah() {
+  surahGridEl.querySelectorAll(".surah-item").forEach(btn => {
+    btn.classList.toggle("playing", Number(btn.dataset.idx) === currentSurahIdx);
+  });
+}
+
+async function fetchQuranBlob(url) {
+  if ("caches" in window) {
+    const cache = await caches.open(QURAN_CONFIG.quranCacheName);
+    const hit = await cache.match(url);
+    if (hit) return await hit.blob();
+    const res = await fetch(url);
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    await cache.put(url, res.clone());
+    return await res.blob();
+  }
+  const res = await fetch(url);
+  if (!res.ok) throw new Error("HTTP " + res.status);
+  return await res.blob();
+}
+
+async function playSurah(idx) {
+  if (idx < 0 || idx >= SURAHS.length) return;
+  const myReq = ++quranReqSeq;
+  currentSurahIdx = idx;
+  highlightSurah();
+
+  const code = pad3(idx + 1);
+  const name = SURAHS[idx];
+  const url = `${QURAN_CONFIG.quranBaseUrl}${code}.mp3`;
+
+  quranDockEl.classList.add("active");
+  quranDockTitleEl.textContent = `${code}. ${name}`;
+  quranStatusEl.textContent = `Buufamaa jira: ${code} — ${name}...`;
+
+  quranAudio.pause();
+  if (quranBlobUrl) { URL.revokeObjectURL(quranBlobUrl); quranBlobUrl = null; }
+
+  try {
+    const blob = await fetchQuranBlob(url);
+    if (myReq !== quranReqSeq) return;
+    quranBlobUrl = URL.createObjectURL(blob);
+    quranAudio.src = quranBlobUrl;
+    await quranAudio.play();
+    qPlayPauseBtn.textContent = "Ⅱ";
+    quranStatusEl.textContent = `Dubbachaa jira: ${code} — ${name}`;
+  } catch (_) {
+    if (myReq !== quranReqSeq) return;
+    try {
+      quranAudio.src = url;
+      await quranAudio.play();
+      qPlayPauseBtn.textContent = "Ⅱ";
+      quranStatusEl.textContent = `Dubbachaa jira: ${code} — ${name}`;
+    } catch (__) {
+      qPlayPauseBtn.textContent = "▶";
+      quranStatusEl.textContent = `${code}.mp3 hin argamne — itti aanu yaalaa...`;
+      if (autoNextSurah && idx + 1 < SURAHS.length) {
+        setTimeout(() => { if (myReq === quranReqSeq) playSurah(idx + 1); }, 900);
+      }
+    }
+  }
+}
+
+quranAudio.addEventListener("timeupdate", () => {
+  if (!quranAudio.duration) return;
+  qSeekBar.value = String((quranAudio.currentTime / quranAudio.duration) * 100);
+  qCurTimeEl.textContent = fmtTime(quranAudio.currentTime);
+  qDurTimeEl.textContent = fmtTime(quranAudio.duration);
+});
+
+qSeekBar.addEventListener("input", () => {
+  if (!quranAudio.duration) return;
+  quranAudio.currentTime = (Number(qSeekBar.value) / 100) * quranAudio.duration;
+});
+
+quranAudio.addEventListener("ended", () => {
+  qPlayPauseBtn.textContent = "▶";
+  if (autoNextSurah && currentSurahIdx + 1 < SURAHS.length) {
+    playSurah(currentSurahIdx + 1);
+  } else {
+    quranStatusEl.textContent = "Xumurameera";
+  }
+});
+
+qPlayPauseBtn.onclick = () => {
+  if (currentSurahIdx < 0) { playSurah(0); return; }
+  if (quranAudio.paused) { quranAudio.play().catch(() => {}); qPlayPauseBtn.textContent = "Ⅱ"; }
+  else { quranAudio.pause(); qPlayPauseBtn.textContent = "▶"; }
+};
+document.getElementById("qPrevBtn").onclick = () => { if (currentSurahIdx > 0) playSurah(currentSurahIdx - 1); };
+document.getElementById("qNextBtn").onclick = () => playSurah(currentSurahIdx < 0 ? 0 : Math.min(currentSurahIdx + 1, SURAHS.length - 1));
+document.getElementById("qStopBtn").onclick = () => { stopQuran(true); quranStatusEl.textContent = "Dhaabbateera"; };
+quranSearchEl.addEventListener("input", () => renderSurahs(quranSearchEl.value));
+
+window.QuranModule = {
+  playSurah,
+  stopQuran,
+  setAutoNext: v => { autoNextSurah = Boolean(v); },
+  clearCache: async () => {
+    if ("caches" in window) await caches.delete(QURAN_CONFIG.quranCacheName);
+    quranStatusEl.textContent = "Cache Qur'aanaa qulqullaa'eera";
+  }
+};
+
+renderSurahs();
+</script>
+</body>
+</html>
